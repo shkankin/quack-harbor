@@ -1,6 +1,6 @@
 # Quack Harbor art prompts (Nano Banana / Gemini)
 
-The game loads all 31 pictures below today, with no code changes. Anything you skip keeps its built-in drawing.
+The game can load every picture below today, apart from Phase 2 at the end. Anything you skip keeps its built-in drawing.
 
 ## How to use
 
@@ -41,6 +41,171 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a chubby yellow rubber-duck-like duckling (body #FFD23F, wing #F5B800, orange bill #FF8A1C, small orange feet), side view facing RIGHT, bare head with no hat. Pose: joyful, eyes closed in happy arcs, wings raised. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
+```
+
+## Duck animations
+
+Your five finished pictures are frame 1 of their animations and stay in the game. These add the missing frames and poses. Recoloring applies to them too, so the 25 pals get every animation.
+
+- Make **one picture per frame**, not a strip. Separate pictures line up much better, and Claude joins them.
+- Attach the picture named in each prompt's heading. Save using the name shown (PNG or JPEG) next to the first five.
+- Finish a whole animation before adding it. Any missing one keeps today's pose.
+- Reject a frame if the head or body changed size, or the outline got thicker or thinner.
+
+### Waddle
+
+**`duck-walk-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both feet flat on the ground close together, body a touch higher, mid-step. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-walk-3`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: the opposite step: the far foot is planted and the near foot is lifted and swinging forward. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Happy flap
+
+**`duck-happy-2`** (attach `duck-happy.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both wings straight out to the sides at shoulder height, halfway through a flap. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-happy-3`** (attach `duck-happy.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both wings swept down low beside the body, at the bottom of a flap, beak open in a laugh. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Leap
+
+**`duck-hop-2`** (attach `duck-hop.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both wings swept downward for the next flap, feet tucked back. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Teeter
+
+**`duck-teeter-2`** (attach `duck-teeter.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: body in the same place, but the wings swap: the near wing is now high, the far wing low, one foot lifted, eyes looking down. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Waiting for rescue
+
+**`duck-swim-2`** (attach `duck-swim.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: beak open in a small worried quack, near wing slightly raised, eyes looking up for help. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Happy float (pals)
+
+**`duck-float-1`** (attach `duck-swim.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: a cheerful relaxed smile, eyebrow relaxed and curved up, no worry at all. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-float-2`** (attach `duck-swim.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: a cheerful open-beak quack, happy eyes, tail feathers flicked up. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Run
+
+**`duck-run-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: sprinting: legs stretched wide apart front and back, wings swept back, determined excited grin. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-run-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: sprinting: both legs gathered under the body mid-stride, wings swept back, determined excited grin. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Wave hello
+
+**`duck-wave-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, near wing raised high in a hello wave, big smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-wave-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, near wing raised but tilted outward at the other end of the wave, big smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Yawn
+
+**`duck-yawn-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, eyes half closed, beak just starting to open. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-yawn-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, eyes squeezed shut, beak wide open in a huge yawn, small tongue showing. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-yawn-3`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, sleepy half-open eyes, beak closed in a content smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Stretch
+
+**`duck-stretch-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, both wings folded in tight, eyes closed, shoulders scrunched. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-stretch-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on tiptoes, both wings stretched up and out as far as they go, eyes closed, blissful smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Sleep
+
+**`duck-sleep-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet fast asleep, eye closed in a soft downward curve, head drooping slightly, tiny smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-sleep-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet fast asleep, chest puffed up on an in-breath, eye closed, tiny smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+### Dizzy
+
+**`duck-dizzy-1`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing unsteadily, eye drawn as a spiral, wobbly wavy beak line, wings drooping, head tilted left. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
+```
+
+**`duck-dizzy-2`** (attach `duck-walk.jpeg`)
+
+```text
+Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing unsteadily, eye drawn as a spiral, tongue poking out, wings drooping, head tilted right. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
 ## Prank Duck

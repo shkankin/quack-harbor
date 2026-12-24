@@ -4877,14 +4877,14 @@ function drawDuckEntity(c, d, t) {
     if (d.prank) { o.walk = true; ph = k * 16; }
     else {
       const it = Pp.intro;
-      if (it === 'wave') { o.flap = Math.abs(Math.sin(k * 14)); o.mood = 'happy'; }
-      else if (it === 'yawn') { o.open = Math.sin(Math.min(1, k / 0.8) * Math.PI); o.mood = k < 0.8 ? 'sleep' : 'calm'; o.sq = 1 + 0.08 * Math.sin(Math.min(1, k / 0.8) * Math.PI); }
+      if (it === 'wave') { o.pose = 'wave'; o.flap = Math.abs(Math.sin(k * 14)); o.mood = 'happy'; }
+      else if (it === 'yawn') { if (k < 0.8) o.pose = 'yawn'; o.open = Math.sin(Math.min(1, k / 0.8) * Math.PI); o.mood = k < 0.8 ? 'sleep' : 'calm'; o.sq = 1 + 0.08 * Math.sin(Math.min(1, k / 0.8) * Math.PI); }
       else if (it === 'spin') { o.rot = k / 0.7 * Math.PI * 4; o.mood = 'happy'; dust = true; }
       else if (it === 'pose') { o.rot = k > 0.3 ? -0.18 : 0; o.flap = k > 0.3 ? 0.9 : 0; if (k > 0.4) { c.fillStyle = '#fff'; drawStar4(c, x + 14 * face, y - 34, 5 + Math.sin(k * 20) * 2, k * 6); } }
       else if (it === 'curtsy') { o.sq = 1 - 0.12 * Math.sin(Math.min(1, k / 0.6) * Math.PI); o.mood = 'happy'; o.flap = 0.4; }
       else if (it === 'confetti') { y -= Math.sin(Math.min(1, k / 0.5) * Math.PI) * 18; o.flap = 1; o.mood = 'happy'; o.open = 0.6; }
       else if (it === 'tiny') { y -= Math.abs(Math.sin(k * 12)) * 6; o.mood = 'happy'; }
-      else if (it === 'stretch') { o.sq = 1 + 0.15 * Math.sin(k * 7); o.flap = 0.5 + 0.5 * Math.sin(k * 7); }
+      else if (it === 'stretch') { o.pose = 'stretch'; o.sq = 1 + 0.15 * Math.sin(k * 7); o.flap = 0.5 + 0.5 * Math.sin(k * 7); }
       else if (it === 'bop') { o.rot = Math.sin(k * 16) * 0.15; o.mood = 'happy'; }
     }
   } else if (d.state === 'walk') {
@@ -4892,7 +4892,7 @@ function drawDuckEntity(c, d, t) {
     const style = d.prank ? 'prank' : Pp ? Pp.walk : 'waddle';
     if (style === 'prank') { ph = d.t * 16; y -= Math.abs(Math.sin(ph)) * 1.5; }
     else if (style === 'shuffle') { ph = d.t * 6; o.rot = Math.sin(ph) * 0.06; y -= Math.abs(Math.sin(ph)); o.mood = d.pers === 'sleepy' ? (Math.sin(d.t * 1.3 + seed) > 0 ? 'sleep' : 'calm') : 'happy'; }
-    else if (style === 'run') { ph = d.t * 22; o.rot = -0.14; y -= Math.abs(Math.sin(ph)) * 3; o.flap = Math.abs(Math.sin(ph)) * 0.6; o.mood = 'happy'; dust = true; }
+    else if (style === 'run') { o.pose = 'run'; ph = d.t * 22; o.rot = -0.14; y -= Math.abs(Math.sin(ph)) * 3; o.flap = Math.abs(Math.sin(ph)) * 0.6; o.mood = 'happy'; dust = true; }
     else if (style === 'strut') { ph = d.t * 8; y -= Math.abs(Math.sin(ph)) * 3; o.sq = 1.04; o.rot = Math.sin(ph) * 0.05; if (Math.sin(d.t * 1.1 + seed) > 0.72) face = -face; }
     else if (style === 'tiptoe') { ph = d.t * 12; y -= 3 + Math.abs(Math.sin(ph)) * 1.5; o.rot = -0.1; o.mood = 'happy'; }
     else if (style === 'hop') { const k = (d.t * 2.6) % 1; y -= Math.sin(k * Math.PI) * 9; o.sq = k < 0.1 || k > 0.9 ? 1.18 : 0.94; o.mood = 'happy'; o.flap = 0.3; }
@@ -5152,7 +5152,7 @@ function drawPlayThings(c, t) {
    Missing pictures always fall back to the built-in drawings.
    ===================================================================== */
 const ART_SLOTS = {
-  duck: { label: 'Duck', states: ['walk', 'teeter', 'hop', 'swim', 'happy'], w: 46, ax: 0.5, ay: 0.9, head: true },
+  duck: { label: 'Duck', states: ['walk', 'teeter', 'hop', 'swim', 'float', 'happy', 'run', 'wave', 'yawn', 'stretch', 'sleep', 'dizzy'], w: 46, ax: 0.5, ay: 0.9, head: true },
   prank: { label: 'Prank Duck', states: ['walk', 'swim'], w: 46, ax: 0.5, ay: 0.9, head: true },
   hippo: { label: 'Hippo', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 110, ax: 0.5, ay: 0.55 },
   gator: { label: 'Gator', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.5 },
@@ -5164,6 +5164,7 @@ const ART_SLOTS = {
 const STATE_HELP = {
   walk: 'Walking along the path. Also used for any pose you leave empty.', teeter: 'Wobbling on the end of the dock, about to hop.',
   hop: 'Mid-air, diving into the water.', swim: 'Floating in the water after a splash.', happy: 'Flying into your boat, and riding in it.',
+  float: 'Swimming happily: Duck Pals and the decoy duck.', run: 'Dashing down the path.', wave: 'Waving hello at the door.', yawn: 'A big yawn at the door.', stretch: 'Stretching both wings at the door.',
   peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', dizzy: 'Dizzy after a bonk or a Twirl.',
 };
 const ART = { hosted: {}, device: {} };
@@ -5186,7 +5187,7 @@ function loadHostedArt() {
   }).catch(() => {});
 }
 function drawSprite(c, A, x, y, s, face, o, t, anchorY) {
-  const img = A.img, fw = img.naturalWidth / A.frames, fh = img.naturalHeight;
+  const img = A.img, fw = (img.naturalWidth || img.width) / A.frames, fh = img.naturalHeight || img.height;
   const fi = A.frames > 1 ? Math.floor((t * A.fps) % A.frames) : 0, w = A.w * A.scale, h = w * fh / fw;
   c.save(); c.translate(x, y); c.scale(s * face, s);
   if (o.rot) { c.translate(0, -h * 0.35); c.rotate(o.rot); c.translate(0, h * 0.35); }
@@ -5196,15 +5197,39 @@ function drawSprite(c, A, x, y, s, face, o, t, anchorY) {
   return { w, h };
 }
 
-/* ducks: custom art for regular and prank ducks; pals and the decoy keep their colours */
+/* pals and the decoy: recolour the yellow parts of the duck art. Bill, feet, eyes and outline stay as drawn.
+   Each colour and pose is made once, at a smaller size, and kept. */
+const TINTS = new Map();
+function tintArt(A, body, wing, t) {
+  if (body === '#ffd23f') return A;   // already this colour
+  if (body === 'rainbow') { const h = Math.floor((t * 120 % 360 + 360) % 360 / 15) * 15; body = `hsl(${h} 90% 66%)`; wing = `hsl(${(h + 50) % 360} 90% 56%)`; }
+  const key = A.src + body + wing, had = TINTS.get(key); if (had && had.from === A.img) return had.art;
+  const W = Math.min(A.img.naturalWidth, 220 * A.frames), H = Math.round(A.img.naturalHeight * W / A.img.naturalWidth);
+  const cv2 = document.createElement('canvas'); cv2.width = W; cv2.height = H; const c = cv2.getContext('2d', { willReadFrequently: true });
+  const rgb = col => { c.fillStyle = col; c.fillRect(0, 0, 1, 1); const q = c.getImageData(0, 0, 1, 1).data; c.clearRect(0, 0, 1, 1); return q; };
+  const B = rgb(body), V = rgb(wing || body);
+  c.imageSmoothingQuality = 'high'; c.drawImage(A.img, 0, 0, W, H);
+  const im = c.getImageData(0, 0, W, H), d = im.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const R = d[i], g = d[i + 1], b = d[i + 2], sp = R - b; if (sp < 50) continue;   // greys, whites and near-black
+    const yellow = clamp(((g - b) / sp - 0.56) / 0.09, 0, 1); if (!yellow) continue;   // oranges, reds and browns stay
+    const w = clamp((34 - b) / 22, 0, 1), dark = Math.min(1.06, g / (w > 0.5 ? 184 : 208)), lite = clamp((b - 66) / 189, 0, 1);
+    for (let k = 0; k < 3; k++) { let v = (B[k] * (1 - w) + V[k] * w) * dark; v += (255 - v) * lite; d[i + k] = d[i + k] * (1 - yellow) + Math.min(255, v) * yellow; }
+  }
+  c.putImageData(im, 0, 0);
+  const art = { ...A, img: cv2 }; TINTS.set(key, { from: A.img, art }); return art;
+}
+/* ducks: custom art for regular and prank ducks, recoloured for pals and the decoy */
 const _drawDuckBuiltIn = drawDuck;
 drawDuck = function (c, x, y, s, face, ph, o = {}) {
-  if (o.body || o.wing) return _drawDuckBuiltIn(c, x, y, s, face, ph, o);
   const sly = o.prank && o.prankBody === '#ffbf3f' && !!artFor('duck', 'walk');   // disguised Prank Ducks wear the regular duck's picture
   const slot = o.prank && !sly ? 'prank' : 'duck';
-  const st = o.swim ? 'swim' : o.air ? (o.mood === 'happy' ? 'happy' : 'hop') : o.mood === 'panic' ? 'teeter' : o.mood === 'happy' && !o.walk ? 'happy' : 'walk';
-  const A = artFor(slot, st); if (!A) return _drawDuckBuiltIn(c, x, y, s, face, ph, o);
+  const want = o.pose || (o.mood === 'sleep' || o.mood === 'dizzy' ? o.mood : null);   // special poses, once their pictures exist
+  const st = want && slot === 'duck' && !o.swim && artEntry('duck', want) ? want : o.swim ? (o.body && artEntry('duck', 'float') ? 'float' : 'swim') : o.air ? (o.mood === 'happy' ? 'happy' : 'hop') : o.mood === 'panic' ? 'teeter' : o.mood === 'happy' && !o.walk ? 'happy' : 'walk';
+  let A = artFor(slot, st); if (!A) return _drawDuckBuiltIn(c, x, y, s, face, ph, o);
   const t = o.t ?? performance.now() / 1000;
+  if (o.body && slot === 'duck') { try { A = tintArt(A, o.body, o.wing, t); } catch (e) { return _drawDuckBuiltIn(c, x, y, s, face, ph, o); } }
   if (o.swim) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(x, y + 6 * s, 21 * s, 7 * s, 0, 0, 7); c.stroke(); }
   else if (!o.air) { c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(x, y + 11 * s, 14 * s, 4.5 * s, 0, 0, 7); c.fill(); }
   drawSprite(c, A, x, y, s, face, o, t, 9);
@@ -6237,7 +6262,8 @@ function renderPals() {
     const have = PROFILE.pals[p.id], b = document.createElement('button');
     b.className = 'pal' + (PROFILE.pal === p.id ? ' on' : '') + (have ? '' : ' unknown'); b.style.setProperty('--rc', RARITY[p.r].col);
     const cv2 = document.createElement('canvas'); cv2.width = cv2.height = 120; const c = cv2.getContext('2d');
-    drawDuck(c, 56, 78, 2.5, 1, 0, have ? { body: p.body, wing: p.wing, acc: p.acc, t: 0 } : { body: '#d6cbb4', wing: '#c4b79c' });
+    const art = artFor('duck', 'walk');   // the picture is taller than the built-in duck
+    drawDuck(c, art ? 58 : 56, art ? 95 : 78, art ? 1.65 : 2.5, 1, 0, have ? { body: p.body, wing: p.wing, acc: p.acc, t: 0 } : { body: '#d6cbb4', wing: '#c4b79c' });
     if (!have) { c.font = `44px ${FONT}`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('?', 62, 62); }
     b.append(cv2); b.insertAdjacentHTML('beforeend', `<b>${have ? p.name : '???'}</b><small>${RARITY[p.r].name}${PROFILE.pal === p.id ? ' · Sailing' : ''}</small>`);
     if (have) b.addEventListener('click', () => { PROFILE.pal = PROFILE.pal === p.id ? null : p.id; persist(); SFX.catchFx(PROFILE.sound); renderPals(); });
@@ -8804,7 +8830,7 @@ function drawPond() {
   }
   for (const f of POND.fx) { c.globalAlpha = 1 - f.t / 0.9; c.fillStyle = '#ff6fa8'; drawHeartShape(c, f.x, f.y - f.t * 34, 10); }
   c.globalAlpha = 1;
-  for (const p of POND.pals) if (p.name > 0) txt(c, p.def.name, clamp(p.x, 60, w - 60), Math.max(20, p.y - 36 * s), 20, '#fff', 'rgba(20,59,82,.9)', 5);
+  for (const p of POND.pals) if (p.name > 0) txt(c, p.def.name, clamp(p.x, 60, w - 60), Math.max(20, p.y - (artFor('duck', 'swim') ? 48 : 36) * s), 20, '#fff', 'rgba(20,59,82,.9)', 5);
 }
 $('pond-cv').addEventListener('pointerdown', e => {
   if (!POND) return; e.preventDefault(); Sound.init();
