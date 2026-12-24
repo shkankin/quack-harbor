@@ -248,6 +248,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a round lavender-purple hippo (#A88BE0) with small ears, a wide lilac muzzle and two blunt teeth, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
 
+### `hippo-sneak.png` (attach your `hippo-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same hippo: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the wide muzzle stays closed with one corner of the mouth pulled up, and both ears are tipped forward. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
+```
+
 ## Gator (also boss Gator King)
 
 ### `gator-peek.png`
@@ -272,6 +278,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a chunky bright green alligator (#4DB658) with raised eye bumps, a broad snout and small rounded white teeth, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure magenta #FF00FF, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
+```
+
+### `gator-sneak.png` (attach your `gator-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same alligator: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the snout stays closed in a long sly grin with a few small rounded teeth showing, and the raised eye bumps are lowered. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure magenta #FF00FF, edge to edge. No shadow, water, symbols, text or extra objects.
 ```
 
 ## Jelly
@@ -300,6 +312,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a coral-red gummy jellyfish (#F0587A) with a glossy dome head and short wavy tentacles, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
 
+### `jelly-sneak.png` (attach your `jelly-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same jellyfish: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the mouth is a small crooked smirk, the dome is squashed slightly lower as if crouching, and the tentacle tips curl inward. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
+```
+
 ## Seal
 
 ### `seal-peek.png`
@@ -324,6 +342,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a chubby blue-grey seal pup (#9FB2C4) with whiskers, a white muzzle and a small black nose, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
+```
+
+### `seal-sneak.png` (attach your `seal-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same seal pup: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the mouth is a small cheeky smirk, the whiskers point forward, and the chin is tucked down. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
 ```
 
 ## Sneezy Walrus (boss)
@@ -352,6 +376,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a big cocoa-brown walrus (#A9795A) with a bristly mustache, two rounded ivory tusks and a rosy nose, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
 
+### `walrus-sneak.png` (attach your `walrus-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same walrus: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the mustache is lifted on one side by a smirk, the tusks stay in exactly the same place, and the cheeks are puffed. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
+```
+
 ## Gummy Octo (boss)
 
 ### `octo-peek.png`
@@ -376,6 +406,12 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a large bubblegum-pink octopus (#FF7AC0) with a glossy round head and eight curly tentacles, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
+```
+
+### `octo-sneak.png` (attach your `octo-peek` picture)
+
+```text
+Edit the attached image. Keep the exact same octopus: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the mouth is a small crooked smirk, and two front tentacle tips are touching each other like a schemer rubbing their hands together. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
 ```
 
 ## Phase 2: needs small code hooks first

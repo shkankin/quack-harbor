@@ -5157,17 +5157,18 @@ function drawPlayThings(c, t) {
 const ART_SLOTS = {
   duck: { label: 'Duck', states: ['walk', 'teeter', 'hop', 'swim', 'float', 'happy', 'run', 'wave', 'yawn', 'stretch', 'sleep', 'dizzy'], w: 46, ax: 0.5, ay: 0.9, head: true },
   prank: { label: 'Prank Duck', states: ['walk', 'swim'], w: 46, ax: 0.5, ay: 0.9, head: true },
-  hippo: { label: 'Hippo', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 110, ax: 0.5, ay: 0.55 },
-  gator: { label: 'Gator', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.5 },
-  jelly: { label: 'Jelly', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 104, ax: 0.5, ay: 0.55 },
-  seal: { label: 'Seal', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.55 },
-  walrus: { label: 'Walrus (boss)', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.5 },
-  octo: { label: 'Octo (boss)', states: ['peek', 'pop', 'sleep', 'dizzy'], w: 170, ax: 0.5, ay: 0.45 },
+  hippo: { label: 'Hippo', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 110, ax: 0.5, ay: 0.55 },
+  gator: { label: 'Gator', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.5 },
+  jelly: { label: 'Jelly', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 104, ax: 0.5, ay: 0.55 },
+  seal: { label: 'Seal', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.55 },
+  walrus: { label: 'Walrus (boss)', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 100, ax: 0.5, ay: 0.5 },
+  octo: { label: 'Octo (boss)', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy'], w: 170, ax: 0.5, ay: 0.45 },
 };
 const STATE_HELP = {
   walk: 'Walking along the path. Also used for any pose you leave empty.', teeter: 'Wobbling on the end of the dock, about to hop.',
   hop: 'Mid-air, diving into the water.', swim: 'Floating in the water after a splash.', happy: 'Flying into your boat, and riding in it.',
   float: 'Swimming happily: Duck Pals and the decoy duck.', run: 'Dashing down the path.', wave: 'Waving hello at the door.', yawn: 'A big yawn at the door.', stretch: 'Stretching both wings at the door.',
+  sneak: 'Creeping up on a boat, just before the chomp.',
   peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', dizzy: 'Dizzy after a bonk or a Twirl.',
 };
 const ART = { hosted: {}, device: {} };
@@ -5254,7 +5255,7 @@ let ART_BODY = false;   // true while a creature is out of the water, so all of 
 const artWater = kind => { const A = artFor(kind, 'peek'); return A && A.water ? A.water : 0; };
 const _drawCreatureBuiltIn = drawCreature;
 drawCreature = function (c, kind, mood = 'calm', open = 0, t = 0, crown = false, look = null) {
-  const st = mood === 'asleep' ? 'sleep' : mood === 'dizzy' ? 'dizzy' : open > 0.45 ? 'pop' : 'peek';
+  const st = mood === 'asleep' ? 'sleep' : mood === 'dizzy' ? 'dizzy' : open > 0.45 ? 'pop' : (mood === 'smug' || mood === 'mad') && artEntry(kind, 'sneak') ? 'sneak' : 'peek';
   const A = artFor(kind, st); if (!A) return _drawCreatureBuiltIn(c, kind, mood, open, t, crown, look);
   const wet = A.water && !ART_BODY;
   if (wet) { c.save(); c.beginPath(); c.moveTo(-90, -160); c.lineTo(90, -160); c.lineTo(90, A.water - 14); c.ellipse(0, A.water - 14, 90, 14, 0, 0, Math.PI); c.closePath(); c.clip(); }
@@ -6667,13 +6668,15 @@ function drawArtPreview(now) {
         else if (st === 'teeter') panicPose(o, t, 1);
         else if (st === 'hop') { const k = (t * 1.2) % 1; o.air = true; o.mood = 'panic'; o.open = 1; o.flap = Math.abs(Math.sin(t * 30)); o.rot = k * 1.4; y -= Math.sin(k * Math.PI) * 50; }
         else if (st === 'swim') { o.swim = true; o.mood = 'worry'; o.rot = Math.sin(t * 3) * 0.08; }
+        else if (st === 'float') { o.swim = true; o.mood = 'happy'; o.body = '#ffd23f'; o.wing = '#f5b800'; }
+        else if (st !== 'happy') { o.pose = st; o.mood = st === 'sleep' || st === 'yawn' ? 'sleep' : st === 'dizzy' ? 'dizzy' : 'happy'; }
         else { o.air = true; o.mood = 'happy'; o.flap = 0.6; o.rot = (t * 2) % (Math.PI * 2); }
         if (st === 'swim') { c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(cx - 110, y + 5 * sc, 220, 50); }
         dd(c, cx, y, sc, 1, ph, o);
         if (!builtIn) { c.strokeStyle = '#ff5a4e'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 8, y + 9 * sc); c.lineTo(cx + 8, y + 9 * sc); c.moveTo(cx, y + 9 * sc - 8); c.lineTo(cx, y + 9 * sc + 8); c.stroke(); }
       } else {
-        const mood = st === 'sleep' ? 'asleep' : st === 'dizzy' ? 'dizzy' : st === 'pop' ? 'mad' : 'calm', open = st === 'pop' ? 0.7 + 0.3 * Math.sin(t * 8) : 0;
-        if (st === 'peek') drawPeek(c, slot, cx, cy + 30, t, 'calm', { x: Math.cos(t), y: Math.sin(t * 1.3) * 0.5 }, sc * 1.1);
+        const mood = st === 'sleep' ? 'asleep' : st === 'dizzy' ? 'dizzy' : st === 'pop' ? 'mad' : st === 'sneak' ? 'smug' : 'calm', open = st === 'pop' ? 0.7 + 0.3 * Math.sin(t * 8) : 0;
+        if (st === 'peek' || st === 'sneak') drawPeek(c, slot, cx, cy + 30, t, mood, { x: Math.cos(t), y: Math.sin(t * 1.3) * 0.5 }, sc * 1.1);
         else { c.save(); c.translate(cx, cy); c.scale(sc, sc); cr(c, slot, mood, open, t, slot === 'walrus' || slot === 'octo', null); c.restore(); }
         if (!builtIn) { c.strokeStyle = '#ff5a4e'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 8, cy); c.lineTo(cx + 8, cy); c.moveTo(cx, cy - 8); c.lineTo(cx, cy + 8); c.stroke(); }
       }
