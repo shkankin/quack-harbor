@@ -1,12 +1,13 @@
 {
   "duck.walk": {
     "src": "duck-walk.png",
-    "scale": 0.827,
+    "scale": 0.869,
     "ax": 0.471,
-    "ay": 0.937,
-    "hx": 5.0,
-    "hy": -21.0,
-    "hs": 1.22
+    "ay": 0.926,
+    "hx": 5,
+    "hy": -21,
+    "hs": 1.22,
+    "frames": 4
   },
   "duck.teeter": {
     "src": "duck-teeter.png",
@@ -14,7 +15,7 @@
     "ax": 0.463,
     "ay": 0.938,
     "hx": 4.4,
-    "hy": -21.0,
+    "hy": -21,
     "hs": 1.22
   },
   "duck.hop": {
@@ -31,7 +32,7 @@
     "scale": 0.827,
     "ax": 0.471,
     "ay": 0.95,
-    "hx": 5.0,
+    "hx": 5,
     "hy": -14.9,
     "hs": 1.22
   },
@@ -40,8 +41,8 @@
     "scale": 0.827,
     "ax": 0.471,
     "ay": 0.937,
-    "hx": 5.0,
-    "hy": -21.0,
+    "hx": 5,
+    "hy": -21,
     "hs": 1.22
   },
   "duck.float": {
@@ -49,8 +50,44 @@
     "scale": 0.827,
     "ax": 0.471,
     "ay": 0.95,
-    "hx": 5.0,
+    "hx": 5,
     "hy": -14.9,
     "hs": 1.22
+  },
+  "hippo.peek": {
+    "src": "hippo-peek.png",
+    "scale": 1.008,
+    "ax": 0.5,
+    "ay": 0.375,
+    "cut": 19,
+    "water": 56,
+    "crown": 8
+  },
+  "hippo.pop": {
+    "src": "hippo-pop.png",
+    "scale": 1.009,
+    "ax": 0.5,
+    "ay": 0.375,
+    "cut": 19,
+    "water": 56,
+    "crown": 8
+  },
+  "hippo.sleep": {
+    "src": "hippo-sleep.png",
+    "scale": 1.01,
+    "ax": 0.499,
+    "ay": 0.375,
+    "cut": 19,
+    "water": 56,
+    "crown": 8
+  },
+  "hippo.dizzy": {
+    "src": "hippo-dizzy.png",
+    "scale": 1.009,
+    "ax": 0.5,
+    "ay": 0.375,
+    "cut": 19,
+    "water": 56,
+    "crown": 8
   }
 }

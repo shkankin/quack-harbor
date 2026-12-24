@@ -4515,7 +4515,7 @@ function drawCreature(c, kind, mood = 'calm', open = 0, t = 0, crown = false, lo
 }
 const PEEK_CUT = { hippo: -8, gator: -14, jelly: 6, seal: -2, walrus: -2, octo: 2 };
 function drawPeek(c, kind, x, y, t, mood, look, scale = 0.66, rise = 0) {
-  const cut = (PEEK_CUT[kind] ?? -6) + rise;
+  const PA = artFor(kind, 'peek'), cut = (PA && PA.cut !== undefined ? PA.cut : PEEK_CUT[kind] ?? -6) + rise;
   c.save(); c.beginPath(); c.rect(x - 90, y - 120, 180, 120); c.clip();
   c.translate(x, y - cut * scale); c.scale(scale, scale);
   drawCreature(c, kind, mood, 0, t, false, look);
@@ -4547,7 +4547,7 @@ function drawLurker(c, h, t) {
     else { const e = (k - 0.6) / 0.4; lift = 37 - e * 75; sx = 0.86; sy = 1.18; open = 0.1; }
     c.save(); c.beginPath(); c.rect(h.px - 140, h.py - 260, 280, 284); c.clip();
     c.translate(h.px, h.py - lift); c.scale(0.95 * sx, 0.95 * sy);
-    drawCreature(c, h.kind, k < 0.6 ? 'mad' : 'smug', open, t, false, lookAt(h.px, h.py));
+    ART_BODY = true; drawCreature(c, h.kind, k < 0.6 ? 'mad' : 'smug', open, t, false, lookAt(h.px, h.py)); ART_BODY = false;
     c.restore();
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(h.px, h.py + 24, 64, 16, 0, 0, 7); c.fill();
     c.fillStyle = WORLD.water[0]; c.globalAlpha = 0.35; c.beginPath(); c.ellipse(h.px, h.py + 28, 50, 10, 0, 0, 7); c.fill(); c.globalAlpha = 1;
@@ -4568,6 +4568,7 @@ function drawNapper(c, h, t) {
   if (!bubbled) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 24, 44, 12, 0, 0, 7); c.stroke(); }
   c.save(); c.scale(0.6, 0.6 * (1 + Math.sin(t * 2.4) * 0.03));
   if (dizzy) c.rotate(Math.sin(t * 6) * 0.18);
+  const deep = artWater(h.kind); if (deep) c.translate(0, 46 - deep);   // sit in the ripple
   const mood = h.sleepT > 0 ? 'asleep' : dizzy ? 'dizzy' : 'surprised';
   drawCreature(c, h.kind, mood, h.sleepT > 0 ? 0.15 : bubbled ? 0.35 : 0, t, false, null);
   if (h.sleepT > 0) { const s = SNOT[h.kind] || [10, 6]; snotBubble(c, s[0], s[1], t + h.ph, 4); }
@@ -4605,7 +4606,9 @@ function drawBoss(c, B, t) {
   c.translate(0, B.state === 'asleep' ? Math.sin(t * 2) * 3 : Math.sin(t * 3) * 4);
   c.scale(sc * sx, sc * sy);
   if (B.dizzyT > 0) c.rotate(Math.sin(t * 6) * 0.12);
-  drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look);
+  const deep = artWater(B.kind); if (deep) c.translate(0, 38 - deep);
+  ART_BODY = lift > 0;
+  drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look); ART_BODY = false;
   if (B.state === 'asleep') { const s = SNOT[B.kind] || [10, 6]; snotBubble(c, s[0], s[1], t, 4); }
   c.restore();
   if (B.state === 'tele' && B.kind !== 'walrus') for (let i = 0; i < 2; i++) { const k = (t * 1.5 + i * 0.5) % 1, sd = i ? 1 : -1; c.globalAlpha = 1 - k; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x + sd * (60 + k * 30), B.y - 90 - k * 50, 10 + k * 14, 0, 7); c.fill(); c.globalAlpha = 1; }
@@ -5177,7 +5180,7 @@ function artFor(slot, st) {
 }
 function makeArt(slot, cfg, src) {
   const S = ART_SLOTS[slot], img = new Image(); img.src = src;
-  return { img, frames: Math.max(1, cfg.frames | 0 || 1), fps: cfg.fps || 8, scale: cfg.scale || 1, ax: cfg.ax ?? S.ax, ay: cfg.ay ?? S.ay, hx: cfg.hx ?? 9, hy: cfg.hy ?? -13, hs: cfg.hs || 1, w: S.w, slot, src, name: cfg.name || cfg.src };
+  return { img, frames: Math.max(1, cfg.frames | 0 || 1), fps: cfg.fps || 8, scale: cfg.scale || 1, ax: cfg.ax ?? S.ax, ay: cfg.ay ?? S.ay, hx: cfg.hx ?? 9, hy: cfg.hy ?? -13, hs: cfg.hs || 1, cut: cfg.cut, water: cfg.water, crown: cfg.crown || 0, w: S.w, slot, src, name: cfg.name || cfg.src };
 }
 function loadHostedArt() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -5188,7 +5191,7 @@ function loadHostedArt() {
 }
 function drawSprite(c, A, x, y, s, face, o, t, anchorY) {
   const img = A.img, fw = (img.naturalWidth || img.width) / A.frames, fh = img.naturalHeight || img.height;
-  const fi = A.frames > 1 ? Math.floor((t * A.fps) % A.frames) : 0, w = A.w * A.scale, h = w * fh / fw;
+  const fi = A.frames > 1 ? (o.fi ?? Math.floor((t * A.fps) % A.frames)) % A.frames : 0, w = A.w * A.scale, h = w * fh / fw;
   c.save(); c.translate(x, y); c.scale(s * face, s);
   if (o.rot) { c.translate(0, -h * 0.35); c.rotate(o.rot); c.translate(0, h * 0.35); }
   const sq = o.sq || 1; if (sq !== 1) { c.translate(0, anchorY); c.scale(sq, 1 / sq); c.translate(0, -anchorY); }
@@ -5232,6 +5235,8 @@ drawDuck = function (c, x, y, s, face, ph, o = {}) {
   if (o.body && slot === 'duck') { try { A = tintArt(A, o.body, o.wing, t); } catch (e) { return _drawDuckBuiltIn(c, x, y, s, face, ph, o); } }
   if (o.swim) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(x, y + 6 * s, 21 * s, 7 * s, 0, 0, 7); c.stroke(); }
   else if (!o.air) { c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(x, y + 11 * s, 14 * s, 4.5 * s, 0, 0, 7); c.fill(); }
+  // steps follow the duck's own pace; a duck standing still keeps both feet down (frame 2)
+  if (A.frames > 1 && st === 'walk') o = { ...o, fi: o.walk ? Math.floor((((ph / (Math.PI * 2)) % 1 + 1) % 1) * A.frames) : 1 };
   drawSprite(c, A, x, y, s, face, o, t, 9);
   if (sly) {   // the clues: a painted cheek and a turning wind-up key
     c.fillStyle = '#ff9fc0'; c.strokeStyle = '#c93a6a'; c.lineWidth = 0.8; c.beginPath(); c.arc(A.hx + 0.5, A.hy + 4, 2.7, 0, 7); c.fill(); c.stroke();
@@ -5244,14 +5249,20 @@ drawDuck = function (c, x, y, s, face, ph, o = {}) {
 };
 
 /* creatures: custom art per mood; bosses keep their crown */
+// art with shoulders: 'water' is how deep it sits, 'cut' is the waterline when peeking, 'crown' is the gap from ear tips to head top
+let ART_BODY = false;   // true while a creature is out of the water, so all of it shows
+const artWater = kind => { const A = artFor(kind, 'peek'); return A && A.water ? A.water : 0; };
 const _drawCreatureBuiltIn = drawCreature;
 drawCreature = function (c, kind, mood = 'calm', open = 0, t = 0, crown = false, look = null) {
   const st = mood === 'asleep' ? 'sleep' : mood === 'dizzy' ? 'dizzy' : open > 0.45 ? 'pop' : 'peek';
   const A = artFor(kind, st); if (!A) return _drawCreatureBuiltIn(c, kind, mood, open, t, crown, look);
+  const wet = A.water && !ART_BODY;
+  if (wet) { c.save(); c.beginPath(); c.moveTo(-90, -160); c.lineTo(90, -160); c.lineTo(90, A.water - 14); c.ellipse(0, A.water - 14, 90, 14, 0, 0, Math.PI); c.closePath(); c.clip(); }
   const sz = drawSprite(c, A, 0, 0, 1, 1, {}, t, 0);
+  if (wet) c.restore();
   c.restore();
   if (crown) {
-    c.save(); c.translate(0, -sz.h * A.ay + 50);
+    c.save(); c.translate(0, -sz.h * A.ay + 50 + A.crown);
     c.fillStyle = '#ffc531'; c.strokeStyle = '#c98500'; c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(-26, -50); c.lineTo(-30, -80); c.lineTo(-14, -62); c.lineTo(0, -86); c.lineTo(14, -62); c.lineTo(30, -80); c.lineTo(26, -50); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#ff5a4e'; c.beginPath(); c.arc(0, -60, 4.5, 0, 7); c.fill(); c.restore();
@@ -6575,6 +6586,7 @@ function renderArt() {
 function artCfgOut(k, A) {
   const [slot, st] = k.split('.'), o = { src: `${slot}-${st}.png`, frames: A.frames, fps: A.fps, scale: +A.scale.toFixed(2), ax: +(+A.ax).toFixed(2), ay: +(+A.ay).toFixed(2) };
   if (ART_SLOTS[slot].head) { o.hx = +A.hx; o.hy = +A.hy; if (A.hs && +A.hs !== 1) o.hs = +A.hs; }
+  ['cut', 'water', 'crown'].forEach(q => { if (A[q]) o[q] = +A[q]; });
   return o;
 }
 function artJsonText() { const out = {}; Object.entries(ART.hosted).forEach(([k, A]) => { out[k] = artCfgOut(k, A); }); Object.entries(ART.device).forEach(([k, A]) => { out[k] = artCfgOut(k, A); }); return JSON.stringify(out, null, 2); }

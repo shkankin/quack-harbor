@@ -52,7 +52,7 @@ Your five finished pictures are frame 1 of their animations and stay in the game
 - Finish a whole animation before adding it. Any missing one keeps today's pose.
 - Reject a frame if the head or body changed size, or the outline got thicker or thinner.
 
-### Waddle
+### Waddle (done)
 
 **`duck-walk-2`** (attach `duck-walk.jpeg`)
 
@@ -222,7 +222,7 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a mischievous wind-up toy duck, tomato red with a stitched seam, a golden wind-up key on its back, small black wheels instead of feet, a round pink painted cheek, side view facing RIGHT, bare head with no hat. Pose: floating like a bath toy, wheels hidden, sly grin. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
 
-## Hippo (also boss Big Bubba)
+## Hippo (also boss Big Bubba) (done, in `art/`)
 
 ### `hippo-peek.png`
 
