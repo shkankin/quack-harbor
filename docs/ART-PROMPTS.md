@@ -66,7 +66,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: the opposite step: the far foot is planted and the near foot is lifted and swinging forward. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Happy flap
+### Happy flap (done)
 
 **`duck-happy-2`** (attach `duck-happy.jpeg`)
 
@@ -248,7 +248,7 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: a round lavender-purple hippo (#A88BE0) with small ears, a wide lilac muzzle and two blunt teeth, front view, head and shoulders, no crown. Pose: dizzy, spiral eyes, wobbly mouth, tongue slightly out. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure green #00FF00, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
 
-### `hippo-sneak.png` (attach your `hippo-peek` picture)
+### `hippo-sneak.png` (done)
 
 ```text
 Edit the attached image. Keep the exact same hippo: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the wide muzzle stays closed with one corner of the mouth pulled up, and both ears are tipped forward. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.

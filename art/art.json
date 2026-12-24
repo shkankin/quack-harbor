@@ -38,12 +38,14 @@
   },
   "duck.happy": {
     "src": "duck-happy.png",
-    "scale": 0.827,
-    "ax": 0.471,
-    "ay": 0.937,
+    "scale": 0.948,
+    "ax": 0.432,
+    "ay": 0.926,
     "hx": 5,
     "hy": -21,
-    "hs": 1.22
+    "hs": 1.22,
+    "frames": 4,
+    "fps": 8
   },
   "duck.float": {
     "src": "duck-float.png",
@@ -89,5 +91,14 @@
     "cut": 19,
     "water": 56,
     "crown": 8
+  },
+  "hippo.sneak": {
+    "src": "hippo-sneak.png",
+    "scale": 1.008,
+    "ax": 0.5,
+    "ay": 0.372,
+    "cut": 19,
+    "water": 56,
+    "crown": 7.4
   }
 }

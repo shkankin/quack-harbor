@@ -3931,7 +3931,7 @@ function render(t) {
   drawGlints(ctx, t);
   drawCurrentFx(ctx, t);
   if (G) G.lurkers.forEach(h => { if ((h.state === 'roam' || h.state === 'stalk') && !napping(h)) drawLurker(ctx, h, t); });
-  { const vx = VIEW.camX, vy = VIEW.camY, vw = cw / s; ctx.fillStyle = THEME[WORLD.id].sand[1]; const top = Math.min(0, vy) - 20; if (vy < 0) ctx.fillRect(vx - 20, top, vw + 40, -top + 1); if (vx < 0) ctx.fillRect(vx - 20, top, -vx + 21, SHORE + 4 - top); if (vx + vw > W) ctx.fillRect(W - 1, top, vx + vw - W + 21, SHORE + 4 - top); }
+  { const vx = VIEW.camX, vy = VIEW.camY, vw = cw / s; const sg = ctx.createLinearGradient(0, 0, 0, SHORE + 10); sg.addColorStop(0, THEME[WORLD.id].sand[0]); sg.addColorStop(1, THEME[WORLD.id].sand[1]); ctx.fillStyle = sg;   /* same shading as the board's own beach, so wide screens show no seam */ const top = Math.min(0, vy) - 20; if (vy < 0) ctx.fillRect(vx - 20, top, vw + 40, -top + 1); if (vx < 0) ctx.fillRect(vx - 20, top, -vx + 21, SHORE + 4 - top); if (vx + vw > W) ctx.fillRect(W - 1, top, vx + vw - W + 21, SHORE + 4 - top); }
   if (STATIC) ctx.drawImage(STATIC, 0, 0, W, H);
   ctx.strokeStyle = WORLD.foam; ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.beginPath(); for (let x = Math.floor(VIEW.camX / 16) * 16 - 16; x <= VIEW.camX + cw / s + 16; x += 16) ctx.lineTo(x, SHORE + 8 + Math.sin(x * 0.018) * 7 + Math.sin(t * 1.6 + x * 0.01) * 3); ctx.stroke();
@@ -3941,7 +3941,7 @@ function render(t) {
   drawWorldUnder(ctx, t);
   if (b.seats.length && !G.won) {
     const a = 0.25 + 0.2 * Math.sin(t * 5);
-    ctx.fillStyle = `rgba(255,215,80,${a})`; ctx.beginPath(); ctx.moveTo(0, SHORE - 30); for (let x = 0; x <= W; x += 20) ctx.lineTo(x, SHORE + 14 + Math.sin(x * 0.018) * 7); ctx.lineTo(W, SHORE - 30); ctx.fill();
+    ctx.fillStyle = `rgba(255,215,80,${a})`; ctx.beginPath(); const gx0 = Math.min(0, Math.floor(VIEW.camX / 20) * 20 - 20), gx1 = Math.max(W, VIEW.camX + cw / s + 20); ctx.moveTo(gx0, SHORE - 30); for (let x = gx0; x <= gx1; x += 20) ctx.lineTo(x, SHORE + 14 + Math.sin(x * 0.018) * 7); ctx.lineTo(gx1, SHORE - 30); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.85;
     const ay = b.y - 74 - Math.sin(t * 6) * 6;
     ctx.beginPath(); ctx.moveTo(b.x, ay - 16); ctx.lineTo(b.x + 14, ay); ctx.lineTo(b.x + 5, ay); ctx.lineTo(b.x + 5, ay + 12); ctx.lineTo(b.x - 5, ay + 12); ctx.lineTo(b.x - 5, ay); ctx.lineTo(b.x - 14, ay); ctx.closePath(); ctx.fill();
@@ -4354,6 +4354,8 @@ function duckEye(c, x, y, mood, blink, look, prank, t) {
   const h = er + 1.6, by = { calm: [-h, -h - 0.6], worry: [-h + 0.8, -h - 1.6], panic: [-h + 1, -h - 2.8], grumpy: [-h - 1.4, -h + 1.2], dizzy: [-h, -h] }[mood] || [-h, -h - 0.6];
   c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 3, y + by[0]); c.lineTo(x + 3, y + by[1]); c.stroke();
 }
+// riding ducks flap in short bursts, then rest with wings down (frames: up, middle, down, middle)
+const flapBeat = t => { const u = t % 2.7; return u < 1 ? Math.floor(u * 8) % 4 : 2; };
 function drawDuck(c, x, y, s, face, ph, o = {}) {
   const t = o.t ?? performance.now() / 1000, bob = Math.sin(ph) * 2;
   c.save(); c.translate(x, y);
@@ -4667,7 +4669,7 @@ function drawBoat(c, b, t) {
       drawDuck(c, wx + jx, wy + 4 - hop, 0.62, face, t * 6, { prank: true, prankBody: '#ff5a4e', air: true, t });
       c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx + jx - 8 * face, wy - 6); c.quadraticCurveTo(wx + jx - 14 * face, wy - 18, wx + jx - 10 * face, wy - 24); c.stroke();
       c.fillStyle = Math.floor(t * 20) % 2 ? '#ffe27a' : '#ff9f1c'; drawStar4(c, wx + jx - 10 * face, wy - 25, 5 + Math.random() * 3, t * 10);
-    } else drawDuck(c, wx, wy + 4 - hop, 0.62, face, t * 6 + i, { gold: s.gold, acc: seatAcc(s), air: true, mood: b.sootT > 0 ? 'dizzy' : 'happy', t });
+    } else drawDuck(c, wx, wy + 4 - hop, 0.62, face, t * 6 + i, { gold: s.gold, acc: seatAcc(s), air: true, mood: b.sootT > 0 ? 'dizzy' : 'happy', fi: flapBeat(t + i * 0.9), t });
   });
   const ax = Math.cos(rot) * 4, ay = Math.sin(rot) * 4 - 4, pop = b.capT > 0 ? 1 + Math.sin((1 - b.capT / 0.3) * Math.PI) * 0.22 : 1;
   c.save(); c.translate(ax, ay); c.scale(pop, pop);
