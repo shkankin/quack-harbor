@@ -2,10 +2,13 @@
 const CACHE = 'quack-harbor-v1.9';
 const FONTS = 'quack-harbor-fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'peerjs.min.js'];
+// character pictures listed in art/art.json, so they work offline from the first visit
+const saveArt = c => fetch('art/art.json', { cache: 'no-cache' }).then(r => (r.ok ? c.put('art/art.json', r.clone()).then(() => r.json()) : {}))
+  .then(j => Promise.all([...new Set(Object.values(j).map(a => a && a.src).filter(Boolean))].map(f => c.add('art/' + f).catch(() => {})))).catch(() => {});
 // the page itself must cache; a missing icon must not block the install
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
-    .then(c => c.addAll(['./', 'index.html']).then(() => Promise.all(SHELL.slice(2).map(u => c.add(u).catch(() => {})))))
+    .then(c => c.addAll(['./', 'index.html']).then(() => Promise.all(SHELL.slice(2).map(u => c.add(u).catch(() => {})))).then(() => saveArt(c)))
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {

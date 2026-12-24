@@ -5,13 +5,13 @@ The game loads all 31 pictures below today, with no code changes. Anything you s
 ## How to use
 
 1. Do each character in one Gemini chat. Make its **first** pose, retry until you love it, then attach that picture to every later prompt for that character and add: *"Same character as the attached image: identical colors, proportions and outline. Only the pose changes."*
-2. Save as PNG. JPEG smears the backdrop edge.
+2. Save at full size. PNG is best; large JPEGs also worked for the duck.
 3. In the game: Edit > Art Studio, pick the character and pose, upload. The green or magenta backdrop is removed and trimmed for you. Adjust Size and position next to the built-in art.
 4. Tap **Download files**, then put the PNGs and `art.json` in a folder named `art` beside `index.html`.
 
 **Order that pays off fastest:** duck, hippo, prank duck, gator, jelly, seal, walrus, octo. Finish a character before starting the next, because a half-done one reuses its first pose. Match the first duck's style everywhere.
 
-## Duck
+## Duck (done, in `art/`)
 
 ### `duck-walk.png`
 

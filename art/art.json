@@ -1,0 +1,47 @@
+{
+  "duck.walk": {
+    "src": "duck-walk.png",
+    "scale": 0.827,
+    "ax": 0.471,
+    "ay": 0.937,
+    "hx": 5.0,
+    "hy": -21.0,
+    "hs": 1.22
+  },
+  "duck.teeter": {
+    "src": "duck-teeter.png",
+    "scale": 0.881,
+    "ax": 0.463,
+    "ay": 0.938,
+    "hx": 4.4,
+    "hy": -21.0,
+    "hs": 1.22
+  },
+  "duck.hop": {
+    "src": "duck-hop.png",
+    "scale": 0.901,
+    "ax": 0.472,
+    "ay": 0.943,
+    "hx": 7.7,
+    "hy": -19.7,
+    "hs": 1.22
+  },
+  "duck.swim": {
+    "src": "duck-swim.png",
+    "scale": 0.827,
+    "ax": 0.471,
+    "ay": 0.95,
+    "hx": 5.0,
+    "hy": -14.9,
+    "hs": 1.22
+  },
+  "duck.happy": {
+    "src": "duck-happy.png",
+    "scale": 0.827,
+    "ax": 0.471,
+    "ay": 0.937,
+    "hx": 5.0,
+    "hy": -21.0,
+    "hs": 1.22
+  }
+}
