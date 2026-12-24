@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.8.1">
+<meta name="app-version" content="1.9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -377,6 +377,12 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
 .pal b{font-family:var(--f-display);font-weight:400;font-size:16px;}
 .pal small{font-size:12px;color:var(--rc);font-weight:900;}
 .pal.unknown{box-shadow:inset 0 -4px 0 var(--line);opacity:.8;}
+#pond-cv{display:block;width:100%;height:min(60vh,560px);border-radius:20px;touch-action:none;cursor:pointer;}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px 16px;padding:8px 4px;}
+.album .frame:nth-child(even){transform:rotate(2deg);}
+.album .frame small{font-size:13px;font-weight:900;color:var(--ink);opacity:.75;text-align:center;}
+.album .frame .ph{width:100%;aspect-ratio:4/3;border-radius:6px;background:#e6dcc6;color:#a89878;display:grid;place-items:center;}
+.album .frame .ph .ic{width:44px;height:44px;}
 .pal.on{background:#fff6c9;box-shadow:inset 0 0 0 4px var(--gold),inset 0 -4px 0 var(--gold-d);}
 .stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
 .sticker{background:#fff;border-radius:18px;padding:12px 10px;display:grid;justify-items:center;gap:4px;text-align:center;box-shadow:inset 0 -4px 0 var(--line);}
@@ -614,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.8.1</p>
+    <p class="ver">Quack Harbor v1.9</p>
   </div>
 </section>
 
@@ -639,7 +645,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <div class="world-dots" id="world-dots"></div>
     <div class="home-extras">
       <div class="jar-box"><div class="jar"><i id="jar-fill"></i><span class="ic" data-ic="star"></span></div><div><b id="jar-count">0/10</b><small>Star jar</small></div></div>
-      <div class="trophies" id="home-trophies" aria-label="Bosses put to sleep"></div>
+      <div class="trophies" id="home-trophies" role="button" tabindex="0" aria-label="Bosses put to sleep. Open the Captain's Album"></div>
     </div>
     <div class="row">
       <button class="btn warm" id="btn-shop"><span class="ic" data-ic="wrench"></span>Upgrades</button>
@@ -842,11 +848,21 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
 </section>
 
 <section class="screen" id="scr-pals" hidden>
-  <div class="card wide"><button class="back" data-back aria-label="Back">‹</button><h2>Duck Pals</h2><p id="pals-count"></p><div class="pals" id="pals-grid"></div></div>
+  <div class="card wide"><button class="back" data-back aria-label="Back">‹</button><h2>Duck Pals</h2><p id="pals-count"></p><button class="btn go" id="btn-pond"><span class="ic" data-ic="duck"></span>Visit the Pal Pond</button><div class="pals" id="pals-grid"></div></div>
+</section>
+
+<section class="screen" id="scr-pond" hidden>
+  <div class="card wide"><button class="back" id="pond-back" aria-label="Back">‹</button><h2>Pal Pond</h2><p id="pond-text"></p>
+    <canvas id="pond-cv" aria-label="Your duck pals swimming in a pond"></canvas>
+    <button class="btn go" id="pond-hatch"><span class="ic" data-ic="egg"></span>Hatch a pal</button></div>
+</section>
+
+<section class="screen" id="scr-album" hidden>
+  <div class="card wide"><button class="back" id="album-back" aria-label="Back">‹</button><h2>Captain's Album</h2><p id="album-count"></p><div class="album" id="album-grid"></div></div>
 </section>
 
 <section class="screen" id="scr-stickers" hidden>
-  <div class="card wide"><button class="back" data-back aria-label="Back">‹</button><h2>Sticker Book</h2><p id="stickers-count"></p><div class="stickers" id="stickers-grid"></div></div>
+  <div class="card wide"><button class="back" data-back aria-label="Back">‹</button><h2>Sticker Book</h2><p id="stickers-count"></p><button class="btn go" id="btn-album"><span class="ic" data-ic="camera"></span>Captain's Album</button><div class="stickers" id="stickers-grid"></div></div>
 </section>
 
 <section class="screen" id="scr-log" hidden>
@@ -928,6 +944,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
 const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');   // names typed by players, before innerHTML
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
 /* ---------- icons (inline SVG) ---------- */
@@ -2280,6 +2297,7 @@ function sendDuckToShore(d) {
   G.delivered++; PROFILE.ducks = (PROFILE.ducks || 0) + 1;
   addCoins(d.x, d.y, d.gold ? ECON.gold : ECON.duck);
   if (G.boss) G.boss.zz++;
+  if (G.pirates) G.pirates.charge++;   // swept-home ducks load the Duck Cannon too, or the fight can't be won
   if (G.delivered >= G.P.goal) winLevel();
 }
 
@@ -2516,6 +2534,7 @@ function ejectPranks(how) {
 function kaboom() {
   const b = G.boat;
   b.seats = b.seats.filter(s => !s.prank); b.prankT = 0;
+  if (G.won) { fizzle(b.x, b.y); return; }   // the level is over: no soot, no lost star
   if (G.mode === 'little') {
     SFX.pop(); SFX.jar(); say(b.x, b.y - 84, 'POP!', '#ff7ac0', 50);
     burst(b.x, b.y, 50, { type: 'confetti', col: ['#ff6a55', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff', '#ff7ac0'], up: -200, g: 260, max: 320 });
@@ -6531,6 +6550,28 @@ function queueArtSave(k) {
   clearTimeout(artSaveT);
   artSaveT = setTimeout(() => { const A = ART.device[k]; if (!A) return; ArtDB.put(k, { data: A.src, frames: A.frames, fps: A.fps, scale: A.scale, ax: A.ax, ay: A.ay, hx: A.hx, hy: A.hy, name: A.name }).catch(() => toast('Could not save', 'This browser blocked saving pictures.', 'alert', '#ff5a4e')); }, 300);
 }
+/* AI picture tools often give a flat backdrop instead of a see-through one: if all four corners are the same
+   solid colour, fade that colour out, clean the coloured fringe, and trim the empty edges */
+function cutBackdrop(cv2) {
+  const w = cv2.width, h = cv2.height, c = cv2.getContext('2d'), im = c.getImageData(0, 0, w, h), d = im.data;
+  const at = (x, y) => { const i = (y * w + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; }, K = at(2, 2);
+  const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  if ([K, at(w - 3, 2), at(2, h - 3), at(w - 3, h - 3)].some(q => q[3] < 250 || far(q, K) > 40)) return cv2;
+  const green = K[1] > 150 && K[0] < 120 && K[2] < 120, magenta = K[0] > 150 && K[2] > 150 && K[1] < 120;
+  if (!green && !magenta) return cv2;   // only the two backdrop colours the prompts ask for, so white ducks stay whole
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let i = 0, n = 0; i < d.length; i += 4, n++) {
+    const m = Math.hypot(d[i] - K[0], d[i + 1] - K[1], d[i + 2] - K[2]), a = clamp((m - 80) / 70, 0, 1);
+    if (a < 1) { if (green) d[i + 1] = Math.min(d[i + 1], Math.max(d[i], d[i + 2])); else { d[i] = Math.min(d[i], d[i + 1]); d[i + 2] = Math.min(d[i + 2], d[i + 1]); } }
+    d[i + 3] = Math.round(d[i + 3] * a);
+    if (d[i + 3] > 24) { const x = n % w, y = (n / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return cv2;
+  c.putImageData(im, 0, 0);
+  if (w >= h * 1.8) return cv2;   // animation strips keep their even frames
+  const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext('2d').drawImage(cv2, -x0, -y0); return out;
+}
 $('art-file').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const url = URL.createObjectURL(f), img = new Image();
@@ -6538,7 +6579,7 @@ $('art-file').addEventListener('change', e => {
     let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, 4096 / w, 1024 / h);
     const cv2 = document.createElement('canvas'); cv2.width = Math.round(w * k); cv2.height = Math.round(h * k);
     cv2.getContext('2d').drawImage(img, 0, 0, cv2.width, cv2.height); URL.revokeObjectURL(url);
-    const data = cv2.toDataURL('image/png'), S = ART_SLOTS[ART_SEL.slot], frames = w >= h * 1.8 ? Math.max(1, Math.round(w / h)) : 1;
+    const data = cutBackdrop(cv2).toDataURL('image/png'), S = ART_SLOTS[ART_SEL.slot], frames = w >= h * 1.8 ? Math.max(1, Math.round(w / h)) : 1;
     const key = curArtKey(), cfg = { data, frames, fps: 8, scale: 1, ax: S.ax, ay: S.ay, hx: 9, hy: -13, name: f.name };
     ArtDB.put(key, cfg).catch(() => {}).finally(() => { ART.device[key] = makeArt(ART_SEL.slot, cfg, data); SFX.buy(); renderArt(); });
   };
@@ -6676,14 +6717,14 @@ function renderSetup() {
     PLAYER_COLORS.forEach(c => { const b = document.createElement('button'); b.className = 'sw' + (c === SETUP.color ? ' on' : ''); b.style.setProperty('--c', c); b.setAttribute('aria-label', 'Color ' + c); b.addEventListener('click', () => { SETUP.color = c; SFX.click(); [...sw.children].forEach(x => x.classList.toggle('on', x === b)); paintSetupAvatar(); }); sw.append(b); });
     paintSetupAvatar();
   } else if (st === 'age') {
-    body.innerHTML = `<h2>How old is ${name}?</h2><p>This sets how tricky the game is. You can change it later in Edit.</p><div class="choice-grid three">` +
+    body.innerHTML = `<h2>How old is ${esc(name)}?</h2><p>This sets how tricky the game is. You can change it later in Edit.</p><div class="choice-grid three">` +
       choiceHtml('age-little', 'little', SETUP.mode === 'little', 'Little Captain', 'Ages 2–3', 'No hearts to lose. Ducks wait on the dock until you come.') +
       choiceHtml('age-big', 'big', SETUP.mode === 'big', 'Big Captain', 'Ages 4–5', 'Three hearts, sneaky creatures, and bosses.') +
       choiceHtml('age-grown', 'grown', SETUP.mode === 'grown', 'Grown-up', 'Older kids and adults', 'Quick ducks, more creatures, short warnings.') + '</div>';
     bindChoices(v => { SETUP.mode = v; if (!SETUP.steerPicked) SETUP.steer = MODES[v].steer; });
   } else if (st === 'steer') {
     const kid = SETUP.mode !== 'grown';
-    body.innerHTML = `<h2>How should ${name} steer?</h2><p>Both work with one finger. You can switch later in Edit.</p><div class="choice-grid">` +
+    body.innerHTML = `<h2>How should ${esc(name)} steer?</h2><p>Both work with one finger. You can switch later in Edit.</p><div class="choice-grid">` +
       choiceHtml('steer-tap', 'tap', SETUP.steer === 'tap', 'Tap to go', '', 'Tap or hold where the boat should sail.', kid ? 'Best for ages 2–5' : '') +
       choiceHtml('steer-stick', 'stick', SETUP.steer === 'stick', 'Joystick', '', 'Drag anywhere and steer like a game controller.', kid ? '' : 'Best for grown-ups') + '</div>';
     bindChoices(v => { SETUP.steer = v; SETUP.steerPicked = true; });
@@ -6694,7 +6735,7 @@ function renderSetup() {
     bindChoices(v => { SETUP.view = v; });
   } else {
     const chips = [MODES[SETUP.mode].name, SETUP.steer === 'tap' ? 'Tap to go' : 'Joystick', SETUP.view === 'close' ? 'Close-up board' : 'Whole board'];
-    body.innerHTML = `<div class="ready"><div class="avatar xl" id="setup-avatar"></div><h2>Ready, Captain ${name}!</h2><p>The ducks are waiting. Bring them home to the shore.</p><div class="ready-chips">${chips.map(c => `<span>${c}</span>`).join('')}</div><button class="link" id="setup-home">Go to my harbor instead</button></div>`;
+    body.innerHTML = `<div class="ready"><div class="avatar xl" id="setup-avatar"></div><h2>Ready, Captain ${esc(name)}!</h2><p>The ducks are waiting. Bring them home to the shore.</p><div class="ready-chips">${chips.map(c => `<span>${c}</span>`).join('')}</div><button class="link" id="setup-home">Go to my harbor instead</button></div>`;
     paintSetupAvatar();
     $('setup-home').addEventListener('click', () => finishSetup(false));
   }
@@ -7423,7 +7464,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.8.1', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7589,7 +7630,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.8.1';
+const LOG_MAX = 500, APP_VER = '1.9';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
@@ -7975,7 +8016,7 @@ function mpUi(state, arg) {
   else if (state === 'stopped') { mpPanel('mp-pick'); mpSay('mp-pick-msg', ''); }
   mpHomeLabel();
 }
-function mpHomeLabel() { const b = $('btn-together'); if (b) b.innerHTML = `${icon('boat')}${mpConnected() ? 'Playing with ' + String(peerName()).slice(0, 14) : 'Play together'}`; }
+function mpHomeLabel() { const b = $('btn-together'); if (b) b.innerHTML = `${icon('boat')}${mpConnected() ? 'Playing with ' + esc(String(peerName()).slice(0, 14)) : 'Play together'}`; }
 function mpHostBegin(tries = 0) {
   mpPanel('mp-hosting'); $('btn-mp-start').hidden = true;
   const code = mpTestMode() && window.MP_TEST_CODE ? MP_TEST_CODE : String(randi(1000, 9999));
@@ -8417,7 +8458,7 @@ function drawGift(c, p, t) {
   c.fillStyle = '#ffd23f'; c.fillRect(x - 3.5, y - 14, 7, 27); c.fillRect(x - 15, y - 4, 30, 6);
   c.beginPath(); c.arc(x - 6, y - 17, 5.5, 0, 7); c.arc(x + 6, y - 17, 5.5, 0, 7); c.fill();
 }
-function drawGull(c, g, t) {
+function drawGiftGull(c, g, t) {
   const flap = Math.sin(g.ph * 9), y = g.y - 110 + Math.sin(g.ph * 3) * 6;
   c.fillStyle = 'rgba(10,50,80,.16)'; c.beginPath(); c.ellipse(g.x, g.y + 6, 26, 8, 0, 0, 7); c.fill();
   c.save(); c.translate(g.x, y); c.scale(g.dir * 1.15, 1.15); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -8682,10 +8723,140 @@ drawPlayThings = function (c, t) {
 const _drawWeatherWorldV18 = drawWeatherWorld;
 drawWeatherWorld = function (c, t) {
   if (G && G.bridges && G.bridges.length) { G.bridges.forEach(br => drawBridge(c, br, t)); for (const d of G.ducks) if (onBridge(d)) drawDuckEntity(c, d, t); }
-  if (G) (G.gulls || []).forEach(g => drawGull(c, g, t));
+  if (G) (G.gulls || []).forEach(g => drawGiftGull(c, g, t));
   _drawWeatherWorldV18(c, t);
 };
 
+
+/* =====================================================================
+   PAL POND — every hatched pal swims here together. Tap a pal to say hi,
+   tap the water to toss bread. Nothing to win and nothing to lose.
+   ===================================================================== */
+SCREENS.push('scr-pond', 'scr-album');
+let POND = null, pondAnim = 0;
+function openPond() {
+  const have = PALS.filter(p => PROFILE.pals[p.id]);
+  $('pond-text').textContent = have.length ? 'Tap a pal to say hi. Tap the water to toss some bread!' : 'The pond is quiet. Hatch your first pal and it will swim here!';
+  $('pond-hatch').hidden = have.length > 0;
+  show('scr-pond');
+  POND = { w: 0, h: 0, t: 0, last: performance.now(), bread: [], fx: [], pals: have.map(def => ({ def, x: 0, y: 0, tx: 0, ty: 0, face: Math.random() < 0.5 ? -1 : 1, ph: rand(0, 6), wait: rand(0, 3), hop: 0, name: 0 })) };
+  pondSize();
+  cancelAnimationFrame(pondAnim); pondAnim = requestAnimationFrame(pondLoop);
+}
+function pondSpot() { return { x: rand(50, POND.w - 50), y: rand(80, POND.h - 34) }; }
+function pondSize() {
+  const cv2 = $('pond-cv'), dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(200, cv2.clientWidth), h = Math.max(180, cv2.clientHeight);
+  if (POND.w === w && POND.h === h) return;
+  const first = !POND.w, kx = w / (POND.w || w), ky = h / (POND.h || h);
+  POND.w = w; POND.h = h; cv2.width = Math.round(w * dpr); cv2.height = Math.round(h * dpr); POND.dpr = dpr;
+  for (const p of POND.pals) { if (first) { Object.assign(p, pondSpot()); p.tx = p.x; p.ty = p.y; } else { p.x *= kx; p.tx *= kx; p.y *= ky; p.ty *= ky; } }
+  for (const b of POND.bread) { b.x *= kx; b.y *= ky; }
+}
+const pondScale = () => clamp(Math.sqrt(POND.w * POND.h / Math.max(8, POND.pals.length)) / 82, 1.05, 2.1);
+function pondLoop(now) {
+  if (!POND || CUR !== 'scr-pond') { POND = null; return; }
+  const dt = Math.min(0.05, Math.max(0, (now - POND.last) / 1000)); POND.last = now; POND.t += dt;
+  pondSize(); updatePond(dt); drawPond(); pondAnim = requestAnimationFrame(pondLoop);
+}
+function updatePond(dt) {
+  const s = pondScale();
+  for (const p of POND.pals) {
+    p.ph += dt * 3; p.hop = Math.max(0, p.hop - dt); p.name = Math.max(0, p.name - dt);
+    let food = null, fd = Infinity;
+    for (const b of POND.bread) { const d = dist(p.x, p.y, b.x, b.y); if (d < fd) { fd = d; food = b; } }
+    if (food && fd < 16 * s) { food.bites--; p.hop = 0.45; p.wait = 0.8; POND.fx.push({ x: p.x, y: p.y - 30 * s, t: 0 }); SFX.plop(); p.tx = p.x; p.ty = p.y; if (food.bites <= 0) POND.bread.splice(POND.bread.indexOf(food), 1); }
+    const go = food && p.wait <= 0 ? food : { x: p.tx, y: p.ty }, dx = go.x - p.x, dy = go.y - p.y, d = Math.hypot(dx, dy);
+    if (d > 3) { const st = Math.min(d, (food ? 95 : 24) * dt); p.x += dx / d * st; p.y += dy / d * st; if (Math.abs(dx) > 4) p.face = dx > 0 ? 1 : -1; }
+    p.wait -= dt;
+    if (!food && d <= 3 && p.wait <= 0) { const q = pondSpot(); p.tx = q.x; p.ty = q.y; p.wait = rand(1, 5); }
+  }
+  for (let i = 0; i < POND.pals.length; i++) for (let j = i + 1; j < POND.pals.length; j++) {   // give each other a little room
+    const a = POND.pals[i], b = POND.pals[j], dx = b.x - a.x, dy = (b.y - a.y) * 1.5, d = Math.hypot(dx, dy) || 1, m = 40 * s;
+    if (d < m) { const k = (m - d) * Math.min(1, dt * 3) / 2; a.x -= dx / d * k; b.x += dx / d * k; a.y -= dy / d * k; b.y += dy / d * k; }
+  }
+  for (const p of POND.pals) { p.x = clamp(p.x, 34, POND.w - 34); p.y = clamp(p.y, 74, POND.h - 24); }
+  for (const b of POND.bread) b.t += dt;
+  POND.bread = POND.bread.filter(b => b.t < 12);
+  for (const f of POND.fx) f.t += dt;
+  POND.fx = POND.fx.filter(f => f.t < 0.9);
+}
+function drawPond() {
+  const c = $('pond-cv').getContext('2d'), { w, h, t, dpr } = POND, s = pondScale();
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5fd0dc'); g.addColorStop(1, '#2196bd'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2.5; c.lineCap = 'round';
+  for (let i = 0; i < 16; i++) { const x = (i * 173 + t * 6) % (w + 60) - 30, y = 70 + (i * 97) % Math.max(1, h - 80); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 13, y - 5, x + 26, y); c.stroke(); }
+  c.fillStyle = '#e9cf8f'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); for (let x = w; x >= -20; x -= 20) c.lineTo(x, 42 + Math.sin(x * 0.02) * 6); c.fill();
+  c.fillStyle = '#6cc65a'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); for (let x = w; x >= -20; x -= 20) c.lineTo(x, 32 + Math.sin(x * 0.02) * 6); c.fill();
+  for (let x = 40, i = 0; x < w; x += 118, i++) cattails(c, x, 48 + Math.sin(x * 0.02) * 6, 3 + i % 2);
+  [[0.09, 0.9, 24], [0.92, 0.84, 28], [0.8, 0.95, 18]].forEach(([x, y, r], i) => { c.fillStyle = '#43ab5c'; c.beginPath(); c.moveTo(x * w, y * h); c.ellipse(x * w, y * h, r, r * 0.6, 0, 0.35 + i, Math.PI * 2 + i); c.closePath(); c.fill(); });
+  for (const b of POND.bread) { c.globalAlpha = Math.min(1, 12 - b.t); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2; c.beginPath(); c.ellipse(b.x, b.y + 4, 15 + Math.sin(t * 4) * 2, 7, 0, 0, 7); c.stroke(); c.fillStyle = '#c98a4b'; rr(c, b.x - 9, b.y - 7, 18, 13, 5); c.fill(); c.fillStyle = '#ffe9c0'; rr(c, b.x - 6.5, b.y - 5, 13, 9, 4); c.fill(); c.globalAlpha = 1; }
+  for (const p of POND.pals.slice().sort((a, b) => a.y - b.y)) {
+    const k = p.hop > 0 ? Math.sin(p.hop / 0.45 * Math.PI) : 0;
+    drawDuck(c, p.x, p.y + Math.sin(p.ph) * 2 - k * 16, s, p.face, p.ph, { swim: k < 0.15, air: k >= 0.15, flap: k, mood: k > 0 || p.name > 0 ? 'happy' : 'calm', body: p.def.body, wing: p.def.wing, acc: p.def.acc, rot: Math.sin(p.ph * 0.8) * 0.05, t });
+  }
+  for (const f of POND.fx) { c.globalAlpha = 1 - f.t / 0.9; c.fillStyle = '#ff6fa8'; drawHeartShape(c, f.x, f.y - f.t * 34, 10); }
+  c.globalAlpha = 1;
+  for (const p of POND.pals) if (p.name > 0) txt(c, p.def.name, clamp(p.x, 60, w - 60), Math.max(20, p.y - 36 * s), 20, '#fff', 'rgba(20,59,82,.9)', 5);
+}
+$('pond-cv').addEventListener('pointerdown', e => {
+  if (!POND) return; e.preventDefault(); Sound.init();
+  const box = $('pond-cv').getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, s = pondScale();
+  let hit = null, bd = 32 * s;
+  for (const p of POND.pals) { const d = dist(x, y, p.x, p.y - 10 * s); if (d < bd) { bd = d; hit = p; } }
+  if (hit) { hit.hop = 0.45; hit.name = 1.8; hit.wait = 1.2; hit.tx = hit.x; hit.ty = hit.y; POND.fx.push({ x: hit.x, y: hit.y - 34 * s, t: 0 }); SFX.quack(1 + (PALS.indexOf(hit.def) % 8) * 0.09); return; }
+  if (!POND.pals.length) { SFX.plop(); return; }
+  if (POND.bread.length >= 6) POND.bread.shift();
+  POND.bread.push({ x: clamp(x, 34, POND.w - 34), y: clamp(y, 78, POND.h - 24), t: 0, bites: 3 }); SFX.plop();
+});
+$('btn-pond').addEventListener('click', () => { SFX.click(); openPond(); });
+$('pond-back').addEventListener('click', () => { SFX.click(); renderPals(); });
+$('pond-hatch').addEventListener('click', () => { SFX.click(); renderEggs(); });
+
+/* =====================================================================
+   CAPTAIN'S ALBUM — a photo from each boss and the pirates. Only the date,
+   stars and outfit are saved; the picture is redrawn, so it takes no room.
+   ===================================================================== */
+const ALBUM_LOOK = ['name', 'color', 'hat', 'glass', 'frame'];
+function albumSnap(id, stars) {
+  if (!PROFILE) return; PROFILE.album = PROFILE.album || {};
+  if (PROFILE.album[id]) return;   // the first photo is the keepsake
+  const look = {}; ALBUM_LOOK.forEach(k => { look[k] = PROFILE[k]; });
+  PROFILE.album[id] = { day: todayStr(), stars, look }; persist();
+}
+const _showWinAlbum = showWin;
+showWin = function () {
+  const id = !G ? null : G.pirates ? 'pirates' : G.isBoss ? G.world.id : null, lost = G ? G.lost : 0, little = G && G.mode === 'little';
+  const r = _showWinAlbum.apply(this, arguments);
+  if (id) albumSnap(id, little ? (lost <= 1 ? 3 : lost <= 3 ? 2 : 1) : lost === 0 ? 3 : lost === 1 ? 2 : 1);
+  return r;
+};
+function renderAlbum() {
+  const grid = $('album-grid'), me = PROFILE, album = me.album || {}; grid.innerHTML = '';
+  const pages = WORLDS.map(w => ({ id: w.id, got: me.trophies.includes(w.id), who: w.boss, cap: n => `${n} put ${w.boss} to sleep!`, draw: () => drawFrame(w) }));
+  pages.push({ id: 'pirates', got: !!(me.pirates && me.pirates.wins), who: 'Captain Squawk', cap: n => `${n} saved the harbor!`, draw: () => drawPirateFrame(true) });
+  pages.forEach(pg => {
+    const el = document.createElement('div'), rec = album[pg.id]; el.className = 'frame';
+    const cap = document.createElement('b'), sub = document.createElement('small');
+    if (pg.got) {
+      const pic = document.createElement('canvas'), src = $('frame-canvas'); pic.width = src.width; pic.height = src.height;
+      const oldCap = $('frame-caption').textContent;
+      try { PROFILE = { ...me, ...(rec ? rec.look : {}) }; pg.draw(); } finally { PROFILE = me; $('frame-caption').textContent = oldCap; }
+      pic.getContext('2d').drawImage(src, 0, 0); el.append(pic);
+      cap.textContent = pg.cap(rec ? rec.look.name : me.name);
+      sub.textContent = rec ? `${new Date(rec.day + 'T12:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })} · ${'★'.repeat(rec.stars)}` : 'A happy memory';
+    } else { el.insertAdjacentHTML('beforeend', `<div class="ph">${icon('lock')}</div>`); cap.textContent = '???'; sub.textContent = `Beat ${pg.who} to take this photo`; }
+    el.append(cap, sub); grid.append(el);
+  });
+  $('album-count').textContent = `${pages.filter(x => x.got).length} of ${pages.length} photos taken.`;
+  show('scr-album');
+}
+let ALBUM_BACK = 'home';
+$('btn-album').addEventListener('click', () => { SFX.click(); ALBUM_BACK = 'stickers'; renderAlbum(); });
+$('home-trophies').addEventListener('click', () => { SFX.click(); ALBUM_BACK = 'home'; renderAlbum(); });
+$('home-trophies').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('home-trophies').click(); } });
+$('album-back').addEventListener('click', () => { SFX.click(); if (ALBUM_BACK === 'stickers') renderStickers(); else renderHome(); });
+hydrateIcons();
 </script>
 <script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
