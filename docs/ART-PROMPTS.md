@@ -503,7 +503,7 @@ Edit the attached image. Keep the exact same seal pup: identical colors, outline
 
 ## Sneezy Walrus (boss)
 
-### `walrus-sheet` (all poses, attach `hippo-sheet`; replaces the single prompts below)
+### `walrus-sheet` (done; all poses, attach `hippo-sheet`; replaces the single prompts below)
 
 ```text
 Create one sprite sheet of a brand-new character: a big, chubby, friendly walrus with a cold. The attached image is a finished hippo sheet from the same game. Match its drawing style exactly (thick even dark outline, smooth cel shading, soft shadow, glossy highlight from the upper left) and match its layout exactly (same grid, same spacing, same character size, same bust shape). Do not draw the hippo.
@@ -568,7 +568,7 @@ Edit the attached image. Keep the exact same walrus: identical colors, outline t
 
 ## Gummy Octo (boss)
 
-### `octo-sheet` (all poses, attach `hippo-sheet`; replaces the single prompts below)
+### `octo-sheet` (done; all poses, attach `hippo-sheet`; replaces the single prompts below)
 
 ```text
 Create one sprite sheet of a brand-new character: a big, chubby, friendly gummy-candy octopus. The attached image is a finished hippo sheet from the same game. Match its drawing style exactly (thick even dark outline, smooth cel shading, soft shadow, glossy highlight from the upper left) and match its layout exactly (same grid and spacing). Do not draw the hippo.
@@ -629,6 +629,171 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Edit the attached image. Keep the exact same octopus: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the mouth is a small crooked smirk, and two front tentacle tips are touching each other like a schemer rubbing their hands together. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
+```
+
+## Scenery and hats (attach `hippo-sheet` as the style guide)
+
+These need drawing code before the game can load them. Claude adds that when a sheet arrives.
+
+### `harbor-sheet`
+
+```text
+Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 15 separate objects, evenly spaced in 3 rows of 5, each centered in its own invisible cell and filling about 80% of it. Straight-on front view, seen very slightly from above. Every object is complete, with a dark outline all the way around it. Leave a wide empty gap around every object, so nothing touches a neighbor or the image edge.
+
+ROW 1: five cozy seaside cottages. All five have exactly the same shape, size and position: a wide low cottage, a big rounded sloping roof wider than the walls, a small chimney on the right, one window on each side, and one plain closed dark-brown round-topped door exactly in the center, reaching the very bottom edge. The door is one sixth of the cottage's width. Nothing stands in front of the door. Only the colors change:
+1. Peach walls, coral red roof
+2. Pale blue walls, bright blue roof
+3. Cream walls, golden yellow roof
+4. Pale green walls, leaf green roof
+5. White walls, turquoise roof
+
+ROW 2, left to right:
+1. Round fluffy leafy tree with a short trunk
+2. Round leafy bush with small yellow and white flowers
+3. Palm tree with two coconuts
+4. Small clump of red, yellow and white daisies
+5. Small tuft of grass
+
+ROW 3, left to right:
+1. Open beach umbrella with red and white stripes on a pole
+2. Rolled-out blue and white striped beach towel with a small beach ball on it
+3. Sandcastle with three towers and a small red flag
+4. Cheerful orange starfish, no face
+5. Round red and white striped floating buoy with a small light on top
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, sand, grass patches, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
+```
+
+### `swamp-sheet`
+
+```text
+Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 15 separate objects, evenly spaced in 3 rows of 5, each centered in its own invisible cell and filling about 80% of it. Straight-on front view, seen very slightly from above, unless stated. Every object is complete, with a dark outline all the way around it. Leave a wide empty gap around every object, so nothing touches a neighbor or the image edge.
+
+ROW 1: five friendly swamp huts. All five have exactly the same shape, size and position: a wide low wooden plank hut on two very short stilts, a tall rounded thatched roof wider than the walls, one round glowing yellow window on the right, and one plain closed dark-brown round-topped door exactly in the center, reaching the very bottom edge. The door is one sixth of the hut's width. Nothing stands in front of the door. Only the thatch color changes:
+1. Moss green thatch
+2. Golden straw thatch
+3. Dark forest green thatch
+4. Warm reddish-brown thatch
+5. Yellow-green thatch
+
+ROW 2, left to right:
+1. Chubby swamp tree with a thick trunk and hanging moss
+2. Clump of five cattails with brown tops
+3. Leafy fern bush
+4. Cluster of three red mushrooms with white spots
+5. Cluster of three orange mushrooms with white spots
+
+ROW 3, left to right:
+1. Large round green lily pad with one notch, seen from above at an angle
+2. Same lily pad with a white and yellow water lily flower on it
+3. Long floating log lying horizontally, with moss patches and a cut end showing rings, about four times as long as it is tall
+4. Rounded gray rock with moss on top
+5. Short wooden post with a glowing yellow lantern
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, mud, grass patches, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
+```
+
+### `candy-sheet`
+
+```text
+Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 15 separate objects, evenly spaced in 3 rows of 5, each centered in its own invisible cell and filling about 80% of it. Straight-on front view, seen very slightly from above. Every object is complete, with a dark outline all the way around it. Leave a wide empty gap around every object, so nothing touches a neighbor or the image edge.
+
+ROW 1: five gingerbread houses. All five have exactly the same shape, size and position: a wide low gingerbread cottage with white icing trim, a big rounded frosting roof wider than the walls with white icing dripping along its edge and a few round candy buttons, one icing-framed window on each side, and one plain closed chocolate-brown round-topped door exactly in the center, reaching the very bottom edge. The door is one sixth of the house's width. Nothing stands in front of the door. Only the frosting color changes:
+1. Hot pink frosting
+2. Sky blue frosting
+3. Orange frosting
+4. Purple frosting
+5. Lemon yellow frosting
+
+ROW 2, left to right:
+1. Large round swirl lollipop, red and white, on a white stick
+2. Large round swirl lollipop, blue and white, on a white stick
+3. Large round swirl lollipop, purple and white, on a white stick
+4. Cluster of three sugary gumdrops: red, yellow and blue
+5. Red and white striped candy cane
+
+ROW 3, left to right:
+1. Cupcake with pink frosting and a cherry
+2. Fat white marshmallow
+3. Fat pale pink marshmallow
+4. Pink frosted donut with sprinkles, standing up
+5. Two wrapped candies, one orange and one purple
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green or mint on any object. No ground, shadows on the ground, water, sky, loose sprinkles, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
+```
+
+### `frosty-sheet`
+
+```text
+Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character. Use a dark blue outline.
+
+LAYOUT: wide 16:9 image with exactly 15 separate objects, evenly spaced in 3 rows of 5, each centered in its own invisible cell and filling about 80% of it. Straight-on front view, seen very slightly from above, unless stated. Every object is complete, with a dark blue outline all the way around it. Leave a wide empty gap around every object, so nothing touches a neighbor or the image edge.
+
+ROW 1: five cozy igloos. All five have exactly the same shape, size and position: a wide rounded igloo of white and pale blue snow blocks, a low rounded entrance arch in the center, and one plain closed dark-blue round-topped door inside the arch, exactly in the center, reaching the very bottom edge. The door is one sixth of the igloo's width. Nothing stands in front of the door. A small flag on top and a knitted garland around the dome change color:
+1. Red
+2. Bright blue
+3. Golden yellow
+4. Orange
+5. Leaf green
+
+ROW 2, left to right:
+1. Tall chubby pine tree covered in snow
+2. Small round pine tree covered in snow
+3. Jolly snowman with a carrot nose, simple coal eyes and a red scarf
+4. Cluster of pale blue ice crystals
+5. Snowy round bush with red berries
+
+ROW 3, left to right:
+1. Wide flat floating slab of ice lying horizontally, snowy on top, about four times as long as it is tall
+2. Small chunky floating piece of ice
+3. Gray rock with a thick cap of snow
+4. Small red wooden sled
+5. Short wooden post with a glowing yellow lantern and snow on top
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, snow patches, falling snow, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or animals. Only the 15 objects.
+```
+
+### `hats-sheet`
+
+```text
+Create one sprite sheet of hats for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character or any head.
+
+LAYOUT: wide 16:9 image with exactly 21 separate hats, evenly spaced in 3 rows of 7, each centered in its own invisible cell and filling about 75% of it. Straight-on front view, level, not tilted, left and right sides balanced. Each hat is shown empty, as if resting on an invisible round head of the same size in every cell. Every hat is complete, with a dark outline all the way around it. Leave a wide empty gap around every hat, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Navy blue boat captain's cap with a white band and a gold anchor badge
+2. Cone party hat with red and yellow stripes and a blue pompom
+3. Puffy white chef's hat
+4. White bunny ears with peach insides on a thin white headband
+5. Flower crown of red, yellow, white and blue flowers with green leaves
+6. Black pirate hat with gold trim and a friendly smiling skull
+7. Brown cowboy hat with a dark band
+
+ROW 2, left to right:
+1. Gold royal crown with red, blue and green jewels
+2. Silver viking helmet with two cream horns
+3. Beanie cap with red, yellow, blue and green panels and a yellow propeller on top
+4. Royal blue wizard hat with a bent tip and gold stars
+5. Golden spiral unicorn horn on a thin white headband with two small white ears
+6. Orange knitted beanie with a white pompom
+7. Bright blue baseball cap with the brim facing forward
+
+ROW 3, left to right:
+1. Tall black top hat with a red band
+2. Red firefighter helmet with a gold badge
+3. Delicate silver tiara with a light blue gem
+4. Glowing golden halo ring, floating, seen slightly from above
+5. Green frog hat with two big round frog eyes on top
+6. Green dinosaur hood with orange spikes along the top and two small white teeth on the brim
+7. Navy admiral's bicorne hat with gold trim and a white feather
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any hat. No heads, faces, hair, mannequins, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 21 hats.
 ```
 
 ## Phase 2: needs small code hooks first

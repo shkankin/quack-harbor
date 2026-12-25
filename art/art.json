@@ -774,5 +774,261 @@
     "ay": 0.879,
     "hx": 9,
     "hy": -24
+  },
+  "walrus.peek": {
+    "src": "walrus-peek.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ],
+    "frames": 4
+  },
+  "walrus.sneak": {
+    "src": "walrus-sneak.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ],
+    "frames": 2
+  },
+  "walrus.sleep": {
+    "src": "walrus-sleep.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.dizzy": {
+    "src": "walrus-dizzy.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ],
+    "frames": 2,
+    "fps": 3
+  },
+  "walrus.mad": {
+    "src": "walrus-mad.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.wow": {
+    "src": "walrus-wow.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.yawn": {
+    "src": "walrus-yawn.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.pop": {
+    "src": "walrus-pop.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.chew": {
+    "src": "walrus-chew.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "walrus.sneeze": {
+    "src": "walrus-sneeze.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      7,
+      7
+    ]
+  },
+  "octo.peek": {
+    "src": "octo-peek.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ],
+    "frames": 4
+  },
+  "octo.sneak": {
+    "src": "octo-sneak.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ],
+    "frames": 2
+  },
+  "octo.sleep": {
+    "src": "octo-sleep.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ]
+  },
+  "octo.dizzy": {
+    "src": "octo-dizzy.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ],
+    "frames": 2,
+    "fps": 3
+  },
+  "octo.mad": {
+    "src": "octo-mad.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ]
+  },
+  "octo.wow": {
+    "src": "octo-wow.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ]
+  },
+  "octo.yawn": {
+    "src": "octo-yawn.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ]
+  },
+  "octo.pop": {
+    "src": "octo-pop.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ],
+    "frames": 2
+  },
+  "octo.chew": {
+    "src": "octo-chew.webp",
+    "scale": 0.98,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 72,
+    "crown": 15.2,
+    "snot": [
+      0,
+      18
+    ]
   }
 }

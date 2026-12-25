@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.2">
+<meta name="app-version" content="1.9.3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -620,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.2</p>
+    <p class="ver">Quack Harbor v1.9.3</p>
   </div>
 </section>
 
@@ -4598,7 +4598,7 @@ function drawBoss(c, B, t) {
   }
   else if (B.state === 'leap') { const k = Math.min(1, B.t / 0.55); lift = Math.sin(k * Math.PI) * 120; sc *= 1 + Math.sin(k * Math.PI) * 0.15; sy = 1.15; sx = 0.9; mood = 'mad'; open = 1; }
   else if (B.state === 'dash') { mood = 'mad'; open = 1; }
-  else if (B.state === 'sneeze') { open = 1; mood = 'sleepy'; }
+  else if (B.state === 'sneeze') { open = 1; mood = 'sneeze'; }
   else if (B.state === 'yawn') { mood = 'sleepy'; open = Math.sin(Math.min(1, B.t / 1.2) * Math.PI); }
   else if (B.state === 'asleep') { mood = 'asleep'; }
   else if (B.zz > 0) mood = 'sleepy';
@@ -5163,7 +5163,7 @@ const ART_SLOTS = {
   gator: { label: 'Gator', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 100, ax: 0.5, ay: 0.5 },
   jelly: { label: 'Jelly', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 104, ax: 0.5, ay: 0.55 },
   seal: { label: 'Seal', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 100, ax: 0.5, ay: 0.55 },
-  walrus: { label: 'Walrus (boss)', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 100, ax: 0.5, ay: 0.5 },
+  walrus: { label: 'Walrus (boss)', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn', 'sneeze'], w: 100, ax: 0.5, ay: 0.5 },
   octo: { label: 'Octo (boss)', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 170, ax: 0.5, ay: 0.45 },
 };
 const STATE_HELP = {
@@ -5171,7 +5171,7 @@ const STATE_HELP = {
   hop: 'Mid-air, diving into the water.', swim: 'Floating in the water after a splash.', happy: 'Flying into your boat, and riding in it.',
   float: 'Swimming happily: Duck Pals and the decoy duck.', run: 'Dashing down the path.', wave: 'Waving hello at the door.', yawn: 'A big yawn: ducks at the door, bosses getting sleepy.', stretch: 'Stretching both wings at the door.',
   sneak: 'Creeping up on a boat, just before the chomp.',
-  peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', mad: 'Grumpy, mouth closed: a boss winding up, and between chomps.', wow: 'Surprised, for example inside a bubble.', chew: 'Munching happily after a chomp.',
+  peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', mad: 'Grumpy, mouth closed: a boss winding up, and between chomps.', wow: 'Surprised, for example inside a bubble. For the walrus: about to sneeze.', chew: 'Munching happily after a chomp. For the walrus: a happy laugh.', sneeze: 'The big CHOO!',
   start: 'Just wound up, at the door.', sink: 'Going under after a splash.', giggle: 'In your boat: the countdown starts.', swell: 'In your boat: swelling up.', burst: 'In your boat: about to pop!', toss: 'Bounced out of your boat.', broken: 'Flying off after the KABOOM.', dizzy: 'Dizzy after a bonk or a Twirl.',
 };
 const ART = { hosted: {}, device: {} };
@@ -5273,10 +5273,10 @@ function creatureFrame(A, st, mood, open, t, look) {
 }
 drawCreature = function (c, kind, mood = 'calm', open = 0, t = 0, crown = false, look = null) {
   const has = q => !!artEntry(kind, q);
-  const st = mood === 'asleep' ? 'sleep' : mood === 'dizzy' ? 'dizzy' : mood === 'sleepy' && open > 0.3 && has('yawn') ? 'yawn'
-    : mood === 'surprised' && has('wow') ? 'wow' : open > 0.45 ? 'pop' : mood === 'smug' && ART_BODY && has('chew') ? 'chew'
+  const st = mood === 'asleep' ? 'sleep' : mood === 'dizzy' ? 'dizzy' : mood === 'sneeze' && has('sneeze') ? 'sneeze' : (mood === 'sleepy' || mood === 'sneeze') && open > 0.3 && has('yawn') ? 'yawn'
+    : mood === 'happy' && has('chew') ? 'chew' : mood === 'surprised' && has('wow') ? 'wow' : open > 0.45 ? 'pop' : mood === 'smug' && ART_BODY && has('chew') ? 'chew'
     : mood === 'mad' && has('mad') ? 'mad' : (mood === 'smug' || mood === 'mad') && has('sneak') ? 'sneak' : 'peek';
-  const A = artFor(kind, st); if (!A) return _drawCreatureBuiltIn(c, kind, mood, open, t, crown, look);
+  const A = artFor(kind, st); if (!A) return _drawCreatureBuiltIn(c, kind, mood === 'sneeze' ? 'sleepy' : mood, open, t, crown, look);
   const wet = A.water && !ART_BODY;
   if (wet) { c.save(); c.beginPath(); c.moveTo(-90, -160); c.lineTo(90, -160); c.lineTo(90, A.water - 14); c.ellipse(0, A.water - 14, 90, 14, 0, 0, Math.PI); c.closePath(); c.clip(); }
   const sz = drawSprite(c, A, 0, 0, 1, 1, { fi: creatureFrame(A, st, mood, open, t, look) }, t, 0);
@@ -7533,7 +7533,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.2', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.3', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7699,7 +7699,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.2';
+const LOG_MAX = 500, APP_VER = '1.9.3';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);

@@ -1,5 +1,5 @@
 // Quack Harbor service worker. Bump CACHE on every release.
-const CACHE = 'quack-harbor-v1.9.2';
+const CACHE = 'quack-harbor-v1.9.3';
 const FONTS = 'quack-harbor-fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'peerjs.min.js'];
 // character pictures listed in art/art.json, so they work offline from the first visit.
