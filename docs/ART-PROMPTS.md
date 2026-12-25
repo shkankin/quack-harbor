@@ -47,7 +47,7 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 Your five finished pictures are frame 1 of their animations and stay in the game. These add the missing frames and poses. Recoloring applies to them too, so the 25 pals get every animation.
 
-- Make **one picture per frame**, not a strip. Separate pictures line up much better, and Claude joins them.
+- **One sheet works too** (tested with `duck-sheet`): all poses in one flat-green 16:9 picture, evenly spaced, nothing touching. Claude cuts and lines them up. Use single pictures to redo a pose.
 - Attach the picture named in each prompt's heading. Save using the name shown (PNG or JPEG) next to the first five.
 - Finish a whole animation before adding it. Any missing one keeps today's pose.
 - Reject a frame if the head or body changed size, or the outline got thicker or thinner.
@@ -80,7 +80,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both wings swept down low beside the body, at the bottom of a flap, beak open in a laugh. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Leap
+### Leap (done, from `duck-sheet`)
 
 **`duck-hop-2`** (attach `duck-hop.jpeg`)
 
@@ -88,7 +88,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: both wings swept downward for the next flap, feet tucked back. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Teeter
+### Teeter (done, from `duck-sheet`)
 
 **`duck-teeter-2`** (attach `duck-teeter.jpeg`)
 
@@ -96,7 +96,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: body in the same place, but the wings swap: the near wing is now high, the far wing low, one foot lifted, eyes looking down. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Waiting for rescue
+### Waiting for rescue (done, from `duck-sheet`)
 
 **`duck-swim-2`** (attach `duck-swim.jpeg`)
 
@@ -104,7 +104,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: beak open in a small worried quack, near wing slightly raised, eyes looking up for help. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Happy float (pals)
+### Happy float (pals) (done, from `duck-sheet`)
 
 **`duck-float-1`** (attach `duck-swim.jpeg`)
 
@@ -118,7 +118,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: a cheerful open-beak quack, happy eyes, tail feathers flicked up. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Run
+### Run (done, from `duck-sheet`)
 
 **`duck-run-1`** (attach `duck-walk.jpeg`)
 
@@ -132,7 +132,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: sprinting: both legs gathered under the body mid-stride, wings swept back, determined excited grin. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Wave hello
+### Wave hello (done, from `duck-sheet`)
 
 **`duck-wave-1`** (attach `duck-walk.jpeg`)
 
@@ -146,7 +146,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, near wing raised but tilted outward at the other end of the wave, big smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Yawn
+### Yawn (done, from `duck-sheet`)
 
 **`duck-yawn-1`** (attach `duck-walk.jpeg`)
 
@@ -166,7 +166,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet, sleepy half-open eyes, beak closed in a content smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Stretch
+### Stretch (done, from `duck-sheet`)
 
 **`duck-stretch-1`** (attach `duck-walk.jpeg`)
 
@@ -180,7 +180,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on tiptoes, both wings stretched up and out as far as they go, eyes closed, blissful smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Sleep
+### Sleep (done, from `duck-sheet`)
 
 **`duck-sleep-1`** (attach `duck-walk.jpeg`)
 
@@ -194,7 +194,7 @@ Edit the attached image. Keep the exact same duckling: identical colors, outline
 Edit the attached image. Keep the exact same duckling: identical colors, outline thickness, shading, head size, body size, camera angle, and position in the square frame, facing right. It is one frame of an animation, so anything not mentioned must not move. Change only the pose: standing on both feet fast asleep, chest puffed up on an in-breath, eye closed, tiny smile. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, motion lines, symbols, text, hat or extra objects.
 ```
 
-### Dizzy
+### Dizzy (done, from `duck-sheet`)
 
 **`duck-dizzy-1`** (attach `duck-walk.jpeg`)
 
@@ -252,6 +252,37 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 
 ```text
 Edit the attached image. Keep the exact same hippo: identical colors, outline thickness, shading, head size, body size, front view, and position in the square frame. Anything not mentioned must not move. Change only the expression to playful and sneaky: eyelids half lowered, both pupils looking slightly to the right, one eyebrow raised and the other low; the wide muzzle stays closed with one corner of the mouth pulled up, and both ears are tipped forward. Mischievous and funny for small children, never angry or scary. No crown. Keep the background perfectly flat solid pure green #00FF00, edge to edge. No shadow, water, symbols, text or extra objects.
+```
+
+### `hippo-sheet` (done, all poses; attach `hippo-peek` and `hippo-pop`)
+
+```text
+Create one sprite sheet of the exact purple hippo in the attached images. Same character in every pose: identical lavender and pink colors, thick dark purple outline, shading, ear shape, head size, body size and proportions. The first attached image is the closed-mouth reference, the second is the open-mouth reference. Do not redesign the hippo.
+
+LAYOUT: wide 16:9 image with exactly 15 hippos, evenly spaced in 3 rows of 5. Every hippo is drawn at the same scale, facing the viewer, centered in its own invisible cell. Show the head, shoulders and upper chest. The bottom of each chest is a complete smooth rounded curve with the same thick outline, like a rounded bust, never cut off flat. Leave a wide empty gap around every hippo, so nothing touches a neighbor or the image edge. The head and shoulders stay in the same position in every cell; only the face changes unless stated.
+
+ROW 1, left to right:
+1. Calm and friendly, mouth closed, eyes open, looking straight ahead
+2. Same as 1, but both eyes closed in a blink
+3. Same as 1, but eyes looking to the left side of the image
+4. Same as 1, but eyes looking to the right side of the image
+5. Surprised, eyes wide, eyebrows high, tiny round open mouth
+
+ROW 2, left to right:
+1. Sneaky, half-closed eyes, sly closed-mouth grin, one eyebrow raised
+2. Same as 1, but eyes looking sideways and a wider mischievous grin
+3. Playfully grumpy, eyebrows angled down, cheeks puffed, mouth closed
+4. Mouth half open, excited eyes, about to chomp
+5. Mouth open as wide as possible in a huge happy CHOMP, two big square teeth and tongue showing
+
+ROW 3, left to right:
+1. Chewing, mouth closed, both cheeks bulging, eyes closed in happy arcs
+2. Giant sleepy yawn, mouth wide open, eyes squeezed shut
+3. Fast asleep, eyes closed in soft downward curves, ears drooping, tiny smile
+4. Dizzy, spiral eyes, wavy mouth, head tilted to the left
+5. Dizzy, spiral eyes, tongue hanging out, head tilted to the right
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. No text, labels, numbers, title, grid lines, boxes, panels, checkerboard, shadows, water, splashes, bubbles, stars, Z letters, motion lines, hats, crowns or props. Only the 15 hippos.
 ```
 
 ## Gator (also boss Gator King)

@@ -1,8 +1,9 @@
 // Quack Harbor service worker. Bump CACHE on every release.
-const CACHE = 'quack-harbor-v1.9';
+const CACHE = 'quack-harbor-v1.9.1';
 const FONTS = 'quack-harbor-fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'peerjs.min.js'];
-// character pictures listed in art/art.json, so they work offline from the first visit
+// character pictures listed in art/art.json, so they work offline from the first visit.
+// When a picture changes but keeps its name, raise its ?v= number in art.json, or saved copies of the old one get used
 const saveArt = c => fetch('art/art.json', { cache: 'no-cache' }).then(r => (r.ok ? c.put('art/art.json', r.clone()).then(() => r.json()) : {}))
   .then(j => Promise.all([...new Set(Object.values(j).map(a => a && a.src).filter(Boolean))].map(f => c.add('art/' + f).catch(() => {})))).catch(() => {});
 // the page itself must cache; a missing icon must not block the install
