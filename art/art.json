@@ -1,6 +1,6 @@
 {
   "duck.walk": {
-    "src": "duck-walk.png",
+    "src": "duck-walk.webp",
     "scale": 0.869,
     "ax": 0.471,
     "ay": 0.926,
@@ -10,7 +10,7 @@
     "frames": 4
   },
   "duck.teeter": {
-    "src": "duck-teeter.png?v=2",
+    "src": "duck-teeter.webp",
     "scale": 0.92,
     "ax": 0.466,
     "ay": 0.918,
@@ -31,7 +31,7 @@
     "fps": 7
   },
   "duck.hop": {
-    "src": "duck-hop.png?v=2",
+    "src": "duck-hop.webp",
     "scale": 0.947,
     "ax": 0.481,
     "ay": 0.934,
@@ -52,7 +52,7 @@
     "fps": 9
   },
   "duck.swim": {
-    "src": "duck-swim.png?v=2",
+    "src": "duck-swim.webp",
     "scale": 0.889,
     "ax": 0.46,
     "ay": 0.937,
@@ -72,7 +72,7 @@
     ]
   },
   "duck.happy": {
-    "src": "duck-happy.png",
+    "src": "duck-happy.webp",
     "scale": 0.948,
     "ax": 0.432,
     "ay": 0.926,
@@ -83,7 +83,7 @@
     "fps": 8
   },
   "duck.float": {
-    "src": "duck-float.png?v=2",
+    "src": "duck-float.webp",
     "scale": 0.901,
     "ax": 0.481,
     "ay": 0.937,
@@ -103,7 +103,7 @@
     ]
   },
   "duck.run": {
-    "src": "duck-run.png",
+    "src": "duck-run.webp",
     "scale": 0.986,
     "ax": 0.445,
     "ay": 0.933,
@@ -123,7 +123,7 @@
     ]
   },
   "duck.wave": {
-    "src": "duck-wave.png",
+    "src": "duck-wave.webp",
     "scale": 0.913,
     "ax": 0.422,
     "ay": 0.92,
@@ -144,7 +144,7 @@
     "fps": 5
   },
   "duck.yawn": {
-    "src": "duck-yawn.png",
+    "src": "duck-yawn.webp",
     "scale": 0.814,
     "ax": 0.473,
     "ay": 0.92,
@@ -169,7 +169,7 @@
     "fps": 2.5
   },
   "duck.stretch": {
-    "src": "duck-stretch.png",
+    "src": "duck-stretch.webp",
     "scale": 0.819,
     "ax": 0.538,
     "ay": 0.92,
@@ -190,7 +190,7 @@
     "fps": 1.6
   },
   "duck.sleep": {
-    "src": "duck-sleep.png",
+    "src": "duck-sleep.webp",
     "scale": 0.802,
     "ax": 0.48,
     "ay": 0.921,
@@ -211,7 +211,7 @@
     "fps": 0.9
   },
   "duck.dizzy": {
-    "src": "duck-dizzy.png",
+    "src": "duck-dizzy.webp",
     "scale": 0.775,
     "ax": 0.497,
     "ay": 0.917,
@@ -232,7 +232,7 @@
     "fps": 4
   },
   "hippo.peek": {
-    "src": "hippo-peek.png?v=2",
+    "src": "hippo-peek.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -242,7 +242,7 @@
     "frames": 4
   },
   "hippo.pop": {
-    "src": "hippo-pop.png?v=2",
+    "src": "hippo-pop.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -252,7 +252,7 @@
     "frames": 2
   },
   "hippo.sleep": {
-    "src": "hippo-sleep.png?v=2",
+    "src": "hippo-sleep.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -261,7 +261,7 @@
     "crown": 14.4
   },
   "hippo.dizzy": {
-    "src": "hippo-dizzy.png?v=2",
+    "src": "hippo-dizzy.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -272,7 +272,7 @@
     "fps": 3
   },
   "hippo.sneak": {
-    "src": "hippo-sneak.png?v=2",
+    "src": "hippo-sneak.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -282,7 +282,7 @@
     "frames": 2
   },
   "hippo.mad": {
-    "src": "hippo-mad.png",
+    "src": "hippo-mad.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -291,7 +291,7 @@
     "crown": 14.4
   },
   "hippo.wow": {
-    "src": "hippo-wow.png",
+    "src": "hippo-wow.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -300,7 +300,7 @@
     "crown": 14.4
   },
   "hippo.chew": {
-    "src": "hippo-chew.png",
+    "src": "hippo-chew.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
@@ -309,12 +309,470 @@
     "crown": 14.4
   },
   "hippo.yawn": {
-    "src": "hippo-yawn.png",
+    "src": "hippo-yawn.webp",
     "scale": 1.1325,
     "ax": 0.5,
     "ay": 0.4174,
     "cut": 19,
     "water": 56,
     "crown": 14.4
+  },
+  "gator.peek": {
+    "src": "gator-peek.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ],
+    "frames": 4
+  },
+  "gator.sneak": {
+    "src": "gator-sneak.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ],
+    "frames": 2
+  },
+  "gator.pop": {
+    "src": "gator-pop.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ],
+    "frames": 2
+  },
+  "gator.sleep": {
+    "src": "gator-sleep.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ]
+  },
+  "gator.dizzy": {
+    "src": "gator-dizzy.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ],
+    "frames": 2,
+    "fps": 3
+  },
+  "gator.mad": {
+    "src": "gator-mad.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ]
+  },
+  "gator.wow": {
+    "src": "gator-wow.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ]
+  },
+  "gator.chew": {
+    "src": "gator-chew.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ]
+  },
+  "gator.yawn": {
+    "src": "gator-yawn.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 21.9,
+    "snot": [
+      16,
+      10
+    ]
+  },
+  "jelly.peek": {
+    "src": "jelly-peek.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ],
+    "frames": 4
+  },
+  "jelly.sneak": {
+    "src": "jelly-sneak.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ],
+    "frames": 2
+  },
+  "jelly.pop": {
+    "src": "jelly-pop.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ],
+    "frames": 2
+  },
+  "jelly.sleep": {
+    "src": "jelly-sleep.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ]
+  },
+  "jelly.dizzy": {
+    "src": "jelly-dizzy.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ],
+    "frames": 2,
+    "fps": 3
+  },
+  "jelly.mad": {
+    "src": "jelly-mad.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ]
+  },
+  "jelly.wow": {
+    "src": "jelly-wow.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ]
+  },
+  "jelly.chew": {
+    "src": "jelly-chew.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ]
+  },
+  "jelly.yawn": {
+    "src": "jelly-yawn.webp",
+    "scale": 1.1978,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 46,
+    "crown": 14.4,
+    "snot": [
+      0,
+      13
+    ]
+  },
+  "seal.peek": {
+    "src": "seal-peek.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ],
+    "frames": 4
+  },
+  "seal.sneak": {
+    "src": "seal-sneak.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ],
+    "frames": 2
+  },
+  "seal.pop": {
+    "src": "seal-pop.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ],
+    "frames": 2
+  },
+  "seal.sleep": {
+    "src": "seal-sleep.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ]
+  },
+  "seal.dizzy": {
+    "src": "seal-dizzy.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ],
+    "frames": 2,
+    "fps": 3
+  },
+  "seal.mad": {
+    "src": "seal-mad.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ]
+  },
+  "seal.wow": {
+    "src": "seal-wow.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ]
+  },
+  "seal.chew": {
+    "src": "seal-chew.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ]
+  },
+  "seal.yawn": {
+    "src": "seal-yawn.webp",
+    "scale": 1.2457,
+    "ax": 0.5,
+    "ay": 0.4174,
+    "cut": 19,
+    "water": 56,
+    "crown": 14.4,
+    "snot": [
+      5,
+      8
+    ]
+  },
+  "prank.walk": {
+    "src": "prank-walk.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24,
+    "frames": 4,
+    "fps": 9
+  },
+  "prank.start": {
+    "src": "prank-start.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.teeter": {
+    "src": "prank-teeter.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24,
+    "frames": 2,
+    "fps": 6
+  },
+  "prank.hop": {
+    "src": "prank-hop.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.swim": {
+    "src": "prank-swim.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.sink": {
+    "src": "prank-sink.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.giggle": {
+    "src": "prank-giggle.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.swell": {
+    "src": "prank-swell.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.burst": {
+    "src": "prank-burst.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.toss": {
+    "src": "prank-toss.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
+  },
+  "prank.broken": {
+    "src": "prank-broken.webp",
+    "scale": 1.4674,
+    "ax": 0.5,
+    "ay": 0.879,
+    "hx": 9,
+    "hy": -24
   }
 }

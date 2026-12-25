@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.1">
+<meta name="app-version" content="1.9.2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -620,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.1</p>
+    <p class="ver">Quack Harbor v1.9.2</p>
   </div>
 </section>
 
@@ -2535,6 +2535,7 @@ function kaboom() {
   const b = G.boat;
   b.seats = b.seats.filter(s => !s.prank); b.prankT = 0;
   if (G.won) { fizzle(b.x, b.y); return; }   // the level is over: no soot, no lost star
+  if (artEntry('prank', 'broken')) G.flingers.push({ x: b.x, y: b.y, vx: rand(-1, 1) < 0 ? -190 : 190, vy: rand(-60, 60), z: 20, vz: 560, t: 0, spin: rand(3, 5), broken: true });
   if (G.mode === 'little') {
     SFX.pop(); SFX.jar(); say(b.x, b.y - 84, 'POP!', '#ff7ac0', 50);
     burst(b.x, b.y, 50, { type: 'confetti', col: ['#ff6a55', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff', '#ff7ac0'], up: -200, g: 260, max: 320 });
@@ -2612,7 +2613,7 @@ function drawPrankFx(c, t) {
   }
   for (const f of G.flingers) {
     c.fillStyle = 'rgba(6,50,80,.2)'; c.beginPath(); c.ellipse(f.x, f.y + 10, 12, 4, 0, 0, 7); c.fill();
-    c.save(); c.translate(f.x, f.y - f.z); c.rotate(f.t * f.spin); drawDuck(c, 0, 0, 0.9, 1, 0, { prank: true, air: true, t }); c.restore();
+    c.save(); c.translate(f.x, f.y - f.z); c.rotate(f.t * f.spin); drawDuck(c, 0, 0, 0.9, 1, 0, { prank: true, air: true, pose: f.broken ? 'broken' : 'toss', t }); c.restore();
   }
   const pi = G.prankIntro;
   if (pi && pi.d && (pi.d.state === 'walk' || pi.d.state === 'teeter')) {
@@ -4408,7 +4409,6 @@ function drawDuck(c, x, y, s, face, ph, o = {}) {
   if (o.gold && !o.prank) { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.6; c.beginPath(); c.arc(1, -2, 11, -2.6, -1.6); c.stroke(); c.fillStyle = '#fff'; drawStar4(c, -10 + Math.sin(t * 3) * 4, -20, 2.5 + Math.sin(t * 7), t * 2); }
   c.restore();
 }
-function prankLook(d) { const L = G ? G.L : 1; const subtle = (G && G.mode === 'grown') || L >= 25; return subtle ? '#ffbf3f' : '#ff5a4e'; }
 
 /* ---------- creatures ---------- */
 function cEyes(c, xs, y, r, mood, skin, look, t, glossy) {
@@ -4563,6 +4563,7 @@ function snotBubble(c, x, y, t, r0 = 3) {
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1; c.stroke();
 }
+const snotAt = kind => { const A = artFor(kind, 'sleep'); return (A && A.snot) || SNOT[kind] || [10, 6]; };   // where the sleepy nose bubble grows
 const SNOT = { hippo: [14, 8], gator: [8, -2], jelly: [0, 10], seal: [5, 4], walrus: [5, 4], octo: [0, 14] };
 function drawNapper(c, h, t) {
   const bob = Math.sin(t * 2 + h.ph) * 3, dizzy = h.dizzyT > 0 && !(h.sleepT > 0), bubbled = h.bubT > 0;
@@ -4573,7 +4574,7 @@ function drawNapper(c, h, t) {
   const deep = artWater(h.kind); if (deep) c.translate(0, 46 - deep);   // sit in the ripple
   const mood = h.sleepT > 0 ? 'asleep' : dizzy ? 'dizzy' : 'surprised';
   drawCreature(c, h.kind, mood, h.sleepT > 0 ? 0.15 : bubbled ? 0.35 : 0, t, false, null);
-  if (h.sleepT > 0) { const s = SNOT[h.kind] || [10, 6]; snotBubble(c, s[0], s[1], t + h.ph, 4); }
+  if (h.sleepT > 0) { const s = snotAt(h.kind); snotBubble(c, s[0], s[1], t + h.ph, 4); }
   c.restore();
   if (bubbled) {
     const r = 54 + Math.sin(t * 3) * 3, g = c.createRadialGradient(-16, -20, 3, 0, -4, r);
@@ -4611,7 +4612,7 @@ function drawBoss(c, B, t) {
   const deep = artWater(B.kind); if (deep) c.translate(0, 38 - deep);
   ART_BODY = lift > 0;
   drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look); ART_BODY = false;
-  if (B.state === 'asleep') { const s = SNOT[B.kind] || [10, 6]; snotBubble(c, s[0], s[1], t, 4); }
+  if (B.state === 'asleep') { const s = snotAt(B.kind); snotBubble(c, s[0], s[1], t, 4); }
   c.restore();
   if (B.state === 'tele' && B.kind !== 'walrus') for (let i = 0; i < 2; i++) { const k = (t * 1.5 + i * 0.5) % 1, sd = i ? 1 : -1; c.globalAlpha = 1 - k; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x + sd * (60 + k * 30), B.y - 90 - k * 50, 10 + k * 14, 0, 7); c.fill(); c.globalAlpha = 1; }
   if (B.dizzyT > 0) dizzyStars(c, B.x, B.y - 130, 44, t);
@@ -4666,8 +4667,8 @@ function drawBoat(c, b, t) {
     const face = Math.cos(rot) >= 0 ? 1 : -1, hop = Math.abs(Math.sin(t * 7 + i * 1.7)) * 2.5;
     if (s.prank) {
       const jx = (Math.random() - 0.5) * urgency * 6;
-      drawDuck(c, wx + jx, wy + 4 - hop, 0.62, face, t * 6, { prank: true, prankBody: '#ff5a4e', air: true, t });
-      c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx + jx - 8 * face, wy - 6); c.quadraticCurveTo(wx + jx - 14 * face, wy - 18, wx + jx - 10 * face, wy - 24); c.stroke();
+      drawDuck(c, wx + jx, wy + 4 - hop, 0.62, face, t * 6, { prank: true, air: true, pose: urgency < 0.35 ? 'giggle' : urgency < 0.7 ? 'swell' : 'burst', sq: 1 + Math.sin(t * (10 + urgency * 25)) * 0.05 * urgency, t });
+      if (!artFor('prank', 'walk')) { c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx + jx - 8 * face, wy - 6); c.quadraticCurveTo(wx + jx - 14 * face, wy - 18, wx + jx - 10 * face, wy - 24); c.stroke(); }
       c.fillStyle = Math.floor(t * 20) % 2 ? '#ffe27a' : '#ff9f1c'; drawStar4(c, wx + jx - 10 * face, wy - 25, 5 + Math.random() * 3, t * 10);
     } else drawDuck(c, wx, wy + 4 - hop, 0.62, face, t * 6 + i, { gold: s.gold, acc: seatAcc(s), air: true, mood: b.sootT > 0 ? 'dizzy' : 'happy', fi: flapBeat(t + i * 0.9), t });
   });
@@ -4873,13 +4874,12 @@ function drawDuckEntity(c, d, t) {
   const PP = G ? G.P : MENU_P;
   const Pp = d.pers ? PERS[d.pers] : null, seed = d.seed || 0, I = ISLANDS[d.isl];
   const o = { gold: d.gold, prank: d.prank, t, seed, blink: ((t + seed * 1.7) % 3.4) < 0.12, tuft: d.tuft || 0, mood: 'calm', acc: Pp && Pp.acc };
-  if (d.prank) o.prankBody = prankLook(d);
   let x = d.x, y = d.y, s = 1.3 * (d.size || 1), face = d.face, ph = d.ph, dust = false;
   if (d.state === 'intro') {
     const k = d.t, pop = Math.min(1, k / 0.2);
     s *= 0.5 + 0.5 * pop; if (pop < 1) o.sq = 1.25; y += (1 - pop) * 6;
     face = I ? (I.path[2].x >= I.D.x ? 1 : -1) : 1;
-    if (d.prank) { o.walk = true; ph = k * 16; }
+    if (d.prank) { o.pose = 'start'; o.walk = true; ph = k * 16; }
     else {
       const it = Pp.intro;
       if (it === 'wave') { o.pose = 'wave'; if (artEntry('duck', 'wave')) o.rot = Math.sin(k * 16) * 0.12; o.flap = Math.abs(Math.sin(k * 14)); o.mood = 'happy'; }
@@ -4906,7 +4906,7 @@ function drawDuckEntity(c, d, t) {
   } else if (d.state === 'teeter') {
     if (I && I.n.x) face = Math.sign(I.n.x);
     const dock = d.prank ? 'prank' : Pp ? Pp.dock : 'panic', late = d.t / Math.max(0.1, PP.teeter);
-    if (dock === 'prank') { o.walk = true; ph = t * 16; y -= Math.abs(Math.sin(t * 16)) * 2; }
+    if (dock === 'prank') { o.pose = 'teeter'; o.walk = true; ph = t * 16; y -= Math.abs(Math.sin(t * 16)) * 2; }
     else if (dock !== 'panic' && (late < 0.7 || PP.waits)) {
       if (dock === 'chill') { y -= Math.abs(Math.sin(t * 4)) * 1.5; o.rot = Math.sin(t * 2) * 0.05; }
       else if (dock === 'doze') { o.mood = 'sleep'; o.sq = 1 + Math.sin(t * 2) * 0.03; }
@@ -4926,7 +4926,7 @@ function drawDuckEntity(c, d, t) {
     const k = Math.min(1, d.t / (d.fd || 0.3)); o.air = true; o.rot = k * Math.PI * 2; o.flap = 0.6; if (!d.prank) o.mood = 'happy';
   } else if (d.state === 'swim') {
     o.swim = true; s = 1.2 * (d.size || 1); o.rot = Math.sin(t * 3 + seed) * 0.08;
-    if (d.prank) y += Math.min(16, d.t * 12); else o.mood = d.t > 2.5 ? 'grumpy' : 'worry';
+    if (d.prank) { y += Math.min(16, d.t * 12); if (d.t > 0.35) o.pose = 'sink'; } else o.mood = d.t > 2.5 ? 'grumpy' : 'worry';
   }
   if (d.state === 'swim' && !d.prank && d.t > (PP.swimTime || 5) - 1.5 && Math.floor(t * 6) % 2) c.globalAlpha = 0.4;
   if (d.prank && d.state === 'swim') c.globalAlpha = Math.max(0, 1 - d.t / 1.4);
@@ -5158,7 +5158,7 @@ function drawPlayThings(c, t) {
    ===================================================================== */
 const ART_SLOTS = {
   duck: { label: 'Duck', states: ['walk', 'teeter', 'hop', 'swim', 'float', 'happy', 'run', 'wave', 'yawn', 'stretch', 'sleep', 'dizzy'], w: 46, ax: 0.5, ay: 0.9, head: true },
-  prank: { label: 'Prank Duck', states: ['walk', 'swim'], w: 46, ax: 0.5, ay: 0.9, head: true },
+  prank: { label: 'Prank Duck', states: ['walk', 'teeter', 'hop', 'swim', 'start', 'sink', 'giggle', 'swell', 'burst', 'toss', 'broken'], w: 46, ax: 0.5, ay: 0.9, head: true },
   hippo: { label: 'Hippo', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 110, ax: 0.5, ay: 0.55 },
   gator: { label: 'Gator', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 100, ax: 0.5, ay: 0.5 },
   jelly: { label: 'Jelly', states: ['peek', 'sneak', 'pop', 'sleep', 'dizzy', 'mad', 'wow', 'chew', 'yawn'], w: 104, ax: 0.5, ay: 0.55 },
@@ -5171,7 +5171,8 @@ const STATE_HELP = {
   hop: 'Mid-air, diving into the water.', swim: 'Floating in the water after a splash.', happy: 'Flying into your boat, and riding in it.',
   float: 'Swimming happily: Duck Pals and the decoy duck.', run: 'Dashing down the path.', wave: 'Waving hello at the door.', yawn: 'A big yawn: ducks at the door, bosses getting sleepy.', stretch: 'Stretching both wings at the door.',
   sneak: 'Creeping up on a boat, just before the chomp.',
-  peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', mad: 'Grumpy, mouth closed: a boss winding up, and between chomps.', wow: 'Surprised, for example inside a bubble.', chew: 'Munching happily after a chomp.', dizzy: 'Dizzy after a bonk or a Twirl.',
+  peek: 'Swimming around with just the top showing above water.', pop: 'Popping up, mouth open: CHOMP!', sleep: 'Napping (Lullaby, Rainbow Wave, boss asleep).', mad: 'Grumpy, mouth closed: a boss winding up, and between chomps.', wow: 'Surprised, for example inside a bubble.', chew: 'Munching happily after a chomp.',
+  start: 'Just wound up, at the door.', sink: 'Going under after a splash.', giggle: 'In your boat: the countdown starts.', swell: 'In your boat: swelling up.', burst: 'In your boat: about to pop!', toss: 'Bounced out of your boat.', broken: 'Flying off after the KABOOM.', dizzy: 'Dizzy after a bonk or a Twirl.',
 };
 const ART = { hosted: {}, device: {} };
 const artKey = (slot, st) => `${slot}.${st}`;
@@ -5183,7 +5184,7 @@ function artFor(slot, st) {
 }
 function makeArt(slot, cfg, src) {
   const S = ART_SLOTS[slot], img = new Image(); img.src = src;
-  return { img, frames: Math.max(1, cfg.frames | 0 || 1), fps: cfg.fps || 8, scale: cfg.scale || 1, ax: cfg.ax ?? S.ax, ay: cfg.ay ?? S.ay, hx: cfg.hx ?? 9, hy: cfg.hy ?? -13, hs: cfg.hs || 1, heads: cfg.heads, cut: cfg.cut, water: cfg.water, crown: cfg.crown || 0, w: S.w, slot, src, name: cfg.name || cfg.src };
+  return { img, frames: Math.max(1, cfg.frames | 0 || 1), fps: cfg.fps || 8, scale: cfg.scale || 1, ax: cfg.ax ?? S.ax, ay: cfg.ay ?? S.ay, hx: cfg.hx ?? 9, hy: cfg.hy ?? -13, hs: cfg.hs || 1, heads: cfg.heads, cut: cfg.cut, water: cfg.water, snot: cfg.snot, crown: cfg.crown || 0, w: S.w, slot, src, name: cfg.name || cfg.src };
 }
 function loadHostedArt() {
   if (!/^https?:$/.test(location.protocol)) return;
@@ -5231,6 +5232,7 @@ const _drawDuckBuiltIn = drawDuck;
 function duckFrame(A, st, ph, t, o) {
   const n = A.frames; if (n < 2) return 0;
   const step = Math.floor((((ph / (Math.PI * 2)) % 1 + 1) % 1) * n), own = t + (o.seed || 0) * 0.9;   // seed: so a group of ducks doesn't move as one
+  if (A.slot === 'prank') return Math.floor(own * A.fps) % n;   // the wind-up key never stops
   if (st === 'walk') return o.walk ? step : 1;   // steps follow the duck's own pace; standing still keeps both feet down (frame 2)
   if (st === 'run') return step;
   if (st === 'swim') return own % 1.8 < 0.6 ? 1 : 0;   // a call for help now and then
@@ -5239,10 +5241,9 @@ function duckFrame(A, st, ph, t, o) {
   return Math.floor(own * A.fps) % n;
 }
 drawDuck = function (c, x, y, s, face, ph, o = {}) {
-  const sly = o.prank && o.prankBody === '#ffbf3f' && !!artFor('duck', 'walk');   // disguised Prank Ducks wear the regular duck's picture
-  const slot = o.prank && !sly ? 'prank' : 'duck';
+  const slot = o.prank ? 'prank' : 'duck';
   const want = o.pose || (o.mood === 'dizzy' || (o.mood === 'sleep' && !o.walk) ? o.mood : null);   // special poses, once their pictures exist
-  const st = want && slot === 'duck' && !o.swim && artEntry('duck', want) ? want : o.swim ? ((o.body || o.mood === 'happy') && artEntry('duck', 'float') ? 'float' : 'swim') : o.air ? (o.mood === 'happy' ? 'happy' : 'hop') : o.mood === 'panic' ? 'teeter' : o.mood === 'happy' && !o.walk ? 'happy' : 'walk';
+  const st = want && artEntry(slot, want) && (slot === 'prank' || !o.swim) ? want : o.swim ? ((o.body || o.mood === 'happy') && artEntry('duck', 'float') ? 'float' : 'swim') : o.air ? (o.mood === 'happy' ? 'happy' : 'hop') : o.mood === 'panic' ? 'teeter' : o.mood === 'happy' && !o.walk ? 'happy' : 'walk';
   let A = artFor(slot, st); if (!A) return _drawDuckBuiltIn(c, x, y, s, face, ph, o);
   const t = o.t ?? performance.now() / 1000;
   if (o.body && slot === 'duck') { try { A = tintArt(A, o.body, o.wing, t); } catch (e) { return _drawDuckBuiltIn(c, x, y, s, face, ph, o); } }
@@ -5251,11 +5252,6 @@ drawDuck = function (c, x, y, s, face, ph, o = {}) {
   const fi = duckFrame(A, st, ph, t, o); if (A.frames > 1) o = { ...o, fi };
   if (A.heads && A.heads[fi]) A = { ...A, hx: A.heads[fi][0], hy: A.heads[fi][1] };   // hats follow the head
   drawSprite(c, A, x, y, s, face, o, t, 9);
-  if (sly) {   // the clues: a painted cheek and a turning wind-up key
-    c.fillStyle = '#ff9fc0'; c.strokeStyle = '#c93a6a'; c.lineWidth = 0.8; c.beginPath(); c.arc(A.hx + 0.5, A.hy + 4, 2.7, 0, 7); c.fill(); c.stroke();
-    c.save(); c.translate(A.hx - 15, A.hy + 9); c.fillStyle = '#c99a2e'; c.fillRect(-5, -1.2, 6, 2.4); c.translate(-6, 0); c.scale(Math.cos(t * 7), 1);
-    c.strokeStyle = '#e0a020'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(0, -4, 2.2, 3.6, 0, 0, 7); c.ellipse(0, 4, 2.2, 3.6, 0, 0, 7); c.stroke(); c.restore();
-  }
   if (o.acc) { c.translate(A.hx, A.hy); c.scale(A.hs, A.hs); c.translate(-9, 13); drawAcc(c, o.acc, 0, t); }   // hs: hat size, for art with a bigger head
   c.restore();
   if (o.gold) { c.fillStyle = '#fff'; drawStar4(c, x - 10 * s * face, y - 22 * s, 3 + Math.sin(t * 7), t * 2); }
@@ -6609,10 +6605,10 @@ function renderArt() {
   cancelAnimationFrame(artAnim); artAnim = requestAnimationFrame(drawArtPreview);
 }
 function artCfgOut(k, A) {
-  const [slot, st] = k.split('.'), o = { src: `${slot}-${st}.png`, frames: A.frames, fps: A.fps, scale: +A.scale.toFixed(2), ax: +(+A.ax).toFixed(2), ay: +(+A.ay).toFixed(2) };
+  const [slot, st] = k.split('.'), o = { src: A.src.startsWith('art/') ? A.src.slice(4) : `${slot}-${st}.png`, frames: A.frames, fps: A.fps, scale: +A.scale.toFixed(2), ax: +(+A.ax).toFixed(2), ay: +(+A.ay).toFixed(2) };
   if (ART_SLOTS[slot].head) { o.hx = +A.hx; o.hy = +A.hy; if (A.hs && +A.hs !== 1) o.hs = +A.hs; }
   if (A.heads) o.heads = A.heads;
-  ['cut', 'water', 'crown'].forEach(q => { if (A[q]) o[q] = +A[q]; });
+  ['cut', 'water', 'crown'].forEach(q => { if (A[q]) o[q] = +A[q]; }); if (A.snot) o.snot = A.snot;
   return o;
 }
 function artJsonText() { const out = {}; Object.entries(ART.hosted).forEach(([k, A]) => { out[k] = artCfgOut(k, A); }); Object.entries(ART.device).forEach(([k, A]) => { out[k] = artCfgOut(k, A); }); return JSON.stringify(out, null, 2); }
@@ -7537,7 +7533,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.1', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.2', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7703,7 +7699,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.1';
+const LOG_MAX = 500, APP_VER = '1.9.2';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
