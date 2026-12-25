@@ -853,6 +853,23 @@ ROW 2, left to right:
 BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green or mint on any boat. No water, wake, shadows, oars, sails, passengers, text, labels, numbers, grid lines or boxes. Only the 10 boats.
 ```
 
+### `boatsthree-sheet` (done; attach `boats-sheet`)
+
+```text
+Create one sprite sheet of toy boats for a children's game. The attached image shows boats from the same game: match their drawing style, viewing angle, size, proportions and outline exactly.
+
+LAYOUT: wide 16:9 image with exactly 5 separate boats in one row, evenly spaced, each centered in its own invisible cell and filling about 80% of the cell's width. Every boat is perfectly horizontal, seen from above like the attached boats, with the bow pointing RIGHT and a wide, empty, plain floor. Every boat is complete, with a dark outline all the way around it. Leave a wide empty gap around every boat.
+
+Left to right:
+1. Seashell: pale pink scalloped shell hull with a cream rim
+2. Lighthouse: red and white striped hull, a small glowing yellow lamp at the bow
+3. Mermaid: turquoise scaly hull, pale pink rim, a purple mermaid tail at the stern
+4. Kraken: purple hull with short curly tentacles along both sides, two friendly eyes at the bow
+5. Royal pearl: shiny pearl-white hull, gold rim, one large pearl at the bow
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any boat. No water, wake, shadows, oars, sails, passengers, text, labels, numbers, grid lines or boxes. Only the 5 boats.
+```
+
 ### `items-sheet` (done)
 
 ```text

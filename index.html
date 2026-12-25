@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.4">
+<meta name="app-version" content="1.9.5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -620,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.4</p>
+    <p class="ver">Quack Harbor v1.9.5</p>
   </div>
 </section>
 
@@ -5320,9 +5320,9 @@ function pic(c, sheet, name, x, y, w, rot = 0) {
 /* boats: seen from above, bow to the right. w: width in units (a plain hull is 98); dx, dy: shift for hulls with a handle, head or tail */
 const BOAT_ART = {
   banana: { w: 106 }, pumpkin: { w: 101 }, duckie: { w: 108, dx: 4 }, dragon: { w: 115, dx: 1 }, galleon: { w: 104, dx: 2 },
-  teacup: { w: 102, dy: -7.5 }, bubble: { w: 102 }, cupcake: { w: 102 }, galaxy: { w: 102 }, disco: { w: 102 }, cloud: { w: 104 }, tub: { w: 102 }, sneaker: { w: 102 }, shark: { w: 104 }, pizza: { w: 102 },
+  teacup: { w: 102, dy: -7.5 }, bubble: { w: 102 }, cupcake: { w: 102 }, galaxy: { w: 102 }, disco: { w: 102 }, cloud: { w: 104 }, tub: { w: 102 }, sneaker: { w: 102 }, shark: { w: 104 }, pizza: { w: 102 }, mermaid: { w: 110, dx: -7 }, kraken: { w: 104, dx: -1 },
 };
-const boatSheet = id => (sheetPic('boats', id) ? 'boats' : sheetPic('boatstwo', id) ? 'boatstwo' : null);
+const boatSheet = id => (sheetPic('boats', id) ? 'boats' : sheetPic('boatstwo', id) ? 'boatstwo' : sheetPic('boatsthree', id) ? 'boatsthree' : null);
 function drawHullArt(c, skin, t) {
   const id = skin.id || 'mint', sh = boatSheet(id); if (!sh) return false;   // the duckling helper's boat has no id
   const B = BOAT_ART[id] || {}, P = sheetPic(sh, id), w = B.w || 98, h = w * P.m[3] / P.m[2];
@@ -7726,7 +7726,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.4', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.5', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7892,7 +7892,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.4';
+const LOG_MAX = 500, APP_VER = '1.9.5';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
