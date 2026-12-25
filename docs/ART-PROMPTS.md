@@ -992,6 +992,145 @@ BOTTOM ROW: chubby white seagulls with gray wings and an orange beak, standing, 
 BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple. No water, waves, smoke, fire, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 8 drawings.
 ```
 
+## Bonus games, seashell and harbor extras (attach `hippo-sheet` as the style guide)
+
+### `barnacle-sheet` (done)
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 7 separate items in 2 rows. Straight-on side view. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+TOP ROW (upper 60% of the image), one large item, centered:
+1. Toy tugboat seen exactly from the side, bow on the left, about 2.3 times as wide as it is tall. The hull is the lower two thirds: a long, deep, smooth, completely blank hull with a flat bottom, plain white with pale gray shading, and one thick light gray stripe along its top edge. On the hull's middle sits a small white cabin with a flat light gray roof, one large round window in the center and one small square window on each side, all with plain pale blue glass. The whole boat is only white, gray and pale blue, because the game colors it later. No name, anchor, flag or people.
+
+BOTTOM ROW (lower 30% of the image), 6 items, evenly spaced, left to right:
+1. One small cream cone-shaped barnacle with ridges and a dark opening on top
+2. A cluster of three of the same barnacles
+3. King Barnacle: a big round cream barnacle with a grumpy funny face, thick eyebrows and a small gold crown
+4. The same King Barnacle, same size, squeezing its eyes shut, with cracks in its shell and its crown tilted
+5. A hanging clump of wavy green seaweed, attached at the top
+6. A sturdy brown wooden stand for holding up a boat, wider at the bottom
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any item. No ground, water, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 7 items.
+```
+
+### `bonus-sheet` (done)
+
+```text
+Create one sprite sheet of game items for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 10 separate items, evenly spaced in 2 rows of 5, each centered in its own invisible cell and filling about 75% of its height. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Red and white life ring seen straight on, a perfect circle, with the flat background color showing through its hole
+2. The same life ring lying flat, seen from a low angle as a wide oval, with the flat background color showing through its hole
+3. Round green lily pad with one notch, seen from above
+4. The same lily pad with a white water lily flower on it
+5. Small tan sticking plaster, tilted
+
+ROW 2, left to right:
+1. Back of a playing card: upright rectangle with rounded corners, exactly 4 wide by 5 tall, icy blue with a pale frosty border and one large white snowflake in the middle
+2. Front of the same card, exactly the same size and shape: completely blank creamy white middle with the same pale frosty border
+3. Front of the same card with a shiny gold border and a blank creamy white middle
+4. Glossy red heart
+5. One simple chunky white and pale blue snowflake
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any item. No ground, water, glow, sparkles, shadows on the ground, text, labels, numbers, grid lines, characters or faces. Only the 10 items.
+```
+
+### `balloons-sheet` (done)
+
+```text
+Create one sprite sheet of party items for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 10 separate items, evenly spaced in 2 rows of 5, each centered in its own invisible cell and filling about 80% of its height. Straight-on front view. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right, five round party balloons, exactly the same shape and size, each with a small knot and no string:
+1. Red
+2. Orange
+3. Blue
+4. Purple
+5. Pink
+
+ROW 2, left to right:
+1. The same balloon in shiny gold with a white star on it
+2. The same balloon, see-through pale lilac, with a violet gem inside it
+3. A bigger, rounder balloon with red and white stripes and a large yellow star in the middle, and a small knot
+4. Cartoon pop: a white and yellow starburst with a few torn scraps of red balloon
+5. Upright candy cane pipe: a short, wide, straight red and white striped tube with a thick gold rim at the top
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any item. No ground, strings, glow, shadows on the ground, text, labels, numbers, grid lines, boxes, characters or faces. Only the 10 items.
+```
+
+### `trail-sheet` (done)
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 12 separate items, evenly spaced in 3 rows of 4, each centered in its own invisible cell and filling about 75% of its height. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Peach and cream scallop seashell, fan side up
+2. Small orange fish, side view, facing RIGHT
+3. Small yellow fish with blue stripes, side view, facing RIGHT
+4. Small purple fish, side view, facing RIGHT
+
+ROW 2, left to right:
+1. Pale blue glass bottle with a cork and a rolled paper message inside, tilted
+2. Blue gift box with a yellow ribbon and bow
+3. The same gift box hanging from a small red and white parachute
+4. Pale tan sandy islet seen from slightly above, a wide flat oval, empty
+
+ROW 3, left to right:
+1. Friendly white seagull with gray wings flying, side view, facing RIGHT, wings raised high, feet tucked in
+2. The same seagull, same size, facing RIGHT, wings pushed down
+3. Shiny blue toy cannon barrel with yellow bands and a white star, side view, perfectly horizontal, opening on the RIGHT, no wheels or cart
+4. Low brown wooden cannon cart with two spoked wheels, side view, with no cannon on it
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any item. No water, splashes, glow, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 12 items.
+```
+
+### `barnacle-bg` (done)
+
+```text
+Create a wide 16:9 background scene for a children's game. The attached image is a character sheet from the same game: match its cel-shaded, rounded, toy-like style, but use softer colors and thin, gentle outlines, so game characters stand out in front. Do not draw the character.
+
+SCENE: a sunny beach seen straight on. The top half is light blue sky with a few puffy clouds and a smiling-free plain yellow sun near the top right. A narrow band of turquoise sea crosses the whole image from 54% to 60% of the way down. Everything below is smooth golden sand. One red and white beach umbrella stands on the sand near the right side, and a small bucket and spade near the lower right.
+
+Keep the middle of the image and the lower left empty and calm, because a boat and a duck go there. Keep all objects away from the outer 8% on the left and right, which may be cropped. The scene fills the whole image. No boats, animals, people, text or border.
+```
+
+### `rescue-bg` (done)
+
+```text
+Create a wide 16:9 background scene for a children's game. The attached image is a character sheet from the same game: match its cel-shaded, rounded, toy-like style, but use softer colors and thin, gentle outlines, so game characters stand out in front. Do not draw the character.
+
+SCENE: a friendly swamp pond seen from high above. Calm teal-green water with a few soft pale ripples fills almost the whole image. Along the top edge only, down to 12% of the way, runs a brown muddy bank with green reeds, cattails and a few round mossy stones.
+
+Keep all the water open and empty: no lily pads, logs or plants in it. The outer 8% on the left and right may be cropped. The scene fills the whole image. No boats, animals, people, text or border.
+```
+
+### `balloons-bg` (done)
+
+```text
+Create a wide 16:9 background scene for a children's game. The attached image is a character sheet from the same game: match its cel-shaded, rounded, toy-like style, but use softer colors and thin, gentle outlines, so game characters stand out in front. Do not draw the character.
+
+SCENE: a dreamy candy land seen straight on. A pale pink sky fades to creamy white lower down, with a few fluffy cotton candy clouds. Along the bottom, below 82% of the way down, are low rolling pink frosting hills with a few small lollipops and gumdrops near the far left and far right.
+
+Keep the sky very pale, open and empty, because colorful balloons float there. The outer 8% on the left and right may be cropped. The scene fills the whole image. No balloons, animals, people, text or border.
+```
+
+### `match-bg` (done)
+
+```text
+Create a wide 16:9 background scene for a children's game. The attached image is a character sheet from the same game: match its cel-shaded, rounded, toy-like style, but use softer colors and thin, gentle outlines, so game characters stand out in front. Do not draw the character.
+
+SCENE: a cozy snowy day seen straight on. A pale icy blue sky fades to almost white, with soft distant snowy mountains. A few small snow-covered pine trees stand near the far left and far right. Smooth white snow covers the bottom, below 90% of the way down.
+
+Keep the whole middle very pale, plain and empty, because playing cards go there. Keep the lower right snow empty too. The outer 8% on the left and right may be cropped. The scene fills the whole image. No falling snow, animals, people, text or border.
+```
+
 ## Phase 2: needs small code hooks first
 
 The game cannot load these yet. Hold them until the hooks exist.

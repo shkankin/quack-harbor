@@ -911,7 +911,7 @@
     }
   },
   "sheet.hats": {
-    "src": "sheet-hats.webp",
+    "src": "sheet-hats.webp?v=2",
     "map": {
       "captain": [2, 2, 232, 161],
       "party": [238, 2, 175, 243],
@@ -1012,7 +1012,7 @@
     }
   },
   "sheet.duckhats": {
-    "src": "sheet-duckhats.webp",
+    "src": "sheet-duckhats.webp?v=2",
     "map": {
       "shades": [2, 2, 188, 65],
       "glasses": [194, 2, 188, 74],
@@ -1057,6 +1057,89 @@
       "mermaid": [669, 2, 370, 231],
       "kraken": [1043, 2, 348, 276],
       "pearl": [1395, 2, 331, 233]
+    }
+  },
+  "sheet.barnacle": {
+    "src": "sheet-barnacle.webp",
+    "map": {
+      "boat": [2, 2, 1152, 531],
+      "small": [1158, 2, 112, 98],
+      "big": [1274, 2, 187, 143],
+      "king": [2, 537, 205, 225],
+      "kinghurt": [211, 537, 205, 220],
+      "weed": [420, 537, 183, 238],
+      "stand": [607, 537, 305, 232]
+    }
+  },
+  "sheet.bonus": {
+    "src": "sheet-bonus.webp",
+    "map": {
+      "ring": [2, 2, 265, 265],
+      "ringflat": [271, 2, 271, 178],
+      "pad": [546, 2, 262, 250],
+      "lotus": [812, 2, 266, 262],
+      "plaster": [1082, 2, 168, 168],
+      "cardback": [1254, 2, 319, 416],
+      "cardfront": [2, 422, 318, 416],
+      "cardgold": [324, 422, 318, 417],
+      "heart": [646, 422, 256, 224],
+      "flake": [906, 422, 244, 282]
+    }
+  },
+  "sheet.trail": {
+    "src": "sheet-trail.webp",
+    "map": {
+      "shell": [2, 2, 202, 184],
+      "fish1": [208, 2, 241, 185],
+      "fish2": [453, 2, 241, 184],
+      "fish3": [698, 2, 249, 184],
+      "bottle": [951, 2, 196, 208],
+      "gift": [1151, 2, 202, 211],
+      "chute": [1357, 2, 157, 232],
+      "islet": [2, 238, 296, 112],
+      "gullup": [302, 238, 223, 195],
+      "gulldown": [529, 238, 241, 173],
+      "barrel": [774, 238, 266, 150],
+      "cart": [1044, 238, 266, 160]
+    }
+  },
+  "sheet.barnaclebg": {
+    "src": "sheet-barnaclebg.webp",
+    "map": {
+      "bg": [0, 0, 2048, 1152]
+    }
+  },
+  "sheet.rescuebg": {
+    "src": "sheet-rescuebg.webp",
+    "map": {
+      "bg": [0, 0, 2048, 1152]
+    }
+  },
+  "sheet.balloonsbg": {
+    "src": "sheet-balloonsbg.webp",
+    "map": {
+      "bg": [0, 0, 2048, 1152]
+    }
+  },
+  "sheet.matchbg": {
+    "src": "sheet-matchbg.webp",
+    "map": {
+      "bg": [0, 0, 2048, 1152]
+    }
+  },
+  "sheet.balloons": {
+    "src": "sheet-balloons.webp",
+    "map": {
+      "red": [2, 2, 207, 279],
+      "orange": [213, 2, 207, 279],
+      "blue": [424, 2, 207, 279],
+      "purple": [635, 2, 207, 279],
+      "pink": [846, 2, 207, 279],
+      "gold": [1057, 2, 207, 279],
+      "gem": [1268, 2, 207, 279],
+      "big": [2, 285, 261, 321],
+      "pop": [267, 285, 263, 275],
+      "pipe": [534, 285, 195, 293]
     }
   }
 }

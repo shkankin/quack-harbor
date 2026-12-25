@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.5">
+<meta name="app-version" content="1.9.6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -620,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.5</p>
+    <p class="ver">Quack Harbor v1.9.6</p>
   </div>
 </section>
 
@@ -2951,8 +2951,10 @@ function updateDucks(dt) {
 }
 
 /* ---------- creatures can be fooled by the Decoy Duck ---------- */
+let lurkLead = () => 0;   // how far ahead of the boat creatures aim, as a share of their warning time
 function updateLurkers(dt) {
-  const b = G.boat, P = G.P, dec = G.decoy;
+  const b = G.boat, P = G.P, dec = G.decoy, lead = dec ? 0 : lurkLead() * P.warn;
+  const tgt = dec || (lead ? { x: clamp(b.x + (b.vx || 0) * lead, 60, W - 60), y: clamp(b.y + (b.vy || 0) * lead, SHORE + 60, H - 50) } : b);
   for (const h of G.lurkers) {
     h.t += dt; h.ph += dt;
     if (napping(h)) {
@@ -2962,13 +2964,12 @@ function updateLurkers(dt) {
       continue;
     }
     const move = (tx, ty, sp) => { const dx = tx - h.x, dy = ty - h.y, L = Math.hypot(dx, dy); if (L > 1) { const s = Math.min(L, sp * dt); h.x += dx / L * s; h.y += dy / L * s; } return L; };
-    const tgt = dec || b;
     if (h.state === 'roam') {
       if (move(h.tx, h.ty, P.lurkSpeed * 0.5) < 10) { const p = waterPoint(50); h.tx = p.x; h.ty = p.y; }
       h.cd -= dt;
       if (h.cd <= 0 && !G.won && !G.over && (dec || b.invT <= 0) && G.lurkers.every(o => o === h || o.state === 'roam')) { h.state = 'stalk'; h.t = 0; }
     } else if (h.state === 'stalk') {
-      if (move(tgt.x, tgt.y, P.lurkSpeed * (dec ? 1.25 : 1)) < 30 || h.t > 5) { h.state = 'warn'; h.t = 0; h.px = h.x; h.py = h.y; SFX.warn(); }
+      if (move(tgt.x, tgt.y, P.lurkSpeed * (dec ? 1.25 : 1)) < 30 || (lead && dist(h.x, h.y, b.x, b.y) < 30) || h.t > 5) { h.state = 'warn'; h.t = 0; h.px = h.x; h.py = h.y; SFX.warn(); }
     } else if (h.state === 'warn') {
       if (h.t >= P.warn) {
         h.state = 'pop'; h.t = 0; SFX.splash(); SFX.chomp(); say(h.px, h.py - 100, POP_WORD[h.kind] || 'CHOMP!', '#fff', 30, 0.8);
@@ -3491,7 +3492,8 @@ const _startLevelV15 = startLevel;
 startLevel = function (L) {
   _startLevelV15(L);
   const k = Math.min(3, Math.floor((G.L - 1) / LOOP_LEN));
-  G.popScale = !k || G.pirates || G.mode === 'little' ? 1 : 1 + 0.18 * k;   // later-loop splashes reach farther
+  G.popScale = !k || G.pirates || G.mode === 'little' ? 1 : 1 + 0.08 * k;   // later-loop splashes reach farther
+  if (G.popScale > 1) G.P.warn = Math.max(G.P.warn, 0.5 + 72 * G.popScale / 250);   // always time to see the circle, turn, and sail out of it
 };
 /* later loops pay a bit less, so the collection lasts; the story itself pays full price */
 const encore = () => !!G && !G.pirates && G.L > LOOP_LEN;
@@ -3516,20 +3518,10 @@ addGems = function (x, y, n) {
   if (payRate() < 1) { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < 0.5) k++; if (!k) return; n = k; }
   return _addGemsV15(x, y, n);
 };
-/* in later loops creatures aim where the boat is heading, so sailing straight on isn't safe */
-const _updateLurkersV15 = updateLurkers;
-updateLurkers = function (dt) {
-  const before = G.lurkers.map(h => h.state);
-  _updateLurkersV15(dt);
-  const k = Math.min(3, Math.floor((G.L - 1) / LOOP_LEN)), lead = !k || G.pirates || G.mode === 'little' ? 0 : G.mode === 'grown' ? Math.min(0.75, 0.35 + 0.2 * k) : Math.min(0.55, 0.15 + 0.2 * (k - 1));
-  if (!lead) return;
-  const b = G.boat;
-  G.lurkers.forEach((h, i) => {
-    if (before[i] === 'warn' || h.state !== 'warn') return;
-    const px = clamp(b.x + (b.vx || 0) * G.P.warn * lead, 60, W - 60), py = clamp(b.y + (b.vy || 0) * G.P.warn * lead, SHORE + 60, H - 50);
-    if (ISLANDS.some(I => px > I.l - 20 && px < I.r + 20 && py > I.t - 20 && py < I.b + 20)) return;
-    h.px = h.x = px; h.py = h.y = py;
-  });
+/* in later loops creatures swim to cut the boat off. They have to swim there: an attack always starts right where the creature is */
+lurkLead = () => {
+  const k = Math.min(3, Math.floor((G.L - 1) / LOOP_LEN));
+  return !k || G.pirates || G.mode === 'little' ? 0 : Math.min(0.5, G.mode === 'grown' ? 0.35 + 0.2 * k : 0.15 + 0.2 * (k - 1));
 };
 /* =====================================================================
    RENDERING — everything is drawn with canvas shapes, no image files.
@@ -4578,7 +4570,7 @@ function drawLurker(c, h, t) {
     drawPeek(c, h.kind, h.x, h.y, t, fast ? 'smug' : 'calm', lk);
   } else if (h.state === 'warn') {
     const k = Math.min(1, h.t / G.P.warn);
-    dangerCircle(c, h.px, h.py, 72, k, t);
+    dangerCircle(c, h.px, h.py, 72 * (G.popScale || 1), k, t);   // the circle shows the real reach
     c.fillStyle = `rgba(255,255,255,${0.25 + k * 0.35})`; c.beginPath(); c.ellipse(h.px, h.py + 4, 30 + k * 22, 10 + k * 10, 0, Math.PI, 0); c.fill();
     drawPeek(c, h.kind, h.px, h.py + 2, t, 'smug', lookAt(h.px, h.py), 0.7, k * 14);
   } else if (h.state === 'pop') {
@@ -5242,10 +5234,17 @@ function loadHostedArt() {
 }
 /* scenery and hats: many small pictures on one sheet. art.json lists where each one sits: name: [x, y, w, h] */
 const SHEETS = {};
+function shellIcon() {   // the painted seashell also becomes the icon used in menus
+  const P = sheetPic('trail', 'shell'); if (!P) return;
+  const cv2 = document.createElement('canvas'), k = 96 / P.m[2], h = P.m[3] * k; cv2.width = cv2.height = 96;
+  const c = cv2.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(P.img, ...P.m, 0, (96 - h) / 2, 96, h);
+  const old = ICONS.shell; ICONS.shell = `<svg viewBox="0 0 24 24"><image href="${cv2.toDataURL()}" width="24" height="24"/></svg>`;
+  document.querySelectorAll('[data-ic="shell"]').forEach(el => { if (el.firstChild && old !== ICONS.shell) el.innerHTML = ICONS.shell; });
+}
 function loadSheet(name, cfg) {
   if (!cfg || !cfg.src || !cfg.map) return;
   const img = new Image();
-  img.onload = () => { SHEETS[name] = { img, map: cfg.map }; if (WORLD && WORLD.id === name) buildStatic(); };   // the islands are drawn once, so draw them again
+  img.onload = () => { SHEETS[name] = { img, map: cfg.map }; if (name === 'trail') shellIcon(); if (WORLD && WORLD.id === name) buildStatic(); };   // the islands are drawn once, so draw them again
   img.src = 'art/' + cfg.src;
 }
 const sheetPic = (sheet, name) => { const S = SHEETS[sheet], m = S && S.map[name]; return m ? { img: S.img, m } : null; };
@@ -5293,9 +5292,9 @@ function drawDoorArt(c, I, t) {
 }
 /* hats: w is the width and by the bottom edge, both in badge sizes (r), measured from the badge's middle */
 const HAT_ART = {
-  captain: [2.1, -0.45], party: [1.15, -0.78], chef: [2.1, -0.5], bunny: [2.5, 0.5], flower: [2.1, -0.35], pirate: [2.3, -0.5], cowboy: [2.5, -0.5],
-  crown: [1.7, -0.6], viking: [2.25, -0.45], propeller: [1.9, -0.35], wizard: [2.4, -0.5], unicorn: [2.35, 0.5], beanie: [2.1, -0.3], ballcap: [2, -0.3],
-  tophat: [1.9, -0.6], fireman: [2.3, -0.45], tiara: [1.9, -0.35], halo: [1.7, -1.15], frog: [2.7, 0.65], dino: [2.78, 0.9], admiral: [2.4, -0.5],
+  captain: [2.1, -0.45], party: [1.15, -0.78], chef: [2.1, -0.34], bunny: [2.5, 0.5], flower: [2.15, -0.24], pirate: [2.35, -0.36], cowboy: [2.5, -0.5],
+  crown: [1.8, -0.44], viking: [2.4, -0.3], propeller: [1.9, -0.35], wizard: [2.5, -0.34], unicorn: [2.35, 0.5], beanie: [2.15, -0.08], ballcap: [2, -0.3],
+  tophat: [1.9, -0.6], fireman: [2.4, -0.27], tiara: [1.9, -0.35], halo: [1.7, -1.15], frog: [2.7, 0.65], dino: [2.78, 0.9], admiral: [2.45, -0.36],
 };
 const _drawHatBuiltIn = drawHat;
 drawHat = function (c, id, x, y, r, t) {
@@ -5335,9 +5334,9 @@ function drawHullArt(c, skin, t) {
 }
 /* what special ducks wear: width, then where its middle sits, measured from the duck's head */
 const ACC_ART = {
-  shades: [21, 0.5, -2], glasses: [21, 0.5, -2], bow: [15, -4, -10], chef: [18, -1, -13], scarf: [17, -2, 11], flower: [12, -4, -9], phones: [23, -0.5, -2.5],
-  pirate: [23, 0, -11], wizard: [22, -1, -13], astro: [31, 1, -1], ninja: [24, -3, -6], crown: [17, 0, -11.5], nightcap: [22, -3, -9], sweatband: [19, 0, -6.5],
-  swimcap: [19.5, 0, -8], tophat: [19, -0.5, -12.5], party: [12, 0, -14.5], eggshell: [19, 0, -8.5], granny: [23, -2, -8.5],
+  shades: [21, 0.5, -2], glasses: [21, 0.5, -2], bow: [15, -4, -10], chef: [18.5, -1, -11], scarf: [17, -2.5, 9.5], flower: [12, -4, -9], phones: [23, -0.5, -2.5],
+  pirate: [23, 0, -9], wizard: [23, -1, -11.2], astro: [31, 1, -1], ninja: [24, -3, -5], crown: [17.5, 0, -9.8], nightcap: [23, -3, -7.4], sweatband: [19.5, 0, -5.6],
+  swimcap: [20.5, 0, -6.4], tophat: [19, -0.5, -12.5], party: [12, 0, -14.5], eggshell: [19, 0, -8.5], granny: [23, -2, -8.5],
 };
 const _drawAccBuiltIn = drawAcc;
 drawAcc = function (c, acc, bob, t) {
@@ -5673,22 +5672,28 @@ function drawShip(c, S, t, mini) {
 function drawDuckCannon(c, S, t) {
   const C = S.cannon, x = C.x, y = C.y, rec = C.recoil * 14, aim = C.state === 'aim';
   c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y + 24, 104 + Math.sin(t * 3) * 4, 62, 0, 0, 7); c.stroke();
+  if (!pic(c, 'trail', 'islet', x, y + 30, 212)) {
   c.fillStyle = '#f5c56a'; c.beginPath(); c.ellipse(x, y + 26, 96, 56, 0, 0, 7); c.fill(); c.fillStyle = '#ffe3a3'; c.beginPath(); c.ellipse(x - 6, y + 18, 86, 46, 0, 0, 7); c.fill();
+  }
   c.save(); c.translate(x, y);
   c.fillStyle = 'rgba(80,50,20,.25)'; c.beginPath(); c.ellipse(4, 30, 62, 12, 0, 0, 7); c.fill();
   c.save(); c.rotate(-0.55); c.translate(-rec, 0);
   if (aim) { const k = Math.min(1, C.t / 0.5); drawDuck(c, 66 + k * 10, -2, 1.05, 1, t * 6, { mood: 'happy', t }); }
+  if (!pic(c, 'trail', 'barrel', 32, 0, 112, 0.2)) {
   const g = c.createLinearGradient(0, -24, 0, 24); g.addColorStop(0, '#6fb0ff'); g.addColorStop(1, '#2763c4');
   c.fillStyle = g; rr(c, -18, -22, 98, 44, 20); c.fill();
   c.fillStyle = '#2763c4'; rr(c, 66, -26, 22, 52, 10); c.fill();
   c.fillStyle = '#ffc531'; [8, 40].forEach(bx => { c.fillRect(bx, -22, 7, 44); });
   c.fillStyle = '#fff'; drawStar4(c, 26, 0, 9, 0);
+  }
   c.restore();
+  if (!pic(c, 'trail', 'cart', 0, 16, 98)) {
   c.fillStyle = '#8a5a2b'; rr(c, -40, 2, 70, 22, 8); c.fill();
   [[-26, 22], [18, 22]].forEach(([wx, wy]) => {
     c.fillStyle = '#5e3519'; c.beginPath(); c.arc(wx, wy, 15, 0, 7); c.fill(); c.strokeStyle = '#c99a5b'; c.lineWidth = 2.5;
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(wx - Math.cos(a) * 12, wy - Math.sin(a) * 12); c.lineTo(wx + Math.cos(a) * 12, wy + Math.sin(a) * 12); c.stroke(); }
   });
+  }
   c.restore();
   for (let i = 0; i < S.per; i++) {
     const px = x - (S.per - 1) * 14 + i * 28, py = y + 62, on = i < Math.min(S.per, S.charge);
@@ -7146,10 +7151,13 @@ function gemIc(c, x, y, r) {
   c.fillStyle = '#dcb8ff'; c.beginPath(); c.moveTo(x - r * 0.5, y - r * 0.8); c.lineTo(x + r * 0.5, y - r * 0.8); c.lineTo(x, y - r * 0.25); c.closePath(); c.fill();
   c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.moveTo(x - r, y - r * 0.25); c.lineTo(x - r * 0.5, y - r * 0.8); c.lineTo(x - r * 0.25, y - r * 0.25); c.closePath(); c.fill();
 }
+const bonusBg = kind => sheetPic(kind + 'bg', 'bg');
+function drawBonusBg(c, kind) { const P = bonusBg(kind); if (P) { c.imageSmoothingQuality = 'high'; c.drawImage(P.img, ...P.m, W / 2 - H * 8 / 9, 0, H * 16 / 9, H); } }
 function renderBonus(t) {
   const B = BONUS, Gm = BONUS_GAMES[B.kind], v = bonusView(), { dpr, cw, ch } = VIEW;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = Gm.edge; ctx.fillRect(0, 0, cw, ch);
   ctx.setTransform(dpr * v.s, 0, 0, dpr * v.s, v.ox * dpr, v.oy * dpr);
+  drawBonusBg(ctx, B.kind);   // wider than the playing area, so it fills wide screens too
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   Gm.draw(ctx, B, t);
   BFX(() => { drawParts(ctx); drawTexts(ctx); });
@@ -7229,7 +7237,29 @@ function drawHeadband(c, x, y, s, face, t) {
   c.lineWidth = 2.6; [0, 1].forEach(i => { const w = Math.sin(t * 14 + i * 1.7) * 2.5; c.beginPath(); c.moveTo(1, -17); c.quadraticCurveTo(-6, -19 + w + i * 3, -13, -15 + w * 1.4 + i * 4); c.stroke(); });
   c.restore();
 }
+/* the boat from the side: painted white, then tinted with the captain's own boat colors. Made once per boat */
+const SIDE_BOAT = { x: 232, y: 275, w: 1080, id: null, cv: null };
+function sideBoat(skin) {
+  const P = sheetPic('barnacle', 'boat'), S = SIDE_BOAT; if (!P) return null;
+  if (S.id === skin.id && S.img === P.img) return S.cv;
+  const [sx, sy, sw, sh] = P.m, cv2 = document.createElement('canvas'), c = cv2.getContext('2d'), k = sw / 1513; cv2.width = sw; cv2.height = sh;
+  c.drawImage(P.img, sx, sy, sw, sh, 0, 0, sw, sh); c.scale(k, k); c.translate(-531, -130);
+  const low = () => { c.lineTo(2060, 528); c.quadraticCurveTo(1700, 556, 1400, 551); c.quadraticCurveTo(950, 535, 545, 440); };
+  const paint = (col, path, pale) => { c.save(); c.beginPath(); path(); c.closePath(); if (pale) { c.fillStyle = `rgba(255,255,255,${pale})`; c.globalCompositeOperation = 'soft-light'; c.fill(); } c.globalCompositeOperation = 'multiply'; c.fillStyle = col; c.fill(); c.restore(); };
+  paint(/^(#|rainbow)/.test(skin.hull || '') ? hullFill(c, skin, 450, 826) : skin.dark, () => { c.moveTo(500, 900); c.lineTo(2100, 900); low(); c.lineTo(500, 430); }, 0.5);
+  paint(skin.rim, () => { c.moveTo(500, 330); c.lineTo(560, 346); c.quadraticCurveTo(1000, 455, 1400, 466); c.quadraticCurveTo(1700, 468, 2060, 440); low(); c.lineTo(500, 430); }, 0.9);
+  paint(skin.dark, () => { c.moveTo(980, 120); c.lineTo(1590, 120); c.lineTo(1590, 201); c.lineTo(1115, 194); c.lineTo(980, 212); });
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(P.img, sx, sy, sw, sh, 0, 0, sw, sh);
+  S.id = skin.id; S.img = P.img; S.cv = cv2; return cv2;
+}
 function drawBarnacle(c, it, t) {
+  if (sheetPic('barnacle', 'small')) {
+    const x = it.x + (it.sh > 0 ? Math.sin(t * 70) * it.sh * 18 : 0), y = it.y, r = it.r;
+    if (it.kind === 'weed') { const P = sheetPic('barnacle', 'weed'), w = r * 2.1, h = w * P.m[3] / P.m[2]; c.save(); c.translate(x, y - r); c.transform(1, 0, Math.sin(t * 2 + it.x) * 0.12, 1, 0, 0); pic(c, 'barnacle', 'weed', 0, h / 2, w); c.restore(); }
+    else if (it.kind === 'king') pic(c, 'barnacle', it.sh > 0 || it.hp <= it.max * 0.34 ? 'kinghurt' : 'king', x, y - r * 0.24, r * 2.35 * (1 + Math.sin(t * 3) * 0.012));
+    else pic(c, 'barnacle', it.kind, x, y, r * (it.kind === 'big' ? 2.7 : 2.3));
+    return;
+  }
   const sh = it.sh > 0 ? Math.sin(t * 70) * it.sh * 18 : 0;
   c.save(); c.translate(it.x + sh, it.y);
   if (it.kind === 'weed') {
@@ -7317,6 +7347,7 @@ BONUS_GAMES.barnacle = {
   endWord: B => B.items.length ? 'TIME!' : 'CLEAN!',
   hud(c, B) { c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, 1270, 24, 220, 66, 33); c.fill(); txt(c, `${B.cleared}/${B.total}`, 1380, 59, 38, '#143b52', null); },
   draw(c, B, t) {
+    if (!bonusBg('barnacle')) {
     const sky = c.createLinearGradient(0, 0, 0, 560); sky.addColorStop(0, '#7fd0ff'); sky.addColorStop(1, '#d9f4ff'); c.fillStyle = sky; c.fillRect(0, 0, W, 600);
     c.fillStyle = '#ffe680'; c.beginPath(); c.arc(1400, 150, 62, 0, 7); c.fill();
     c.strokeStyle = 'rgba(255,230,128,.6)'; c.lineWidth = 8; c.lineCap = 'round'; for (let i = 0; i < 10; i++) { const a = t * 0.3 + i * 0.628; c.beginPath(); c.moveTo(1400 + Math.cos(a) * 80, 150 + Math.sin(a) * 80); c.lineTo(1400 + Math.cos(a) * 108, 150 + Math.sin(a) * 108); c.stroke(); }
@@ -7327,11 +7358,21 @@ BONUS_GAMES.barnacle = {
     // beach umbrella and bucket for flavour
     c.fillStyle = '#8a5a2b'; c.fillRect(1468, 640, 8, 250);
     [['#ff5a4e', -1], ['#fff', -0.4], ['#ff5a4e', 0.2], ['#fff', 0.8]].forEach(([col, a]) => { c.fillStyle = col; c.beginPath(); c.moveTo(1472, 640); c.arc(1472, 640, 120, Math.PI + 0.25 + (a + 1) * 0.66, Math.PI + 0.25 + (a + 1.6) * 0.66); c.closePath(); c.fill(); });
+    }
     // boat cradle
+    if (!sheetPic('barnacle', 'stand')) {
     c.fillStyle = '#9a6a3a'; [[520, 1], [1060, 1]].forEach(([x]) => { c.beginPath(); c.moveTo(x - 70, 920); c.lineTo(x - 22, 762); c.lineTo(x + 22, 762); c.lineTo(x + 70, 920); c.closePath(); c.fill(); c.fillStyle = '#7a4f28'; c.fillRect(x - 90, 912, 180, 18); c.fillStyle = '#9a6a3a'; });
+    }
     c.fillStyle = 'rgba(120,80,30,.25)'; c.beginPath(); c.ellipse(790, 940, 560, 30, 0, 0, 7); c.fill();
+    [520, 1060].forEach(x => prop(c, 'barnacle', 'stand', x, 948, 215));
     // the boat, side view, in your colors
     const skin = curSkin();
+    const side = sideBoat(skin);
+    if (side) {
+      const k = SIDE_BOAT.w / side.width; c.imageSmoothingQuality = 'high'; c.drawImage(side, SIDE_BOAT.x, SIDE_BOAT.y, SIDE_BOAT.w, side.height * k);
+      c.save(); c.beginPath(); c.arc(760, 407, 43, 0, 7); c.clip(); drawAvatar(c, 760, 416, 33, PROFILE, t); c.restore();
+      c.font = `40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = skin.rim; c.globalAlpha = 0.9; c.fillText(`S.S. ${PROFILE.name}`.toUpperCase(), 1050, 612); c.globalAlpha = 1;
+    } else {
     c.fillStyle = '#fff'; rr(c, 610, 318, 370, 150, 26); c.fill(); c.fillStyle = skin.dark; rr(c, 596, 300, 398, 34, 16); c.fill();
     c.fillStyle = '#bfe9ff'; c.beginPath(); c.arc(795, 396, 56, 0, 7); c.fill(); c.strokeStyle = skin.dark; c.lineWidth = 8; c.stroke();
     c.save(); c.beginPath(); c.arc(795, 396, 52, 0, 7); c.clip(); drawAvatar(c, 795, 404, 40, PROFILE, t); c.restore();
@@ -7344,9 +7385,10 @@ BONUS_GAMES.barnacle = {
     c.fillStyle = '#e0f6ff'; [430, 560].forEach(x => { c.beginPath(); c.arc(x, 540, 20, 0, 7); c.fill(); c.strokeStyle = skin.dark; c.lineWidth = 6; c.stroke(); });
     c.restore();
     bashHullPath(c); c.strokeStyle = skin.dark; c.lineWidth = 6; c.stroke();
+    }
     for (const s of B.shine) { const a = 1 - s.t / 2.5; c.globalAlpha = a; c.fillStyle = '#fff'; drawStar4(c, s.x + Math.sin(s.t * 3) * 10, s.y - s.t * 10, 10 + s.r * 0.3 * Math.sin(Math.min(1, s.t * 3) * Math.PI), t * 2); c.globalAlpha = 1; }
     for (const it of B.items) drawBarnacle(c, it, t);
-    for (const ch of B.chunks) { c.globalAlpha = Math.min(1, (2.2 - ch.life) * 2); c.save(); c.translate(ch.x, ch.y); c.rotate(ch.rot); if (ch.weed) { c.strokeStyle = '#2f9a4a'; c.lineWidth = 5; c.beginPath(); c.moveTo(-14, 0); c.quadraticCurveTo(0, -10, 14, 0); c.stroke(); } else { c.fillStyle = '#e9e2cf'; c.strokeStyle = '#a89c80'; c.lineWidth = 2; c.beginPath(); c.moveTo(-ch.r, ch.r * 0.5); c.lineTo(0, -ch.r * 0.7); c.lineTo(ch.r, ch.r * 0.5); c.closePath(); c.fill(); c.stroke(); } c.restore(); c.globalAlpha = 1; }
+    for (const ch of B.chunks) { c.globalAlpha = Math.min(1, (2.2 - ch.life) * 2); c.save(); c.translate(ch.x, ch.y); c.rotate(ch.rot); if (pic(c, 'barnacle', ch.weed ? 'weed' : 'small', 0, 0, ch.weed ? 34 : ch.r * 2.3)) { /* picture */ } else if (ch.weed) { c.strokeStyle = '#2f9a4a'; c.lineWidth = 5; c.beginPath(); c.moveTo(-14, 0); c.quadraticCurveTo(0, -10, 14, 0); c.stroke(); } else { c.fillStyle = '#e9e2cf'; c.strokeStyle = '#a89c80'; c.lineWidth = 2; c.beginPath(); c.moveTo(-ch.r, ch.r * 0.5); c.lineTo(0, -ch.r * 0.7); c.lineTo(ch.r, ch.r * 0.5); c.closePath(); c.fill(); c.stroke(); } c.restore(); c.globalAlpha = 1; }
     const D = B.duck, kick = D.st === 'kick', air = D.st !== 'idle';
     if (D.st === 'dash') { c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(D.x - D.face * (30 + i * 10), D.y - 20 + i * 16); c.lineTo(D.x - D.face * (90 + i * 20), D.y - 20 + i * 16); c.stroke(); } }
     drawDuck(c, D.x, D.y, 2.6, D.face, t * 8, { air, walk: !air, mood: 'happy', rot: kick ? -0.55 : 0, flap: air ? 0.8 : 0, t });
@@ -7363,11 +7405,20 @@ BONUS_GAMES.barnacle = {
    2. RING TOSS RESCUE
    ===================================================================== */
 function drawBandAid(c, x, y, s, face) {
-  c.save(); c.translate(x, y); c.scale(s * face, s); c.translate(8, -21); c.rotate(-0.5);
+  c.save(); c.translate(x, y); c.scale(s * face, s); c.translate(8, -21);
+  if (pic(c, 'bonus', 'plaster', -3, -1, 11)) { c.restore(); return; }
+  c.rotate(-0.5);
   c.fillStyle = '#ffd2a8'; rr(c, -9, -3.4, 18, 6.8, 3.4); c.fill(); c.fillStyle = '#f0b07e'; c.fillRect(-3, -3.4, 6, 6.8);
   c.restore();
 }
+// a life ring lying on the water; half: 1 draws only the near side, so a duck can sit in it
+function drawRingFlat(c, x, y, w, half) {
+  const P = sheetPic('bonus', 'ringflat'); if (!P) return false;
+  const [sx, sy, sw, sh] = P.m, h = w * sh / sw, k = half ? 0.5 : 0; c.imageSmoothingQuality = 'high';
+  c.drawImage(P.img, sx, sy + sh * k, sw, sh * (1 - k), x - w / 2, y - h / 2 + h * k, w, h * (1 - k)); return true;
+}
 function drawLifeRing(c, x, y, r, rot) {
+  if (pic(c, 'bonus', 'ring', x, y, r * 2.6, rot)) return;
   c.save(); c.translate(x, y); c.rotate(rot); c.lineWidth = r * 0.42;
   for (let i = 0; i < 4; i++) { c.strokeStyle = i % 2 ? '#fff' : '#ff4d4d'; c.beginPath(); c.arc(0, 0, r, i * Math.PI / 2, (i + 1) * Math.PI / 2); c.stroke(); }
   c.restore();
@@ -7450,21 +7501,26 @@ BONUS_GAMES.rescue = {
   endWord: B => B.spawned >= B.total && !B.ducks.length ? 'ALL DONE!' : 'TIME!',
   hud(c, B, t) { c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, 1270, 24, 220, 66, 33); c.fill(); drawDuck(c, 1316, 66, 1.3, 1, 0, { mood: 'happy', t }); txt(c, `${B.saved}/${B.total}`, 1412, 59, 38, '#143b52', null); },
   draw(c, B, t) {
+    if (!bonusBg('rescue')) {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5fc3a5'); g.addColorStop(1, '#2f8f7a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    if (WATER_TILE) { c.save(); c.globalAlpha = 0.5; c.fillStyle = c.createPattern(WATER_TILE, 'repeat'); c.translate((t * 12) % 220, (t * 6) % 220); c.fillRect(-240, -240, W + 480, H + 480); c.restore(); }
+    }
+    if (WATER_TILE) { c.save(); c.globalAlpha = bonusBg('rescue') ? 0.25 : 0.5; c.fillStyle = c.createPattern(WATER_TILE, 'repeat'); c.translate((t * 12) % 220, (t * 6) % 220); c.fillRect(-240, -240, W + 480, H + 480); c.restore(); }
+    if (!bonusBg('rescue')) {
     c.fillStyle = '#7a5a34'; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 110); for (let x = W; x >= 0; x -= 40) c.lineTo(x, 118 + Math.sin(x * 0.03) * 10); c.fill();
     c.strokeStyle = '#4f8f3a'; c.lineWidth = 5; c.lineCap = 'round'; for (let i = 0; i < 40; i++) { const x = 20 + i * 40, h = 40 + (i * 37) % 40; c.beginPath(); c.moveTo(x, 120); c.quadraticCurveTo(x + Math.sin(t + i) * 8, 120 - h / 2, x + Math.sin(t * 1.3 + i) * 10, 120 - h); c.stroke(); }
-    for (const p of B.pads) { c.fillStyle = '#4fbf63'; c.beginPath(); c.moveTo(p.x, p.y); c.arc(p.x, p.y, p.r, p.a + 0.4, p.a + Math.PI * 2 - 0.1); c.closePath(); c.fill(); }
+    }
+    for (const [i, p] of B.pads.entries()) { if (pic(c, 'bonus', i % 3 ? 'pad' : 'lotus', p.x, p.y + Math.sin(t * 1.4 + p.a) * 2, p.r * 2.3, i % 3 ? p.a : 0)) continue; c.fillStyle = '#4fbf63'; c.beginPath(); c.moveTo(p.x, p.y); c.arc(p.x, p.y, p.r, p.a + 0.4, p.a + Math.PI * 2 - 0.1); c.closePath(); c.fill(); }
     for (const gt of B.gators) { if (gt.t < gt.wait) continue; drawPeek(c, 'gator', gt.x, gt.y, t, gt.st === 'chomp' ? 'smug' : 'calm', { x: Math.sign(800 - gt.x), y: 0.3 }, 0.62); }
     for (const R of B.rings) if (R.st === 'reel') { c.strokeStyle = '#f3e6cc'; c.lineWidth = 4; c.beginPath(); c.moveTo(780, 840); c.quadraticCurveTo((780 + R.x) / 2, (840 + R.y) / 2 + 40, R.x, R.y); c.stroke(); }
-    for (const R of B.rings) if (R.st === 'float') { c.globalAlpha = Math.max(0, 1 - R.t / 1.2); drawLifeRing(c, R.x, R.y, 26, R.rot * 0.1); c.globalAlpha = 1; }
+    for (const R of B.rings) if (R.st === 'float') { c.globalAlpha = Math.max(0, 1 - R.t / 1.2); if (!drawRingFlat(c, R.x, R.y, 84)) drawLifeRing(c, R.x, R.y, 26, R.rot * 0.1); c.globalAlpha = 1; }
     for (const d of B.ducks) {
       const s = d.st === 'pop' ? Math.min(1, d.t / 0.4) * 2.3 : 2.3, sad = d.st === 'float';
       c.globalAlpha = d.st === 'leave' ? 0.85 : 1;
+      if (d.st === 'reel') drawRingFlat(c, d.x, d.y + 2, 142);
       drawDuck(c, d.x, d.y + Math.sin(d.ph) * 3, s, d.face, d.ph, { swim: true, gold: d.gold, mood: sad ? 'dizzy' : 'happy', sweat: sad && d.t > B.life * 0.6, t });
       if (sad || d.st === 'reel') drawBandAid(c, d.x, d.y + Math.sin(d.ph) * 3, s, d.face);
       if (sad) { dizzyStars(c, d.x + 10, d.y - 66, 22, t + d.ph); if (Math.sin(d.t * 2.2 + d.ph) > 0.55) { c.fillStyle = '#fff'; rr(c, d.x - 46, d.y - 128, 92, 40, 16); c.fill(); txt(c, 'Help!', d.x, d.y - 108, 28, '#ff5a4e', null); } }
-      if (d.st === 'reel') drawLifeRing(c, d.x, d.y + 4, 32, 0);
+      if (d.st === 'reel' && !drawRingFlat(c, d.x, d.y + 2, 142, 1)) drawLifeRing(c, d.x, d.y + 4, 32, 0);
       c.globalAlpha = 1;
     }
     for (const R of B.rings) if (R.st === 'fly') {
@@ -7482,7 +7538,7 @@ BONUS_GAMES.rescue = {
 /* =====================================================================
    3. BALLOON BONANZA
    ===================================================================== */
-const BAL_COLS = ['#ff5a6e', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff', '#ff7ac0'];
+const BAL_COLS = ['#ff5a6e', '#ff9a2e', '#3f8cff', '#a66bff', '#ff7ac0'], BAL_PIC = { '#ff5a6e': 'red', '#ff9a2e': 'orange', '#3f8cff': 'blue', '#a66bff': 'purple', '#ff7ac0': 'pink' };
 BONUS_GAMES.balloons = {
   edge: '#ffd1ec',
   init(B) {
@@ -7496,7 +7552,7 @@ BONUS_GAMES.balloons = {
     for (const b of B.balloons) { const r = b.big ? B.r * 1.7 : B.r, d = dist(p.x, p.y, b.x, b.y); if (d < r + B.pad && d < bd) { bd = d; best = b; } }
     if (!best) return;
     if (best.big && --best.hp > 0) { best.sq = 0.25; SFX.bonk(); BFX(() => say(best.x, best.y - 120, `${best.hp}!`, '#fff', 30, 0.5)); return; }
-    B.balloons.splice(B.balloons.indexOf(best), 1); B.popped++; SFX.pop();
+    B.balloons.splice(B.balloons.indexOf(best), 1); B.popped++; SFX.pop(); (B.pops = B.pops || []).push({ x: best.x, y: best.y, t: B.pt, r: best.big ? B.r * 1.7 : B.r });
     BFX(() => { burst(best.x, best.y, best.big ? 40 : 16, { type: 'confetti', col: [best.col, '#fff', '#ffe14d'], min: 80, max: best.big ? 420 : 260, g: 300 }); ring(best.x, best.y, 'rgba(255,255,255,.9)', 0.4, best.big ? 120 : 70); if (Math.random() < 0.4 || best.big) say(best.x, best.y - 40, 'POP!', '#fff', best.big ? 48 : 32, 0.6); });
     if (best.kind === 'gem') bGem(B, best.x, best.y);
     else bCoins(B, best.x, best.y, best.big ? 12 : best.kind === 'gold' ? 5 : 1);
@@ -7525,6 +7581,7 @@ BONUS_GAMES.balloons = {
     const R = b.big ? r * 1.7 : r, sq = b.sq > 0 ? 1 + Math.sin(t * 50) * b.sq * 0.5 : 1;
     c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2; c.beginPath(); c.moveTo(b.x, b.y + R * 1.12); for (let k = 1; k <= 5; k++) c.lineTo(b.x + Math.sin(b.ph * 3 + k) * 5, b.y + R * 1.12 + k * R * 0.28); c.stroke();
     c.save(); c.translate(b.x, b.y); c.scale(sq, 1 / sq);
+    if (pic(c, 'balloons', b.big ? 'big' : b.kind === 'gold' ? 'gold' : b.kind === 'gem' ? 'gem' : BAL_PIC[b.col], 0, R * 0.18, R * 2.05)) { c.restore(); return; }
     c.fillStyle = b.col; c.beginPath(); c.ellipse(0, 0, R, R * 1.14, 0, 0, 7); c.fill();
     c.beginPath(); c.moveTo(-R * 0.14, R * 1.1); c.lineTo(R * 0.14, R * 1.1); c.lineTo(0, R * 1.0); c.closePath(); c.fill();
     if (b.big) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = R * 0.12; [-0.45, 0, 0.45].forEach(k => { c.beginPath(); c.ellipse(0, 0, R * Math.abs(k) + 2, R * 1.12, 0, 0, 7); c.stroke(); }); c.fillStyle = '#fff'; drawStar4(c, 0, 0, R * 0.35, t); }
@@ -7534,12 +7591,16 @@ BONUS_GAMES.balloons = {
     c.restore();
   },
   draw(c, B, t) {
+    if (!bonusBg('balloons')) {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffc2e6'); g.addColorStop(1, '#fff1fa'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     [[180, 200, 1], [700, 130, 0.8], [1250, 240, 1.2], [1000, 420, 0.7]].forEach(([x, y, s], i) => { const xx = (x + t * (6 + i * 2)) % 1800 - 100; c.fillStyle = '#fff'; c.beginPath(); c.arc(xx, y, 36 * s, 0, 7); c.arc(xx + 42 * s, y - 18 * s, 46 * s, 0, 7); c.arc(xx + 92 * s, y, 34 * s, 0, 7); c.fill(); c.fillStyle = 'rgba(255,170,215,.4)'; c.beginPath(); c.ellipse(xx + 44 * s, y + 18 * s, 80 * s, 14 * s, 0, 0, 7); c.fill(); });
     c.fillStyle = '#ffb3d9'; c.beginPath(); c.moveTo(0, 860); for (let x = 0; x <= W; x += 40) c.lineTo(x, 840 + Math.sin(x * 0.006) * 40); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    }
     c.save(); c.translate(800, 935); c.scale(0.8, 0.8); drawCreature(c, 'octo', B.phase === 'end' ? 'happy' : 'smug', 0.3, t, false, { x: 0, y: -1 }); c.restore();
     for (const b of B.balloons) this.drawBalloon(c, b, B.r, t);
+    for (const q of B.pops || []) { const k = (B.pt - q.t) / 0.22; if (k < 1) { c.globalAlpha = 1 - k * k; pic(c, 'balloons', 'pop', q.x, q.y, q.r * (1.8 + k)); c.globalAlpha = 1; } }
     [320, 640, 960, 1280].forEach(x => {
+      { const P = sheetPic('balloons', 'pipe'); if (P) { prop(c, 'balloons', 'pipe', x, 850 + 136 * P.m[3] / P.m[2], 136 * P.m[3] / P.m[2]); return; } }
       c.save(); c.beginPath(); c.rect(x - 52, 880, 104, 130); c.clip(); c.fillStyle = '#fff'; c.fillRect(x - 52, 880, 104, 130);
       c.fillStyle = '#ff4d6d'; for (let i = -4; i < 8; i++) { c.beginPath(); c.moveTo(x - 60 + i * 34, 1010); c.lineTo(x - 40 + i * 34, 1010); c.lineTo(x + 40 + i * 34, 870); c.lineTo(x + 20 + i * 34, 870); c.closePath(); c.fill(); }
       c.restore();
@@ -7557,6 +7618,7 @@ function drawCardFace(c, f, x, y, s, t) {
   else if (f === 'duck') drawDuck(c, x - 4 * s, y + 26 * s, 3.4 * s, 1, 0, { mood: 'happy', t });
   else if (f === 'coin') coinIc(c, x, y, 46 * s);
   else if (f === 'gem') gemIc(c, x, y, 50 * s);
+  else if (f === 'heart' && pic(c, 'bonus', 'heart', x, y, 104 * s)) { /* picture */ }
   else if (f === 'heart') { c.fillStyle = '#ff4d6d'; drawHeartShape(c, x, y + 4 * s, 52 * s); }
   else if (f === 'star' && pic(c, 'items', 'star', x, y, 108 * s)) { /* picture */ }
   else if (f === 'star') { c.fillStyle = '#ffc531'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 22 : 52) * s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); c.strokeStyle = '#d99500'; c.lineWidth = 4 * s; c.stroke(); }
@@ -7602,11 +7664,13 @@ BONUS_GAMES.match = {
   hud(c, B, t) {
     if (B.tries === Infinity) return;
     c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, 1170, 24, 320, 66, 33); c.fill(); txt(c, 'Tries', 1232, 59, 28, '#5d7f93', null);
-    c.strokeStyle = '#3f8cff'; c.lineWidth = 5; for (let i = 0; i < B.tries; i++) { c.globalAlpha = i < B.tries - B.misses ? 1 : 0.2; drawFlake(c, 1300 + i * 30, 57, 12); } c.globalAlpha = 1;
+    c.strokeStyle = '#3f8cff'; c.lineWidth = 5; for (let i = 0; i < B.tries; i++) { c.globalAlpha = i < B.tries - B.misses ? 1 : 0.2; if (!pic(c, 'bonus', 'flake', 1300 + i * 30, 57, 29)) drawFlake(c, 1300 + i * 30, 57, 12); } c.globalAlpha = 1;
   },
   draw(c, B, t) {
+    if (!bonusBg('match')) {
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9fd4f5'); g.addColorStop(1, '#e8f7ff'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, 930); for (let x = 0; x <= W; x += 50) c.lineTo(x, 915 + Math.sin(x * 0.01) * 22); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    }
     c.save(); c.translate(1460, 900); c.scale(0.55, 0.55); drawCreature(c, 'walrus', B.phase === 'end' ? 'happy' : 'asleep', 0, t, false, null); c.restore();
     c.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 60; i++) { const x = (i * 271 + Math.sin(t * 0.7 + i) * 30) % W, y = (i * 173 + t * (30 + (i % 5) * 8)) % H; c.beginPath(); c.arc(x, y, 2 + (i % 3), 0, 7); c.fill(); }
     for (const k of B.cards) {
@@ -7614,7 +7678,9 @@ BONUS_GAMES.match = {
       c.save(); c.translate(k.x, k.y - lift); c.scale(Math.max(0.02, sx), 1);
       if (k.glow > 0) { c.shadowColor = 'rgba(255,230,120,.9)'; c.shadowBlur = 30 * k.glow; }
       c.fillStyle = 'rgba(20,59,82,.18)'; rr(c, -B.cw / 2 + 4, -B.ch / 2 + 8, B.cw, B.ch, 20); c.fill(); c.shadowBlur = 0;
-      if (front) {
+      const cp = sheetPic('bonus', !front ? 'cardback' : k.done ? 'cardgold' : 'cardfront');
+      if (cp) { c.imageSmoothingQuality = 'high'; c.drawImage(cp.img, ...cp.m, -B.cw / 2, -B.ch / 2, B.cw, B.ch); if (front) { c.scale(0.8, 0.8); drawCardFace(c, k.f, 0, -2, B.cw / 176, t); } }
+      else if (front) {
         c.fillStyle = '#fff'; rr(c, -B.cw / 2, -B.ch / 2, B.cw, B.ch, 20); c.fill(); c.strokeStyle = k.done ? '#3fc46a' : '#9fd4f5'; c.lineWidth = 6; c.stroke();
         drawCardFace(c, k.f, 0, -4, B.cw / 176, t);
       } else {
@@ -7726,7 +7792,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.5', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.6', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7892,7 +7958,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.5';
+const LOG_MAX = 500, APP_VER = '1.9.6';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
@@ -8673,6 +8739,7 @@ function updateHarborLife(dt) {
 }
 function drawFish(c, x, y, rot, col) {
   c.save(); c.translate(x, y); c.rotate(rot);
+  if (pic(c, 'trail', 'fish' + (1 + Math.max(0, (LIFE_COL[WORLD.id] || LIFE_COL.harbor).indexOf(col)) % 3), -2, 0, 44)) { c.restore(); return; }
   c.fillStyle = col; c.strokeStyle = 'rgba(20,59,82,.55)'; c.lineWidth = 1.5;
   c.beginPath(); c.moveTo(-10, 0); c.lineTo(-22, -9); c.lineTo(-22, 9); c.closePath(); c.fill(); c.stroke();
   c.beginPath(); c.ellipse(0, 0, 14, 8, 0, 0, 7); c.fill(); c.stroke();
@@ -8698,6 +8765,7 @@ function drawBottle(c, o, t) {
   const bob = Math.sin(t * 2.2 + o.ph) * 3;
   c.save(); c.translate(o.x, o.y + bob);
   c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(0, 10, 22 + Math.sin(t * 2 + o.ph) * 2, 7, 0, 0, 7); c.stroke();
+  if (pic(c, 'trail', 'bottle', 0, -8, 44, Math.sin(t * 1.6 + o.ph) * 0.12)) { c.restore(); c.fillStyle = '#fff'; drawStar4(c, o.x + 17, o.y - 26 + bob, 5 + Math.sin(t * 6 + o.ph) * 2, t * 2); return; }
   c.rotate(-0.6 + Math.sin(t * 1.6 + o.ph) * 0.12);
   c.fillStyle = '#c98a4b'; rr(c, -4, -27, 8, 8, 2); c.fill();
   c.fillStyle = 'rgba(120,225,175,.94)'; c.strokeStyle = '#1f8a66'; c.lineWidth = 2.5; c.lineJoin = 'round';
@@ -8713,9 +8781,11 @@ function drawGift(c, p, t) {
   const y = p.y - p.z + (p.z > 0 ? 0 : Math.sin(t * 3 + p.x) * 3), x = p.x;
   if (p.z > 0) {
     c.fillStyle = 'rgba(10,50,80,.2)'; c.beginPath(); c.ellipse(x, p.y + 8, 16, 6, 0, 0, 7); c.fill();
+    if (prop(c, 'trail', 'chute', x, y + 14, 80)) return;
     c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 22, y - 36); c.lineTo(x, y - 12); c.lineTo(x + 22, y - 36); c.stroke();
     c.fillStyle = '#ff6a55'; c.beginPath(); c.arc(x, y - 36, 23, Math.PI, 0); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y - 36, 23, Math.PI * 1.33, Math.PI * 1.67); c.lineTo(x, y - 36); c.closePath(); c.fill();
   } else { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(x, p.y + 12, 22 + Math.sin(t * 2 + x) * 2, 7, 0, 0, 7); c.stroke(); }
+  if (prop(c, 'trail', 'gift', x, y + 14, 42)) return;
   c.fillStyle = '#3f8cff'; c.strokeStyle = '#2763c4'; c.lineWidth = 2; rr(c, x - 15, y - 14, 30, 27, 5); c.fill(); c.stroke();
   c.fillStyle = '#ffd23f'; c.fillRect(x - 3.5, y - 14, 7, 27); c.fillRect(x - 15, y - 4, 30, 6);
   c.beginPath(); c.arc(x - 6, y - 17, 5.5, 0, 7); c.arc(x + 6, y - 17, 5.5, 0, 7); c.fill();
@@ -8724,6 +8794,11 @@ function drawGiftGull(c, g, t) {
   const flap = Math.sin(g.ph * 9), y = g.y - 110 + Math.sin(g.ph * 3) * 6;
   c.fillStyle = 'rgba(10,50,80,.16)'; c.beginPath(); c.ellipse(g.x, g.y + 6, 26, 8, 0, 0, 7); c.fill();
   c.save(); c.translate(g.x, y); c.scale(g.dir * 1.15, 1.15); c.lineJoin = 'round'; c.lineCap = 'round';
+  if (sheetPic('trail', 'gullup')) {   // both pictures are placed by the eye, so the bird doesn't jump as it flaps
+    if (g.has) pic(c, 'trail', 'gift', 0, 26, 22);
+    if (flap > 0) pic(c, 'trail', 'gullup', 0.2, -8.2, 75); else pic(c, 'trail', 'gulldown', -2.6, 9.4, 81);
+    c.restore(); return;
+  }
   const wing = (lift, col) => { c.fillStyle = col; c.strokeStyle = '#143b52'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(6, -4); c.quadraticCurveTo(-8, -20 - lift * 16, -36, -10 - lift * 24); c.quadraticCurveTo(-18, -2 - lift * 6, -8, 5); c.closePath(); c.fill(); c.stroke(); };
   wing(-flap, '#cfd8e2');
   if (g.has) { c.strokeStyle = '#143b52'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 9); c.lineTo(0, 20); c.stroke(); c.fillStyle = '#3f8cff'; rr(c, -9, 20, 18, 16, 3); c.fill(); c.fillStyle = '#ffd23f'; c.fillRect(-2, 20, 4, 16); c.fillRect(-9, 26, 18, 4); }
