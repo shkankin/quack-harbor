@@ -635,7 +635,7 @@ Edit the attached image. Keep the exact same octopus: identical colors, outline 
 
 These need drawing code before the game can load them. Claude adds that when a sheet arrives.
 
-### `harbor-sheet`
+### `harbor-sheet` (done)
 
 ```text
 Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
@@ -666,7 +666,7 @@ ROW 3, left to right:
 BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, sand, grass patches, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
 ```
 
-### `swamp-sheet`
+### `swamp-sheet` (done)
 
 ```text
 Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
@@ -697,7 +697,7 @@ ROW 3, left to right:
 BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, mud, grass patches, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
 ```
 
-### `candy-sheet`
+### `candy-sheet` (done)
 
 ```text
 Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
@@ -728,7 +728,7 @@ ROW 3, left to right:
 BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green or mint on any object. No ground, shadows on the ground, water, sky, loose sprinkles, text, labels, numbers, grid lines, boxes, characters or faces. Only the 15 objects.
 ```
 
-### `frosty-sheet`
+### `frosty-sheet` (done)
 
 ```text
 Create one sprite sheet of scenery for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character. Use a dark blue outline.
@@ -759,7 +759,7 @@ ROW 3, left to right:
 BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any object. No ground, snow patches, falling snow, shadows on the ground, water, sky, text, labels, numbers, grid lines, boxes, characters or animals. Only the 15 objects.
 ```
 
-### `hats-sheet`
+### `hats-sheet` (done)
 
 ```text
 Create one sprite sheet of hats for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character or any head.
@@ -794,6 +794,185 @@ ROW 3, left to right:
 7. Navy admiral's bicorne hat with gold trim and a white feather
 
 BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any hat. No heads, faces, hair, mannequins, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 21 hats.
+```
+
+## Boats, items, costumes and pirates (attach `hippo-sheet` as the style guide)
+
+### `boats-sheet` (done)
+
+```text
+Create one sprite sheet of toy boats for a children's game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, glossy highlight, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 15 separate boats, evenly spaced in 3 rows of 5, each centered in its own invisible cell and filling about 80% of the cell's width. Every boat is seen from DIRECTLY ABOVE, a flat bird's-eye view, perfectly horizontal, with the bow pointing RIGHT. You see the open inside of the boat, never its side. All 15 have the same size and the same basic outline: a chubby rowboat with a wide rounded stern on the left and a softly pointed bow on the right, 1.75 times as long as it is wide, with a thick rim and a wide, empty, plain floor. Top and bottom halves mirror each other. Every boat is complete, with a dark outline all the way around it. Leave a wide empty gap around every boat.
+
+ROW 1, left to right:
+1. Cherry red hull, cream rim
+2. Sunny yellow hull, cream rim
+3. Bright blue hull, pale blue rim
+4. Mint green hull, pale mint rim
+5. Black pirate boat with a gold rim
+
+ROW 2, left to right:
+1. Rainbow stripes: red, orange, yellow, green, blue, with a white rim
+2. Shiny polished gold
+3. Watermelon: green striped rind hull, red floor with black seeds
+4. Banana: yellow peel hull, brown tips at both ends, cream floor
+5. Pumpkin: orange ridged hull, green stem at the bow
+
+ROW 3, left to right:
+1. Yellow rubber duck: small duck head seen from above at the bow, small tail at the stern
+2. Taco: golden shell hull with lettuce and tomato peeking out all along the rim
+3. Green dragon boat: scaly hull, gold rim, small friendly dragon head at the bow
+4. Wooden canoe with plank lines and a tan rim
+5. Pirate galleon: dark wood planks, gold trim, tiny cannons along both sides
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any boat. No water, wake, shadows, oars, sails, passengers, text, labels, numbers, grid lines or boxes. Only the 15 boats.
+```
+
+### `boatstwo-sheet` (done)
+
+```text
+Create one sprite sheet of toy boats for a children's game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, glossy highlight, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 10 separate boats, evenly spaced in 2 rows of 5, each centered in its own invisible cell and filling about 80% of the cell's width. Every boat is seen from DIRECTLY ABOVE, a flat bird's-eye view, perfectly horizontal, with the bow pointing RIGHT. You see the open inside of the boat, never its side. All 10 have the same size and the same basic outline: a chubby rowboat with a wide rounded stern on the left and a softly pointed bow on the right, 1.75 times as long as it is wide, with a thick rim and a wide, empty, plain floor. Top and bottom halves mirror each other. Every boat is complete, with a dark outline all the way around it. Leave a wide empty gap around every boat.
+
+ROW 1, left to right:
+1. Bubblegum pink hull, pale pink rim
+2. Cupcake: pink frosting hull with colorful sprinkles, white rim
+3. Galaxy: deep purple and blue hull with tiny stars, lavender rim
+4. White teacup: small pink flowers on the hull, lavender rim, a cup handle at the stern
+5. Disco ball: silver mirror tiles all over the hull, white rim
+
+ROW 2, left to right:
+1. Fluffy white cloud: puffy cloud shapes all around the hull
+2. White bathtub with four small gold feet, soap bubbles along the rim
+3. White sneaker: red stripes, laces across the bow, a pale gray floor
+4. Friendly gray-blue shark: two eyes and a smile at the bow, small fins on both sides, a tail at the stern
+5. Pizza: golden crust hull with melted cheese and pepperoni on the rim, plain cheese floor
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green or mint on any boat. No water, wake, shadows, oars, sails, passengers, text, labels, numbers, grid lines or boxes. Only the 10 boats.
+```
+
+### `items-sheet` (done)
+
+```text
+Create one sprite sheet of game items for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 20 separate items, evenly spaced in 4 rows of 5, each centered in its own invisible cell and filling about 75% of its height. Straight-on front view. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Round gold coin with a raised rim and a simple duck footprint in the middle
+2. Deep violet cut gem with a dark outline
+3. Closed wooden treasure chest with gold bands and a gold lock
+4. The same chest open, full of gold coins
+5. Puffy golden five-pointed star
+
+ROW 2, left to right:
+1. Cream egg with orange spots
+2. Shiny golden egg with darker gold spots
+3. The same cream egg with a zigzag crack across the middle
+4. The same golden egg with a zigzag crack across the middle
+5. Beach ball with red, white, blue and yellow panels
+
+ROW 3, left to right:
+1. Whole round watermelon with dark green stripes
+2. Hairy brown coconut with three dark spots
+3. Round white snowball with pale blue shading
+4. Shiny round black cannonball
+5. Shiny round red gumball
+
+ROW 4, left to right:
+1. Shiny round blue gumball
+2. Shiny round yellow gumball
+3. Large sugary red gumdrop
+4. Tree stump with rings on top and a little moss
+5. Jagged chunk of pale blue ice
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any item. No ground, water, glow, sparkles, shadows on the ground, text, labels, numbers, grid lines, boxes, characters or faces. Only the 20 items.
+```
+
+### `duckhats-sheet` (done)
+
+```text
+Create one sprite sheet of tiny costumes for a cartoon duck. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character, a duck or any head.
+
+LAYOUT: wide 16:9 image with exactly 20 separate items, evenly spaced in 4 rows of 5, each centered in its own invisible cell and filling about 75% of its height. Every item is drawn as worn by an invisible round-headed duck that faces RIGHT: a side view turned slightly toward the viewer, with the front of the item on the right. All are sized for the same head. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Cool black sunglasses with solid dark lenses and one side arm reaching left
+2. Round red-framed glasses with solid pale blue lenses and one side arm reaching left
+3. Big red hair bow with white dots
+4. Puffy white chef's hat
+5. Cozy red knitted scarf wrapped in a ring, with one end hanging down
+
+ROW 2, left to right:
+1. Single large white and yellow daisy
+2. Blue headphones: a band with one big round ear cup in the middle
+3. Black pirate hat with gold trim and a small friendly skull
+4. Royal blue wizard hat with gold stars, tip bent to the left
+5. White astronaut helmet with an empty round opening on the right side
+
+ROW 3, left to right:
+1. Black ninja headband with two loose ends flying to the left
+2. Gold crown with red and blue jewels
+3. Blue striped nightcap drooping to the left, with a white pompom
+4. Red and white sweatband
+5. Blue swim cap with swim goggles resting on the front
+
+ROW 4, left to right:
+1. Black top hat with a red band
+2. Red and yellow striped cone party hat with a blue pompom
+3. Top half of a cracked white eggshell, worn like a hat, with a zigzag lower edge
+4. Gray granny hair bun with small round gold glasses in front of it
+5. Large golden four-pointed sparkle
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any item. No heads, ducks, faces, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 20 items.
+```
+
+### `glasses-sheet` (done)
+
+```text
+Create one sprite sheet of funny glasses and face accessories for a children's game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character or any face.
+
+LAYOUT: wide 16:9 image with exactly 10 separate items, evenly spaced in 2 rows of 5, each centered in its own invisible cell and filling about 80% of the cell's width. Perfectly straight front view, level, not tilted, no side arms visible. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item.
+
+ROW 1, left to right:
+1. Cool black sunglasses with solid glossy black lenses
+2. Red heart-shaped glasses with solid red lenses
+3. Gold star-shaped glasses with solid yellow lenses
+4. Blue swim goggles with solid light blue lenses and a short strap on each side
+5. Big round black nerdy glasses; the two lens openings are empty and show the background
+
+ROW 2, left to right:
+1. Black eye patch on the LEFT side, with a thin black strap running diagonally up to the right
+2. Gold monocle with a short hanging gold chain; the lens opening is empty and shows the background
+3. White cardboard 3D glasses with one solid red lens on the left and one solid blue lens on the right
+4. Big curly brown mustache
+5. Shiny round red clown nose
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple on any item. No heads, eyes, faces, shadows, text, labels, numbers, grid lines or boxes. Only the 10 items.
+```
+
+### `pirate-sheet` (done)
+
+```text
+Create one sprite sheet for a funny pirate battle in a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character from the attached image.
+
+LAYOUT: wide 16:9 image with exactly 8 separate drawings in 2 rows. The top row is tall, about 60% of the image height, and holds 3 ships. The bottom row holds 5 seagulls. Everything is evenly spaced and centered in its own invisible cell. Every drawing is complete, with a dark outline all the way around it. Leave a wide empty gap around every drawing, so nothing touches a neighbor or the image edge.
+
+TOP ROW: the same chubby wooden toy pirate ship three times, same size and position, seen from the side, sailing LEFT. Pointed bow with a small triangular sail on the left, raised cabin deck with two glowing windows on the right, one tall mast in the middle with a big cream sail showing a dark fish skeleton, a small black flag on top, a red stripe and gold trim along the hull, and three round cannon ports in the hull. The decks are empty. The bottom of the hull is flat and complete.
+1. Perfect condition
+2. Damaged: a tan patch sewn on the sail, a few cracked planks
+3. Badly damaged but funny: the mast is shorter and snapped at the top, the sail is torn, planks are missing, bandages on the hull
+
+BOTTOM ROW: chubby white seagulls with gray wings and an orange beak, standing, full body, all facing LEFT, all the same size:
+1. Captain seagull with a black pirate hat with gold trim and an eye patch, standing proudly
+2. The same captain shouting with a wide open beak, one wing pointing left
+3. The same captain shocked, feathers ruffled, hat flying up
+4. The same captain dizzy, with swirly eyes and a crooked hat
+5. Crew seagull with a red bandana, looking through a brass telescope
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta, pink or purple. No water, waves, smoke, fire, shadows on the ground, text, labels, numbers, grid lines or boxes. Only the 8 drawings.
 ```
 
 ## Phase 2: needs small code hooks first

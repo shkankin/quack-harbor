@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.3">
+<meta name="app-version" content="1.9.4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -620,7 +620,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.3</p>
+    <p class="ver">Quack Harbor v1.9.4</p>
   </div>
 </section>
 
@@ -3663,10 +3663,16 @@ function buildStatic() {
   STATIC = c0;
 }
 const THEME = {
-  harbor: { wet: '#f2bf62', sand: ['#ffeab3', '#ffd27c'], halo: 'rgba(160,240,255,.35)', rim: '#ffe1a0', ground: ['#86dc74', '#55bb56'], stone: '#f6e7c6', jetty: ['#c98a4b', '#a96a32'] },
-  swamp: { wet: '#6b5130', sand: ['#b39462', '#8d6c3e'], halo: 'rgba(170,230,160,.3)', rim: '#a8875a', ground: ['#86bd5e', '#5d9b43'], stone: '#cbbd94', jetty: ['#8a6038', '#6b4626'] },
-  candy: { wet: '#ff8fc0', sand: ['#ffe4f1', '#ffb8da'], halo: 'rgba(255,220,180,.3)', rim: '#ffb3d6', ground: ['#c6f7e2', '#93e8c4'], stone: '#fff', jetty: ['#e8b46a', '#c48a3e'] },
-  frosty: { wet: '#b9e0f3', sand: ['#ffffff', '#e2f2fa'], halo: 'rgba(255,255,255,.45)', rim: '#d3ecf8', ground: ['#ffffff', '#e8f5fb'], stone: '#cfe5f1', jetty: ['#dff3fb', '#a9d6ec'] },
+  harbor: { line: '#8f5a24', wet: '#f2bf62', sand: ['#ffeab3', '#ffd27c'], halo: 'rgba(160,240,255,.35)', rim: '#ffe1a0', ground: ['#86dc74', '#55bb56'], stone: '#f6e7c6', jetty: ['#c98a4b', '#a96a32'] },
+  swamp: { line: '#43301b', wet: '#6b5130', sand: ['#b39462', '#8d6c3e'], halo: 'rgba(170,230,160,.3)', rim: '#a8875a', ground: ['#86bd5e', '#5d9b43'], stone: '#cbbd94', jetty: ['#8a6038', '#6b4626'] },
+  candy: { line: '#a8447a', wet: '#ff8fc0', sand: ['#ffe4f1', '#ffb8da'], halo: 'rgba(255,220,180,.3)', rim: '#ffb3d6', ground: ['#c6f7e2', '#93e8c4'], stone: '#fff', jetty: ['#e8b46a', '#c48a3e'] },
+  frosty: { line: '#5f92b8', wet: '#b9e0f3', sand: ['#ffffff', '#e2f2fa'], halo: 'rgba(255,255,255,.45)', rim: '#d3ecf8', ground: ['#ffffff', '#e8f5fb'], stone: '#cfe5f1', jetty: ['#dff3fb', '#a9d6ec'] },
+};
+const SHORE_PROPS = {   // name, x, ground y, height; listed back to front
+  harbor: [['palm', 60, 96, 92], ['umbrella', 215, 98, 92], ['palm', 890, 92, 88], ['umbrella', 640, 100, 88], ['palm', 1545, 98, 94], ['umbrella', 1400, 100, 90], ['castle', 985, 112, 66], ['towel', 290, 114, 46], ['towel', 1225, 116, 46], ['starfish', 450, 78, 26], ['starfish', 790, 132, 24], ['starfish', 1120, 76, 22], ['grass', 545, 74, 22], ['grass', 1320, 70, 22]],
+  swamp: [['tree', 70, 100, 96], ['cattails', 250, 84, 66], ['tree', 700, 92, 88], ['lantern', 480, 98, 78], ['cattails', 900, 88, 70], ['tree', 1530, 100, 96], ['lantern', 1150, 98, 78], ['cattails', 1370, 92, 68], ['fern', 590, 112, 44], ['redshroom', 350, 116, 44], ['rock', 170, 128, 38], ['orangeshroom', 1040, 116, 42], ['rock', 1270, 126, 36], ['redshroom', 1440, 122, 40]],
+  candy: [['lollired', 90, 100, 96], ['cane', 250, 92, 84], ['lolliblue', 520, 94, 90], ['lollipurple', 1010, 98, 94], ['cane', 770, 90, 84], ['lollired', 1520, 100, 96], ['donut', 390, 112, 58], ['cupcake', 170, 118, 56], ['cupcake', 1250, 116, 58], ['gumdrops', 650, 116, 42], ['donut', 1130, 114, 54], ['gumdrops', 1390, 116, 42], ['sweets', 890, 122, 36]],
+  frosty: [['pine', 60, 98, 94], ['smallpine', 200, 86, 66], ['pine', 700, 90, 86], ['lantern', 460, 100, 80], ['pine', 1540, 100, 96], ['smallpine', 1420, 90, 68], ['lantern', 1160, 98, 80], ['snowman', 330, 114, 76], ['snowman', 1010, 114, 76], ['sled', 590, 116, 44], ['crystals', 850, 114, 50], ['berries', 1280, 114, 44], ['rock', 130, 126, 36]],
 };
 function shorePath(c, yOff) { c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); for (let x = W; x >= 0; x -= 20) c.lineTo(x, SHORE + yOff + Math.sin(x * 0.018) * 7); c.closePath(); }
 function drawShore(c) {
@@ -3675,12 +3681,14 @@ function drawShore(c) {
   c.fillStyle = T.wet; shorePath(c, 4); c.fill();
   const g = c.createLinearGradient(0, 0, 0, SHORE + 10); g.addColorStop(0, T.sand[0]); g.addColorStop(1, T.sand[1]);
   c.fillStyle = g; shorePath(c, -2); c.fill();
+  c.strokeStyle = T.line; c.lineWidth = 3; c.beginPath(); for (let x = W; x >= 0; x -= 20) c.lineTo(x, SHORE + 4 + Math.sin(x * 0.018) * 7); c.stroke();
   const id = WORLD.id;
   for (let i = 0; i < 80; i++) {
     const x = rng() * W, y = rng() * (SHORE - 20), k = rng();
     if (id === 'candy') { c.save(); c.translate(x, y); c.rotate(k * 6); c.fillStyle = ['#ff5a7a', '#3fc4ff', '#ffd23f', '#7ee08a', '#a66bff'][Math.floor(k * 5)]; c.fillRect(-4, -1.5, 8, 3); c.restore(); }
     else { c.fillStyle = id === 'swamp' ? (k < 0.5 ? 'rgba(60,40,20,.2)' : 'rgba(255,240,200,.25)') : id === 'frosty' ? 'rgba(150,200,230,.35)' : (k < 0.5 ? 'rgba(210,150,60,.25)' : 'rgba(255,255,255,.5)'); c.beginPath(); c.arc(x, y, 1.5 + k * 2, 0, 7); c.fill(); }
   }
+  if (SHEETS[id]) { SHORE_PROPS[id].forEach(([n, x, y, h]) => prop(c, id, n, x, y, h, n === 'towel' || n === 'starfish' ? { shadow: 0 } : {})); return; }
   if (id === 'harbor') {
     const towel = (x, y, a, col) => { c.save(); c.translate(x, y); c.rotate(a); rr(c, -34, -18, 68, 36, 6); c.fillStyle = col; c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; for (let i = -26; i < 34; i += 14) c.fillRect(i, -18, 6, 36); c.restore(); };
     towel(250, 52, -0.2, '#3f8cff'); towel(1180, 46, 0.15, '#ff6fa8');
@@ -3715,6 +3723,11 @@ function drawWaterDecor(c) {
     const x = 80 + rng() * (W - 160), y = SHORE + 80 + rng() * (H - SHORE - 140);
     if (!inWater(x, y, 50) || ISLANDS.some(I => dist(x, y, I.L.x, I.L.y) < 110)) continue;
     made++;
+    if (SHEETS[id]) {
+      const D = { swamp: made % 3 ? ['pad', 24] : ['padflower', 34], candy: [made % 3 ? 'marshwhite' : 'marshpink', 30], frosty: made % 2 ? ['icechunk', 32] : ['floe', 20], harbor: made <= 3 ? ['buoy', 42] : null }[id];
+      if (D) { c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y - 4, D[1] * 0.95, D[1] * 0.4, 0, 0, 7); if (id !== 'swamp') c.stroke(); prop(c, id, D[0], x, y, D[1], { shadow: 0.5 }); }
+      continue;
+    }
     if (id === 'swamp') { c.fillStyle = 'rgba(0,40,20,.2)'; c.beginPath(); c.arc(x + 3, y + 4, 22, 0, 7); c.fill(); c.fillStyle = made % 2 ? '#5fbf56' : '#4fae4a'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, 22, 0.3, Math.PI * 2 - 0.2); c.closePath(); c.fill(); if (made % 4 === 0) { c.fillStyle = '#ff9ccf'; c.beginPath(); c.arc(x - 6, y - 6, 7, 0, 7); c.fill(); c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x - 6, y - 6, 2.5, 0, 7); c.fill(); } }
     else if (id === 'candy') { c.fillStyle = 'rgba(60,20,0,.25)'; rr(c, x - 12, y - 8, 28, 22, 8); c.fill(); c.fillStyle = made % 3 ? '#fffaf3' : '#ffd6ea'; rr(c, x - 14, y - 12, 28, 22, 8); c.fill(); }
     else if (id === 'frosty') { c.fillStyle = 'rgba(30,90,130,.2)'; c.beginPath(); c.ellipse(x + 3, y + 5, 20, 12, 0.3, 0, 7); c.fill(); c.fillStyle = '#f4fbff'; c.beginPath(); c.moveTo(x - 18, y); c.lineTo(x - 6, y - 12); c.lineTo(x + 16, y - 8); c.lineTo(x + 20, y + 4); c.lineTo(x + 2, y + 12); c.closePath(); c.fill(); }
@@ -3731,12 +3744,14 @@ function drawIsland(c, I) {
   c.strokeStyle = T.jetty[1]; c.lineWidth = 2;
   if (I.n.x === 0) for (let y = j.t + 8; y < j.b; y += 9) { c.beginPath(); c.moveTo(j.l, y); c.lineTo(j.r, y); c.stroke(); }
   else for (let x = j.l + 8; x < j.r; x += 9) { c.beginPath(); c.moveTo(x, j.t); c.lineTo(x, j.b); c.stroke(); }
-  if (id === 'candy') { c.strokeStyle = 'rgba(255,255,255,.35)'; c.strokeRect(j.l + 3, j.t + 3, j.r - j.l - 6, j.b - j.t - 6); }
-  c.fillStyle = T.jetty[1]; [[j.l, j.t], [j.r, j.t], [j.l, j.b], [j.r, j.b]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); });
-  c.fillStyle = T.rim; rr(c, I.l, I.t, I.w, I.h, 34); c.fill();
+  c.strokeStyle = T.line; c.lineWidth = 3; c.strokeRect(j.l, j.t, j.r - j.l, j.b - j.t);
+  if (id === 'candy') { c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.35)'; c.strokeRect(j.l + 3, j.t + 3, j.r - j.l - 6, j.b - j.t - 6); }
+  c.fillStyle = T.jetty[1]; [[j.l, j.t], [j.r, j.t], [j.l, j.b], [j.r, j.b]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill(); c.strokeStyle = T.line; c.lineWidth = 2.5; c.stroke(); });
+  c.fillStyle = shade(T.rim, -0.22); rr(c, I.l, I.t + 7, I.w, I.h, 34); c.fill(); c.strokeStyle = T.line; c.lineWidth = 6; c.stroke();   // the shore's edge, seen from the front
+  c.fill(); c.fillStyle = T.rim; rr(c, I.l, I.t, I.w, I.h, 34); c.stroke(); c.fill();
   if (id === 'candy') { c.fillStyle = '#fff'; for (let x = I.l + 30; x < I.r - 20; x += 26) { c.beginPath(); c.arc(x, I.b - 4, 7, 0, Math.PI); c.fill(); } }
   const g = c.createLinearGradient(0, I.t, 0, I.b); g.addColorStop(0, T.ground[0]); g.addColorStop(1, T.ground[1]);
-  c.fillStyle = g; rr(c, I.l + 12, I.t + 10, I.w - 24, I.h - 24, 26); c.fill();
+  c.fillStyle = g; rr(c, I.l + 12, I.t + 10, I.w - 24, I.h - 24, 26); c.fill(); c.strokeStyle = shade(T.ground[1], -0.25); c.lineWidth = 2.5; c.stroke();
   c.fillStyle = 'rgba(255,255,255,.12)'; rr(c, I.l + 20, I.t + 16, I.w - 40, 20, 10); c.fill();
   const gum = ['#ff5a7a', '#3fc4ff', '#ffd23f', '#7ee08a', '#a66bff'];
   for (let i = 0, n = 0; i < I.path.length - 2; i++) {
@@ -3744,9 +3759,10 @@ function drawIsland(c, I) {
     for (let s = 0; s <= L; s += 13, n++) {
       const x = lerp(a.x, b.x, s / L), y = lerp(a.y, b.y, s / L);
       c.fillStyle = id === 'candy' ? gum[n % 5] : T.stone;
-      c.beginPath(); if (id === 'frosty') c.ellipse(x + (n % 2 ? 4 : -4), y, 4, 6, 0, 0, 7); else c.ellipse(x, y, 7, 5.5, 0, 0, 7); c.fill();
+      c.beginPath(); if (id === 'frosty') c.ellipse(x + (n % 2 ? 4 : -4), y, 4, 6, 0, 0, 7); else c.ellipse(x, y, 7, 5.5, 0, 0, 7); c.fill(); if (id !== 'frosty') { c.strokeStyle = id === 'candy' ? T.line : shade(T.stone, -0.35); c.lineWidth = 1.5; c.stroke(); }
     }
   }
+  if (SHEETS[id]) { drawPlants(c, I); return; }
   I.flowers.forEach(f => {
     if (id === 'candy') { c.save(); c.translate(f.x, f.y); c.rotate(f.k * 6); c.fillStyle = gum[Math.floor(f.k * 5)]; c.fillRect(-4, -1.5, 8, 3); c.restore(); }
     else if (id === 'swamp') { if (f.k < 0.3) mushroom(c, f.x, f.y, 6, '#e8574a'); else { c.fillStyle = '#3f7d34'; c.beginPath(); c.arc(f.x, f.y, 3, 0, 7); c.fill(); } }
@@ -3768,7 +3784,21 @@ function drawIsland(c, I) {
   });
   drawHouse(c, I);
 }
+// plants from the scenery sheet, back to front, so nearer ones overlap farther ones
+const PLANTS = {
+  harbor: { trees: [['tree', 74], ['palm', 78], ['bush', 44]], small: [['daisies', 19], ['grass', 14]] },
+  swamp: { trees: [['tree', 76], ['cattails', 56], ['fern', 42]], small: [['redshroom', 20], ['fern', 15], ['orangeshroom', 18]] },
+  candy: { trees: [['lollired', 68], ['lolliblue', 68], ['lollipurple', 68], ['cane', 60]], small: [['gumdrops', 15], ['sweets', 14]] },
+  frosty: { trees: [['pine', 78], ['smallpine', 58], ['berries', 42]], small: [['crystals', 17], ['smallpine', 20]] },
+};
+function drawPlants(c, I) {
+  const id = WORLD.id, P = PLANTS[id], L = [{ y: I.hy + 30, go: () => drawHouse(c, I) }];
+  I.trees.forEach((t, i) => { const [n, h] = P.trees[(Math.floor(t.k * 97) + i) % P.trees.length], y = t.y + t.r; L.push({ y, go: () => prop(c, id, n, t.x, y, h * (0.86 + t.r * 0.008)) }); });
+  I.flowers.forEach((f, i) => { if (i % 2) return; const [n, h] = P.small[Math.floor(f.k * 97) % P.small.length]; L.push({ y: f.y + 5, go: () => prop(c, id, n, f.x, f.y + 5, h) }); });
+  L.sort((a, b) => a.y - b.y).forEach(o => o.go());
+}
 function drawHouse(c, I) {
+  if (drawHouseArt(c, I)) return;
   const x = I.hx, y = I.hy, id = WORLD.id;
   c.fillStyle = 'rgba(20,60,40,.3)'; rr(c, x - 60, y - 6, 128, 44, 8); c.fill();
   if (id === 'frosty') { igloo(c, x, y + 30, 1); return; }
@@ -3871,7 +3901,8 @@ function drawBossTelegraph(c, B, t) {
 function drawDrifter(c, f, t) {
   const R = driftRect(f);
   c.fillStyle = 'rgba(6,40,60,.25)'; rr(c, R.l + 6, R.t + 8, f.len, f.h, f.h / 2); c.fill();
-  if (WORLD.ice) {
+  if (prop(c, WORLD.ice ? 'frosty' : 'swamp', WORLD.ice ? 'floe' : 'log', f.x, R.b + 4, f.h + (WORLD.ice ? 4 : 14), { w: f.len + 8, shadow: 0 })) { /* picture */ }
+  else if (WORLD.ice) {
     c.fillStyle = '#f6fcff'; rr(c, R.l, R.t, f.len, f.h, 18); c.fill();
     c.fillStyle = '#d7eefa'; rr(c, R.l + 8, R.t + f.h * 0.55, f.len - 16, f.h * 0.3, 10); c.fill();
     c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(R.l + f.len * 0.3, R.t + 12, f.len * 0.15, 5, 0, 0, 7); c.fill();
@@ -4017,6 +4048,7 @@ function drawPickup(c, p, t) {
     const sx = Math.max(0.15, Math.abs(Math.cos(t * 3.5 + p.x)));
     if (p.big) { c.fillStyle = 'rgba(255,215,80,.35)'; c.beginPath(); c.arc(p.x, p.y - 6 + bob - z, 30 + Math.sin(t * 6) * 3, 0, 7); c.fill(); }
     c.save(); c.translate(p.x, p.y - 6 + bob - z); c.scale(sx * (p.big ? 1.5 : 1), p.big ? 1.5 : 1);
+    if (pic(c, 'items', 'coin', 0, 0, 33)) { c.restore(); return; }
     c.fillStyle = '#e09a00'; c.beginPath(); c.arc(0, 2, 15, 0, 7); c.fill();
     c.fillStyle = '#ffc531'; c.beginPath(); c.arc(0, 0, 15, 0, 7); c.fill();
     c.strokeStyle = '#fff3c4'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 9, 0, 7); c.stroke();
@@ -4024,6 +4056,7 @@ function drawPickup(c, p, t) {
   } else if (p.kind === 'gem') {
     const g = 1 + Math.sin(t * 5) * 0.1;
     c.fillStyle = 'rgba(190,160,255,.35)'; c.beginPath(); c.arc(p.x, p.y - 6 + bob, 28 * g, 0, 7); c.fill();
+    if (pic(c, 'items', 'gem', p.x, p.y - 6 + bob, 34)) return;
     c.save(); c.translate(p.x, p.y - 6 + bob);
     c.fillStyle = '#7a45f0'; c.beginPath(); c.moveTo(-14, -6); c.lineTo(-8, -15); c.lineTo(8, -15); c.lineTo(14, -6); c.lineTo(0, 16); c.closePath(); c.fill();
     c.fillStyle = '#a77bff'; c.beginPath(); c.moveTo(-14, -6); c.lineTo(-8, -15); c.lineTo(8, -15); c.lineTo(14, -6); c.closePath(); c.fill();
@@ -4160,6 +4193,7 @@ function drawHull(c, skin, t, turbo) {
     c.fillStyle = '#ffb300'; c.beginPath(); c.ellipse(-56 - 10 * f, 0, 18 * f, 10, 0, 0, 7); c.fill();
     c.fillStyle = '#fff3b0'; c.beginPath(); c.ellipse(-52 - 4 * f, 0, 10 * f, 5, 0, 0, 7); c.fill();
   }
+  if (drawHullArt(c, skin, t)) return;
   let fill = skin.hull;
   if (fill === 'rainbow') { const g = c.createLinearGradient(-46, -28, 50, 28); for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsl(${(i * 60 + t * 80) % 360} 90% 60%)`); fill = g; }
   else if (fill === 'galaxy') { const g = c.createLinearGradient(-46, -28, 50, 28); g.addColorStop(0, '#2a1a6e'); g.addColorStop(0.5, '#5b2a9a'); g.addColorStop(1, '#1d3a8a'); fill = g; }
@@ -4290,6 +4324,7 @@ function drawAura(c, id, t, layer) {
 function drawFloatChest(c, p, t, bob) {
   const x = p.x, y = p.y - 8 + bob, g = 1 + Math.sin(t * 5) * 0.08;
   c.fillStyle = 'rgba(255,215,80,.3)'; c.beginPath(); c.arc(x, y, 30 * g, 0, 7); c.fill();
+  if (pic(c, 'items', 'chest', x, y - 2, 44)) { c.fillStyle = '#fff'; drawStar4(c, x + 18, y - 18, 4 + Math.sin(t * 7) * 2, t * 2); return; }
   c.fillStyle = '#c97434'; rr(c, x - 18, y - 6, 36, 20, 4); c.fill();
   c.fillStyle = '#d9853f'; c.beginPath(); c.moveTo(x - 18, y - 4); c.quadraticCurveTo(x, y - 22, x + 18, y - 4); c.closePath(); c.fill();
   c.fillStyle = '#ffc531'; c.fillRect(x - 3, y - 14, 6, 28); c.fillStyle = '#e09a00'; rr(c, x - 4, y - 5, 8, 8, 2); c.fill();
@@ -4312,6 +4347,11 @@ function drawExtrasScreen(c, t) {
 function drawEgg(c, x, y, s, E, cracks, wob) {
   c.save(); c.translate(x, y); c.rotate(wob); c.scale(s, s);
   c.fillStyle = 'rgba(0,0,0,.15)'; c.beginPath(); c.ellipse(0, 66, 46, 10, 0, 0, 7); c.fill();
+  const eg = E === EGGS.gold ? 'goldegg' : 'egg';
+  if (pic(c, 'items', cracks > 1 ? eg + 'crack' : eg, 0, -4, 114)) {
+    if (cracks === 1) { c.strokeStyle = '#6b4426'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-54, 0); [[-40, -8], [-28, 6], [-14, -7], [-2, 4]].forEach(q => c.lineTo(...q)); c.stroke(); }
+    c.restore(); return;
+  }
   c.beginPath(); c.moveTo(0, -72); c.bezierCurveTo(44, -72, 56, 10, 52, 30); c.bezierCurveTo(48, 62, -48, 62, -52, 30); c.bezierCurveTo(-56, 10, -44, -72, 0, -72); c.closePath();
   c.fillStyle = E.shell; c.fill();
   c.save(); c.clip(); c.fillStyle = E.spots; [[-20, -30, 9], [18, -10, 12], [-14, 22, 10], [26, 34, 8], [0, -52, 6]].forEach(([sx, sy, r]) => { c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill(); });
@@ -4717,7 +4757,10 @@ function drawRock(c, k, t) {
   const bob = Math.sin(t * 2 + k.ph) * 2;
   c.fillStyle = 'rgba(6,50,80,.22)'; c.beginPath(); c.ellipse(k.x + 4, k.y + 9, k.r * 1.05, k.r * 0.7, 0, 0, 7); c.fill();
   c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(k.x, k.y + 7, k.r + 7 + Math.sin(t * 3 + k.ph) * 2, k.r * 0.5 + 4, 0, 0, 7); c.stroke();
-  if (k.style === 'buoy') {
+  const alt = Math.floor(k.ph * 10) % 2;   // two looks for each kind of obstacle
+  let RP = { buoy: [WORLD.id, 'buoy', 2.7], stump: alt ? [WORLD.id, 'rock', 2] : ['items', 'stump', 2], gumdrop: alt ? [WORLD.id, 'gumdrops', 2] : ['items', 'gumdrop', 2.3], iceberg: alt ? [WORLD.id, 'icechunk', 1.9] : ['items', 'icecube', 2.3] }[k.style];
+  if (RP && prop(c, RP[0], RP[1], k.x, k.y + k.r * 0.85 + bob, k.r * RP[2], { shadow: 0 })) { /* picture */ }
+  else if (k.style === 'buoy') {
     const y = k.y + bob;
     c.fillStyle = '#c4362c'; c.beginPath(); c.ellipse(k.x, y + 3, k.r, k.r * 0.86, 0, 0, 7); c.fill();
     c.fillStyle = '#e8463a'; c.beginPath(); c.ellipse(k.x, y, k.r, k.r * 0.86, 0, 0, 7); c.fill();
@@ -4756,9 +4799,11 @@ function drawCurrentFx(c, t) {
   c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 2;
   for (let i = 0; i < 14; i++) { const x = ((i * 233 + t * C.speed * 1.4 * C.dir) % (W + 200) + W + 200) % (W + 200) - 100, yy = top + 12 + (i * 37) % (C.h - 24); c.beginPath(); c.moveTo(x, yy); c.lineTo(x - 40 * C.dir, yy); c.stroke(); }
 }
+const GUMS = ['gumred', 'gumblue', 'gumyellow'];
 function drawBall(c, B, t) {
   c.fillStyle = 'rgba(6,50,80,.22)'; c.beginPath(); c.ellipse(B.x + 8, B.y + 16, B.r, B.r * 0.55, 0, 0, 7); c.fill();
   c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; c.beginPath(); c.ellipse(B.x, B.y + B.r * 0.6, B.r * 0.95, B.r * 0.3, 0, 0, 7); c.stroke();
+  if (B.style === 'gum' ? pic(c, 'items', GUMS[B.hue % 3], B.x, B.y, B.r * 2.05) : pic(c, 'items', 'ball', B.x, B.y, B.r * 2.05, B.rot)) return;
   c.save(); c.translate(B.x, B.y); c.beginPath(); c.arc(0, 0, B.r, 0, 7); c.clip();
   if (B.style === 'gum') { c.fillStyle = ROCK_COLS[B.hue % 5]; c.fillRect(-B.r, -B.r, 2 * B.r, 2 * B.r); }
   else {
@@ -4775,6 +4820,7 @@ function drawBall(c, B, t) {
 /* ---------- house doors: they rattle, swing open, and glow ---------- */
 const DOOR_COL = { harbor: '#8a5a3c', swamp: '#5a3a1e', candy: '#7a4a26' };
 function drawDoor(c, I, t) {
+  if (drawDoorArt(c, I, t)) return;
   const k = I.doorK || 0, rat = I.rattle || 0; if (k <= 0.01 && rat <= 0) return;
   const x = I.hx, y = I.hy, col = DOOR_COL[WORLD.id];
   if (!col) {
@@ -4810,7 +4856,8 @@ function drawWorldUnder(c, t) {
   c.save(); c.globalCompositeOperation = 'lighter';
   glow(c, 1260, SHORE + 120, 90, '200,210,255', 0.12);
   for (const I of ISLANDS) {
-    (WINDOWS[WORLD.id] || []).forEach(([dx, dy]) => glow(c, I.hx + dx, I.hy + dy, 36, '255,190,90', 0.5 + 0.08 * Math.sin(t * 3 + I.x)));
+    const HA = houseArt(I);
+    (HA ? HA.H.win.map(([a, b]) => [a * HA.H.k, b * HA.H.k + 30 + HA.H.drop]) : WINDOWS[WORLD.id] || []).forEach(([dx, dy]) => glow(c, I.hx + dx, I.hy + dy, 36, '255,190,90', 0.5 + 0.08 * Math.sin(t * 3 + I.x)));
     if ((I.doorK || 0) > 0.05) glow(c, I.hx, I.hy + 20, 46, '255,200,110', 0.55 * I.doorK);
     glow(c, I.T.x, I.T.y, 44, '255,220,140', 0.35);
   }
@@ -5190,9 +5237,125 @@ function loadHostedArt() {
   if (!/^https?:$/.test(location.protocol)) return;
   fetch('art/art.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
-    for (const [k, cfg] of Object.entries(j)) { const slot = k.split('.')[0]; if (ART_SLOTS[slot] && cfg && cfg.src) ART.hosted[k] = makeArt(slot, cfg, 'art/' + cfg.src); }
+    for (const [k, cfg] of Object.entries(j)) { const slot = k.split('.')[0]; if (slot === 'sheet') { loadSheet(k.slice(6), cfg); continue; } if (ART_SLOTS[slot] && cfg && cfg.src) ART.hosted[k] = makeArt(slot, cfg, 'art/' + cfg.src); }
   }).catch(() => {});
 }
+/* scenery and hats: many small pictures on one sheet. art.json lists where each one sits: name: [x, y, w, h] */
+const SHEETS = {};
+function loadSheet(name, cfg) {
+  if (!cfg || !cfg.src || !cfg.map) return;
+  const img = new Image();
+  img.onload = () => { SHEETS[name] = { img, map: cfg.map }; if (WORLD && WORLD.id === name) buildStatic(); };   // the islands are drawn once, so draw them again
+  img.src = 'art/' + cfg.src;
+}
+const sheetPic = (sheet, name) => { const S = SHEETS[sheet], m = S && S.map[name]; return m ? { img: S.img, m } : null; };
+// draws a picture standing on (x, y), h units tall. Returns false when there is no picture, so the caller can use its own drawing
+function prop(c, sheet, name, x, y, h, o = {}) {
+  const P = sheetPic(sheet, name); if (!P) return false;
+  const [sx, sy, sw, sh] = P.m, w = o.w || h * sw / sh;
+  if (o.shadow !== 0) { c.fillStyle = 'rgba(6,40,50,.22)'; c.beginPath(); c.ellipse(x + w * 0.05, y - h * 0.02, w * (o.shadow || 0.4), w * (o.shadow || 0.4) * 0.3, 0, 0, 7); c.fill(); }
+  c.imageSmoothingQuality = 'high'; c.drawImage(P.img, sx, sy, sw, sh, x - w / 2, y - h, w, h);
+  return true;
+}
+/* houses. k: units per picture pixel (pixels as on the sheet at 2576 wide), base: door sill to ground line, w: full width,
+   door: left, right, top, bottom from the door's middle and the picture's bottom; win: glowing windows */
+const HOUSE_ART = {
+  harbor: { k: 0.33, w: 407, cx: 0, drop: 2, door: [-36, 36, -119, -5], win: [[-106, -94], [106, -94]] },
+  swamp: { k: 0.33, w: 410, cx: 46, drop: 17, door: [-37, 37, -167, -63], win: [[116, -144]] },
+  candy: { k: 0.33, w: 419, cx: 0, drop: 2, door: [-36, 36, -119, -8], win: [[-99, -98], [99, -98]] },
+  frosty: { k: 0.34, w: 400, cx: 0, drop: 5, door: [-37, 37, -120, -18], win: [[0, -65]] },
+};
+function houseArt(I) { const P = sheetPic(WORLD.id, 'house' + (I.idx % 5)); return P ? { P, H: HOUSE_ART[WORLD.id], x: I.hx, y: I.hy + 30 } : null; }
+function drawHouseArt(c, I) {
+  const A = houseArt(I); if (!A) return false;
+  const { H, x, y } = A, w = H.w * H.k;
+  return prop(c, WORLD.id, 'house' + (I.idx % 5), x + H.cx * H.k, y + H.drop, w * A.P.m[3] / A.P.m[2], { shadow: 0.52 });
+}
+function drawDoorArt(c, I, t) {
+  const A = houseArt(I); if (!A) return false;
+  const k = I.doorK || 0, rat = I.rattle || 0; if (k <= 0.01 && rat <= 0) return true;
+  const { H, P, x } = A, by = A.y + H.drop, [l, r, top, bot] = H.door.map(v => v * H.k), w = r - l, h = bot - top, px = P.m[2] / H.w;
+  const arch = x0 => { c.beginPath(); c.moveTo(x0, by + bot); c.lineTo(x0, by + top + w / 2); c.arc(x0 + w / 2, by + top + w / 2, w / 2, Math.PI, 0); c.lineTo(x0 + w, by + bot); c.closePath(); };
+  const jx = rat > 0 && k < 0.05 ? Math.sin(t * 70) * 1.6 : 0;
+  c.save(); arch(x + l); c.clip();
+  c.fillStyle = '#2a1a10'; c.fillRect(x + l, by + top, w, h);
+  if (k > 0.01) { c.fillStyle = `rgba(255,214,120,${0.8 * k})`; c.fillRect(x + l, by + top + h * 0.12, w, h); }
+  c.restore();
+  // the door itself is cut from the house picture and swings on its left edge
+  c.save(); c.translate(x + l + jx, 0); c.scale(Math.max(0.12, Math.cos(k * 1.4)), 1); arch(0); c.clip();
+  c.drawImage(P.img, P.m[0] + (H.w / 2 - H.cx + H.door[0]) * px, P.m[1] + P.m[3] + H.door[2] * px, w / H.k * px, h / H.k * px, 0, by + top, w, h);
+  c.restore();
+  if (rat > 0 && k < 0.05) {
+    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2.5; c.lineCap = 'round';
+    [-1, 1].forEach(sd => { c.beginPath(); c.moveTo(x + sd * 20, by + top + 12); c.lineTo(x + sd * 27, by + top + 7); c.moveTo(x + sd * 21, by + top + 22); c.lineTo(x + sd * 29, by + top + 22); c.stroke(); });
+  }
+  return true;
+}
+/* hats: w is the width and by the bottom edge, both in badge sizes (r), measured from the badge's middle */
+const HAT_ART = {
+  captain: [2.1, -0.45], party: [1.15, -0.78], chef: [2.1, -0.5], bunny: [2.5, 0.5], flower: [2.1, -0.35], pirate: [2.3, -0.5], cowboy: [2.5, -0.5],
+  crown: [1.7, -0.6], viking: [2.25, -0.45], propeller: [1.9, -0.35], wizard: [2.4, -0.5], unicorn: [2.35, 0.5], beanie: [2.1, -0.3], ballcap: [2, -0.3],
+  tophat: [1.9, -0.6], fireman: [2.3, -0.45], tiara: [1.9, -0.35], halo: [1.7, -1.15], frog: [2.7, 0.65], dino: [2.78, 0.9], admiral: [2.4, -0.5],
+};
+const _drawHatBuiltIn = drawHat;
+drawHat = function (c, id, x, y, r, t) {
+  const P = sheetPic('hats', id), H = HAT_ART[id]; if (!P || !H) return _drawHatBuiltIn(c, id, x, y, r, t);
+  const [sx, sy, sw, sh] = P.m, w = H[0] * r, h = w * sh / sw, x0 = x - w / 2, y0 = y + H[1] * r - h + (id === 'halo' ? Math.sin((t || 0) * 2.5) * r * 0.08 : 0);
+  c.save(); c.imageSmoothingQuality = 'high';
+  if (id === 'halo') { c.strokeStyle = 'rgba(255,230,120,.4)'; c.lineWidth = r * 0.3; c.beginPath(); c.ellipse(x, y0 + h / 2, w * 0.45, h * 0.36, 0, 0, 7); c.stroke(); }
+  if (id === 'propeller') {   // the blades spin; the cap doesn't
+    const cut = 0.158, k = Math.cos((t || 0) * 18);
+    c.drawImage(P.img, sx, sy + sh * cut, sw, sh * (1 - cut), x0, y0 + h * cut, w, h * (1 - cut));
+    c.translate(x, 0); c.scale(Math.abs(k) < 0.15 ? 0.15 : k, 1); c.drawImage(P.img, sx, sy, sw, sh * cut, -w / 2, y0, w, h * cut + 0.5);
+  } else c.drawImage(P.img, sx, sy, sw, sh, x0, y0, w, h);
+  c.restore();
+};
+// a picture centred on (x, y), w units wide. Returns false when there is no picture
+function pic(c, sheet, name, x, y, w, rot = 0) {
+  const P = sheetPic(sheet, name); if (!P) return false;
+  const [sx, sy, sw, sh] = P.m, h = w * sh / sw;
+  c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.imageSmoothingQuality = 'high'; c.drawImage(P.img, sx, sy, sw, sh, -w / 2, -h / 2, w, h); c.restore();
+  return true;
+}
+/* boats: seen from above, bow to the right. w: width in units (a plain hull is 98); dx, dy: shift for hulls with a handle, head or tail */
+const BOAT_ART = {
+  banana: { w: 106 }, pumpkin: { w: 101 }, duckie: { w: 108, dx: 4 }, dragon: { w: 115, dx: 1 }, galleon: { w: 104, dx: 2 },
+  teacup: { w: 102, dy: -7.5 }, bubble: { w: 102 }, cupcake: { w: 102 }, galaxy: { w: 102 }, disco: { w: 102 }, cloud: { w: 104 }, tub: { w: 102 }, sneaker: { w: 102 }, shark: { w: 104 }, pizza: { w: 102 },
+};
+const boatSheet = id => (sheetPic('boats', id) ? 'boats' : sheetPic('boatstwo', id) ? 'boatstwo' : null);
+function drawHullArt(c, skin, t) {
+  const id = skin.id || 'mint', sh = boatSheet(id); if (!sh) return false;   // the duckling helper's boat has no id
+  const B = BOAT_ART[id] || {}, P = sheetPic(sh, id), w = B.w || 98, h = w * P.m[3] / P.m[2];
+  c.save();
+  if (c.getTransform().a < 0) c.scale(1, -1);   // sailing left: mirror it, so the side of the hull stays at the bottom and faces stay upright
+  pic(c, sh, id, 2 + (B.dx || 0), 1 + (B.dy || 0), w);
+  if (skin.shine) { const k = (t * 1.5) % 3 - 1; if (k < 1) { c.beginPath(); hullOutline(c, 0.96); c.clip(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(k * 50, 0, 5, 40, 0.4, 0, 7); c.fill(); } }
+  c.restore();
+  return h;
+}
+/* what special ducks wear: width, then where its middle sits, measured from the duck's head */
+const ACC_ART = {
+  shades: [21, 0.5, -2], glasses: [21, 0.5, -2], bow: [15, -4, -10], chef: [18, -1, -13], scarf: [17, -2, 11], flower: [12, -4, -9], phones: [23, -0.5, -2.5],
+  pirate: [23, 0, -11], wizard: [22, -1, -13], astro: [31, 1, -1], ninja: [24, -3, -6], crown: [17, 0, -11.5], nightcap: [22, -3, -9], sweatband: [19, 0, -6.5],
+  swimcap: [19.5, 0, -8], tophat: [19, -0.5, -12.5], party: [12, 0, -14.5], eggshell: [19, 0, -8.5], granny: [23, -2, -8.5],
+};
+const _drawAccBuiltIn = drawAcc;
+drawAcc = function (c, acc, bob, t) {
+  const x = 9, y = -13 + bob, A = ACC_ART[acc];
+  if (acc === 'sparkle' && sheetPic('duckhats', 'sparkle')) { for (let i = 0; i < 3; i++) { const a = t * 3 + i * 2.1; pic(c, 'duckhats', 'sparkle', 2 + Math.cos(a) * 17, -4 + Math.sin(a) * 11, 8 + Math.sin(t * 7 + i * 2) * 2); } return; }
+  if (!A || !pic(c, 'duckhats', acc, x + A[1], y + A[2], A[0])) return _drawAccBuiltIn(c, acc, bob, t);
+  if (acc === 'astro') { c.fillStyle = 'rgba(180,230,255,.22)'; c.beginPath(); c.ellipse(x + 4, y - 0.8, 9, 8.2, 0, 0, 7); c.fill(); }
+};
+/* captain's glasses: width, then the middle, in badge sizes (r) from the badge's middle */
+const GLASS_ART = {
+  shades: [1.55, 0, -0.1], hearts: [1.55, 0, -0.08], stars: [1.65, 0, -0.12], goggles: [1.95, 0, -0.1], nerd: [1.65, 0, -0.1], patch: [1.9, 0, -0.24],
+  monocle: [0.75, 0.42, -0.04], threed: [1.6, 0, -0.1], mustache: [1.3, 0, 0.36], clown: [0.44, 0, 0.12],
+};
+const _drawGlassesBuiltIn = drawGlasses;
+drawGlasses = function (c, id, x, y, r, t) {
+  const A = GLASS_ART[id];
+  if (!A || !pic(c, 'glasses', id, x + A[1] * r, y + A[2] * r, A[0] * r)) _drawGlassesBuiltIn(c, id, x, y, r, t);
+};
 function drawSprite(c, A, x, y, s, face, o, t, anchorY) {
   const img = A.img, fw = (img.naturalWidth || img.width) / A.frames, fh = img.naturalHeight || img.height;
   const fi = A.frames > 1 ? (o.fi ?? Math.floor((t * A.fps) % A.frames)) % A.frames : 0, w = A.w * A.scale, h = w * fh / fw;
@@ -5354,6 +5517,8 @@ function drawShotRings(c, t) {
 }
 function drawShotBody(c, kind, x, y, s, rot, hue, big) {
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  const S = { hippo: ['melon', 50], gator: ['coconut', 46], octo: [GUMS[hue % 3], 44], walrus: ['snowball', 47] }[kind] || ['cannonball', big ? 70 : 42];
+  if (pic(c, 'items', S[0], 0, 0, S[1])) { c.restore(); return; }
   if (kind === 'hippo') {   // watermelon
     c.fillStyle = '#3fae4a'; c.beginPath(); c.ellipse(0, 0, 26, 20, 0, 0, 7); c.fill();
     c.strokeStyle = '#1f6b2a'; c.lineWidth = 4; [-14, -4, 6, 16].forEach(x0 => { c.beginPath(); c.moveTo(x0, -18); c.quadraticCurveTo(x0 + 5, 0, x0, 18); c.stroke(); });
@@ -5394,7 +5559,30 @@ function drawFishBones(c, x, y, s, col) {
   c.fillStyle = col === '#fff' ? '#2b2f3a' : '#fff'; c.beginPath(); c.arc(-17, -2, 2, 0, 7); c.fill();
   c.restore();
 }
+/* pirate pictures. Gulls: how far the body sits left of the picture's middle (sheet pixels), so changing pose doesn't make them jump */
+const GULL_ART = { captain: 34, shout: -16, shocked: 11, dizzy: 28, crew: -34 };
+// (x, y) is under the feet; k: units per sheet pixel; cut: hides that share of the picture's bottom (legs, when sitting in the rowing boat)
+function gullPic(c, name, x, y, k, t, cut = 0) {
+  const P = sheetPic('pirate', name); if (!P) return false;
+  const [sx, sy, sw, sh] = P.m, w = sw / 0.65 / 1.0559 * k, h = w * sh / sw, sq = 1 + Math.sin(t * (name === 'shout' ? 18 : 3)) * (name === 'shout' ? 0.03 : 0.015);
+  c.save(); c.translate(x, y); c.scale(1 / sq, sq); if (name === 'dizzy') c.rotate(Math.sin(t * 4) * 0.08);
+  c.imageSmoothingQuality = 'high'; c.drawImage(P.img, sx, sy, sw, sh * (1 - cut), -w / 2 + GULL_ART[name] * k, -h * (1 - cut), w, h * (1 - cut)); c.restore();
+  return true;
+}
+function drawShipArt(c, S, t, hp, hit, mini) {
+  const P = sheetPic('pirate', hp > 2 ? 'ship' : hp > 1 ? 'shippatched' : 'shipbroken'); if (!P) return false;
+  const w = P.m[2] / 0.65 / 1.0559 * 0.5, h = w * P.m[3] / P.m[2], base = 62;
+  const mood = hit > 0.5 ? 'shocked' : hit > 0 ? 'dizzy' : S.talkT > 0 || S.flashT > 0 ? 'shout' : 'captain';
+  // the captain stands behind the ship's railing, which hides the captain's feet
+  if (!S.sinking || mini) gullPic(c, mood, 116, -98 - (mood === 'shocked' ? Math.abs(Math.sin(t * 12)) * 10 : 0), 0.24, t);
+  c.imageSmoothingQuality = 'high'; c.drawImage(P.img, ...P.m, -18 - w / 2, base - h, w, h);
+  if ((!S.sinking || mini) && hp > 1) gullPic(c, 'crew', -8, -248, 0.15, t + 1, 0.36);   // the lookout, in the crow's nest
+  if (S.flashT > 0 && !S.sinking) { c.save(); c.globalAlpha *= Math.min(1, S.flashT * 4); [[-11, 5], [35, 5], [78, -1]].forEach(([x, y]) => { c.fillStyle = '#ffb347'; c.beginPath(); c.arc(x, y, 18, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 9, 0, 7); c.fill(); }); c.restore(); }
+  if (!mini) { c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.ellipse(0, 46, 150 + Math.sin(t * 3) * 5, 20, 0, 0.12, Math.PI - 0.12); c.stroke(); }
+  return true;
+}
 function drawGull(c, x, y, s, t, o = {}) {
+  if (gullPic(c, o.bandana ? 'crew' : o.flap || o.talk ? 'shout' : 'captain', x, y + 24 * s, 0.24 * s, t, 0.19)) return;
   c.save(); c.translate(x, y); c.scale(s * (o.face || 1), s);
   const talk = o.talk ? Math.abs(Math.sin(t * 18)) : 0;
   c.fillStyle = '#f4f6f8'; c.beginPath(); c.ellipse(0, 0, 22, 26, 0, 0, 7); c.fill();
@@ -5418,6 +5606,8 @@ function drawShip(c, S, t, mini) {
   c.rotate(Math.sin(t * 1.2) * 0.025 + (S.sinking ? Math.min(0.42, sink * 0.15) : 0));
   if (S.sinking) c.globalAlpha = Math.max(0, 1 - sink / 3.4);
   if (!mini) { c.fillStyle = 'rgba(6,50,80,.25)'; c.beginPath(); c.ellipse(0, 54, 180, 34, 0, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 50, 186 + Math.sin(t * 3) * 6, 30, 0, 0, 7); c.stroke(); }
+  const art = drawShipArt(c, S, t, hp, hit, mini);
+  if (!art) {
   // masts and sails
   const mainTop = hp <= 1 ? -185 : -232;
   c.fillStyle = '#6b3f1f'; c.fillRect(-25, mainTop, 9, -32 - mainTop); c.fillRect(-114, -192, 8, 160);
@@ -5457,6 +5647,7 @@ function drawShip(c, S, t, mini) {
   drawGull(c, -128, -52, 0.62, t + 1, { bandana: true });
   c.fillStyle = '#8a5a2b'; c.save(); c.translate(-150, -66); c.rotate(-0.25); rr(c, -22, -4, 26, 8, 3); c.fill(); c.restore();
   drawGull(c, 128, -96, 1, t, { hat: true, patch: true, talk: S.talkT > 0 || S.flashT > 0 || hit > 0, flap: hit > 0 });
+  }
   // smoke from damage
   if (hp <= 2 && !mini) for (let i = 0; i < (hp <= 1 ? 3 : 2); i++) {
     const k = (t * 0.5 + i / 3) % 1; c.globalAlpha = (1 - k) * 0.5 * (S.sinking ? Math.max(0, 1 - sink / 3.4) : 1);
@@ -5471,12 +5662,12 @@ function drawShip(c, S, t, mini) {
   }
   if (S.sinking) {   // the crew rows away, shaking a fist
     const k = sink, rx = S.x + 40 + k * 150, ry = S.y + 120;
+    drawGull(c, rx + 18, ry - 20, 0.75, t, { hat: true, patch: true, talk: true, flap: true });
+    drawGull(c, rx - 22, ry - 14, 0.6, t + 2, { bandana: true });
     c.save(); c.translate(rx, ry + Math.sin(t * 4) * 3);
     c.fillStyle = '#8a5a2b'; c.beginPath(); c.moveTo(-50, -8); c.quadraticCurveTo(0, 26, 50, -8); c.closePath(); c.fill();
     c.strokeStyle = '#6b3f1f'; c.lineWidth = 4; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-40 + Math.sin(t * 8) * 10, 22); c.moveTo(10, 0); c.lineTo(40 - Math.sin(t * 8) * 10, 22); c.stroke();
     c.restore();
-    drawGull(c, rx + 8, ry - 22, 0.7, t, { hat: true, patch: true, talk: true, flap: true });
-    drawGull(c, rx - 26, ry - 16, 0.5, t + 2, { bandana: true });
   }
 }
 function drawDuckCannon(c, S, t) {
@@ -5530,7 +5721,7 @@ drawPrankFx = function (c, t) {
 /* ---------- Admiral's Hat (pirate prize) ---------- */
 const _drawHatV13 = drawHat;
 drawHat = function (c, id, x, y, r, t) {
-  if (id !== 'admiral') return _drawHatV13(c, id, x, y, r, t);
+  if (id !== 'admiral' || sheetPic('hats', id)) return _drawHatV13(c, id, x, y, r, t);
   c.save(); c.translate(x, y - r - 2);
   c.fillStyle = '#1d2a4a'; c.beginPath(); c.moveTo(-r * 1.3, r * 0.3); c.quadraticCurveTo(0, -r * 1.3, r * 1.3, r * 0.3); c.quadraticCurveTo(0, -r * 0.05, -r * 1.3, r * 0.3); c.fill();
   c.strokeStyle = '#ffc531'; c.lineWidth = Math.max(1.5, r * 0.09); c.stroke();
@@ -6948,8 +7139,9 @@ function wrapLines(c, text, maxW) {
   for (const w of text.split(' ')) { const tst = line ? line + ' ' + w : w; if (c.measureText(tst).width > maxW && line) { out.push(line); line = w; } else line = tst; }
   if (line) out.push(line); return out;
 }
-function coinIc(c, x, y, r) { c.fillStyle = '#ffc531'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = '#ffdc6b'; c.beginPath(); c.arc(x, y, r * 0.68, 0, 7); c.fill(); c.strokeStyle = '#d99500'; c.lineWidth = r * 0.14; c.stroke(); }
+function coinIc(c, x, y, r) { if (pic(c, 'items', 'coin', x, y, r * 2.15)) return; c.fillStyle = '#ffc531'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = '#ffdc6b'; c.beginPath(); c.arc(x, y, r * 0.68, 0, 7); c.fill(); c.strokeStyle = '#d99500'; c.lineWidth = r * 0.14; c.stroke(); }
 function gemIc(c, x, y, r) {
+  if (pic(c, 'items', 'gem', x, y, r * 2.15)) return;
   c.fillStyle = '#b06bff'; c.beginPath(); c.moveTo(x - r, y - r * 0.25); c.lineTo(x - r * 0.5, y - r * 0.8); c.lineTo(x + r * 0.5, y - r * 0.8); c.lineTo(x + r, y - r * 0.25); c.lineTo(x, y + r); c.closePath(); c.fill();
   c.fillStyle = '#dcb8ff'; c.beginPath(); c.moveTo(x - r * 0.5, y - r * 0.8); c.lineTo(x + r * 0.5, y - r * 0.8); c.lineTo(x, y - r * 0.25); c.closePath(); c.fill();
   c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.moveTo(x - r, y - r * 0.25); c.lineTo(x - r * 0.5, y - r * 0.8); c.lineTo(x - r * 0.25, y - r * 0.25); c.closePath(); c.fill();
@@ -7366,6 +7558,7 @@ function drawCardFace(c, f, x, y, s, t) {
   else if (f === 'coin') coinIc(c, x, y, 46 * s);
   else if (f === 'gem') gemIc(c, x, y, 50 * s);
   else if (f === 'heart') { c.fillStyle = '#ff4d6d'; drawHeartShape(c, x, y + 4 * s, 52 * s); }
+  else if (f === 'star' && pic(c, 'items', 'star', x, y, 108 * s)) { /* picture */ }
   else if (f === 'star') { c.fillStyle = '#ffc531'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 22 : 52) * s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); c.strokeStyle = '#d99500'; c.lineWidth = 4 * s; c.stroke(); }
   else { c.save(); c.translate(x, y + 10 * s); c.scale(0.62 * s, 0.62 * s); drawCreature(c, f, 'calm', 0, t, false, null); c.restore(); }
 }
@@ -7533,7 +7726,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.3', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.4', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7699,7 +7892,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.3';
+const LOG_MAX = 500, APP_VER = '1.9.4';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
