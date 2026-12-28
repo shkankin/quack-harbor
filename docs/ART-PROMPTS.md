@@ -1158,3 +1158,254 @@ Children's mobile game sprite, polished 2D cartoon vector look: thick, even, dar
 ```text
 Children's mobile game sprite, polished 2D cartoon vector look: thick, even, darker-tone outline (never black), smooth cel shading with one soft shadow and one glossy highlight from the upper left, big friendly eyes, rounded toy-like shapes, bright saturated colors. Must read clearly at 60 pixels wide. Subject: boss Gator King, a big proud green alligator with a scaly cream chest and a smug grin, front view. One single character, whole pose visible, centered, filling about 85% of a square 1:1 image. Background: perfectly flat solid pure magenta #FF00FF, edge to edge, no gradient. No ground shadow, no water, no scenery, no text, no border, no extra objects. Do not use the background color on the character.
 ```
+
+## Next up (written 2026-12-28)
+
+Everything here is one picture per prompt. Save each in `C:\quack` under its heading name. The first five were given in chat on 12-25 and are repeated so they live in one place.
+
+### `icons-sheet` (powers and buttons, magenta background)
+```text
+Create one sprite sheet of game icons for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 20 separate icons, evenly spaced in 4 rows of 5, each centered in its own invisible cell and filling about 75% of its height. These icons are shown very small, so make every shape big, chunky and simple, with few details. Every icon is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every icon, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Yellow lightning bolt
+2. Chunky blue arrow curving up and over, like a big hop
+3. Chunky light blue swirl arrow, spinning in a circle
+4. Shiny pale blue bubble
+5. Gold bugle horn
+
+ROW 2, left to right:
+1. Red horseshoe magnet with silver tips
+2. Pale yellow crescent moon
+3. Four chunky green arrows pointing outward to the four corners
+4. Big curling blue ocean wave with white foam
+5. Blue shield with a gold rim
+
+ROW 3, left to right:
+1. Small wooden boat bench with a red cushion
+2. Two tiny yellow ducklings side by side
+3. Brown wooden toy duck on a small stand
+4. Chunky green plus sign
+5. Shiny golden feather
+
+ROW 4, left to right:
+1. Silver wrench, tilted
+2. Blue toy camera with a big round lens
+3. Gold padlock, closed
+4. Small arched wooden bridge, side view
+5. Orange warning triangle with rounded corners and a white exclamation mark
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any icon. No buttons, circles or frames behind the icons, no glow, sparkles, ground shadows, text, labels, numbers, grid lines or boxes. Only the 20 icons.
+```
+
+### `iconstwo-sheet` (shop and menus, green background)
+```text
+Create one sprite sheet of game icons for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 18 separate icons, evenly spaced in 3 rows of 6, each centered in its own invisible cell and filling about 70% of its height. These icons are shown very small, so make every shape big, chunky and simple, with few details. Every icon is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every icon, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Pink piggy bank with a gold coin above its slot
+2. Party popper bursting with red, yellow, blue and pink confetti
+3. Red, yellow, blue and purple beam of light shining straight down, wider at the bottom
+4. Round prize wheel with red, yellow, blue and purple slices and a small pointer on top
+5. Ring made of chunky purple and yellow stars
+6. Purple music note
+
+ROW 2, left to right:
+1. Shiny pink disco ball
+2. Round yellow star sticker with one corner peeling up
+3. Wooden paint palette with red, yellow, blue and purple paint
+4. Paintbrush with a red paint tip, tilted
+5. Closed blue book with a gold anchor on the cover
+6. Fancy empty gold picture frame, with the flat background color showing through the middle
+
+ROW 3, left to right:
+1. Blue loudspeaker with two white sound waves
+2. White play triangle with rounded corners, pointing right
+3. Two thick white upright pause bars with rounded corners
+4. Blue round badge with a gold rim and a white star
+5. White cartoon glove, pointing straight up with one finger
+6. Smiling-free plain yellow sun with chunky short rays
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any icon. No buttons, circles or frames behind the icons, no glow, ground shadows, text, labels, numbers, grid lines or boxes. Only the 18 icons.
+```
+
+### `flags-sheet` (flags, "Help!" bubbles and whirlpools)
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 12 separate items, evenly spaced in 3 rows of 4, each centered in its own invisible cell. Every item is complete, with a thick dark outline all the way around it. Leave a wide empty gap around every item, so nothing touches a neighbor or the image edge.
+
+The 7 flags are cloth only, with no pole or rope. Each is completely flat and straight, with no waves or folds, because the game makes them flutter. The six rectangular flags are exactly the same size, 3 wide by 2 tall.
+
+ROW 1, left to right:
+1. Red triangle pennant, wide side on the LEFT, point on the RIGHT
+2. Blue flag with one big white star
+3. White flag with one big red heart
+4. Flag with six horizontal rainbow stripes
+
+ROW 2, left to right:
+1. Yellow flag with a simple white duck shape with an orange bill
+2. Black flag with a friendly smiling white skull
+3. Black and white checkered racing flag
+4. Wide empty white speech bubble with a small tail at the bottom center
+
+ROW 3, left to right:
+1. Small round empty white speech bubble with a small tail at the bottom left
+2. Empty white shout bubble with a spiky edge and a small tail at the bottom center
+3. Blue whirlpool seen from directly above, a perfect circle with three white foam arms spiraling into a dark blue center
+4. The same whirlpool, same size, made of melted brown chocolate with cream swirls
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any item. No water, glow, shadows on the ground, text, letters, labels, numbers, grid lines or boxes. Only the 12 items.
+```
+
+### `bridges-sheet`
+```text
+Create one sprite sheet of footbridges for a children's boat game. The attached image is a character sheet from the same game: match only its drawing style (thick even dark outline, smooth cel shading, rounded toy-like shapes, bright colors). Do not draw the character.
+
+LAYOUT: wide 16:9 image with exactly 4 separate bridges, one per row, stacked from top to bottom with a wide empty gap between them. Every bridge is perfectly straight and horizontal, seen from almost directly above, exactly the same size, about 9 times as wide as it is tall, and centered with empty space at both ends. Each has a flat walkway of evenly spaced boards, and a low rail along the top edge and the bottom edge with evenly spaced posts. The pattern is identical all along its length, because the game makes bridges longer or shorter. No arch, slope or curve. Every bridge is complete, with a thick dark outline all the way around it.
+
+Top to bottom:
+1. Harbor bridge: warm light brown wooden boards, brown posts, cream rope rails
+2. Swamp bridge: old dark brown boards with a little green moss, twisty green vine rails
+3. Candy bridge: cream wafer boards, red and white candy cane rails, round red candy posts
+4. Snow bridge: pale blue ice boards, white snowy rails, round snowball posts
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta or pink on any bridge. No water, land, shadows on the ground, characters, text, labels, numbers, grid lines or boxes. Only the 4 bridges.
+```
+
+### `app-icon` (square; attach `duck-sheet`)
+```text
+Create a square 1:1 app icon for a children's boat game. The attached image shows the game's duck: draw this exact same duck, with the same colors, face and drawing style.
+
+SCENE: the happy yellow duck wears a navy blue captain's cap with a gold anchor and sits in a small shiny red toy boat, facing slightly right and smiling. Around it is bright turquoise water with one white ripple ring and two small white sparkles. The water fills the whole square, edge to edge.
+
+Make the duck big and bold, so it is easy to recognize when the icon is very small. Keep the duck, cap and boat inside the middle 70% of the picture, because phones cut the corners off. No text, letters, border, frame or rounded corners.
+```
+
+### `dressed-sheet` (costumes already on; attach `duck-sheet`)
+
+Replaces the hats that are pasted on in code, so nothing can slip out of place again.
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet of the game's yellow duckling: every duck on the new sheet is this exact same duckling, with the same face, body, colors, size and drawing style. Only the costume and the attitude change.
+
+LAYOUT: wide 16:9 image with exactly 20 separate ducks, evenly spaced in 4 rows of 5, each centered in its own invisible cell and filling about 75% of its height. All ducks are the same size and face RIGHT. Each COLUMN is one character, wearing the same complete costume in all 4 rows. Costumes fit snugly on the head and body, and never float or cover the eyes unless the text says so. Every duck is complete, with a thick dark outline. Leave a wide empty gap around every duck, so nothing touches a neighbor or the image edge.
+
+COLUMNS, left to right:
+1. SLEEPY: long droopy blue nightcap with a white pom-pom, heavy half-closed eyes, always about to nod off
+2. ZOOMY: red sweatband, leaning forward, wide excited eyes, can't stand still
+3. COOL: black sunglasses that cover the eyes, one eyebrow up, relaxed smirk, wings tucked back
+4. FANCY: small black top hat with a red ribbon and a little red bow tie, chin up, very polite
+5. PARTY: striped cone party hat with a pom-pom, beak wide open, wings up
+
+ROW 1: walking, one foot forward, showing off the character's own style of walk.
+ROW 2: waiting on a dock and getting impatient, in the character's own way.
+ROW 3: floating in the water, seen from the waterline up, calling for help, in the character's own way. Cut the body off in a clean flat line at the waterline. Do not draw any water.
+ROW 4: rescued and delighted, cheering in the character's own way.
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any duck. No water, dock, shadows on the ground, glow, confetti, text, labels, numbers, grid lines or boxes. Only the 20 ducks.
+```
+
+### `dressedtwo-sheet` (attach `duck-sheet`)
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet of the game's yellow duckling: every duck on the new sheet is this exact same duckling, with the same face, body, colors, size and drawing style. Only the costume and the attitude change.
+
+LAYOUT: wide 16:9 image with exactly 20 separate ducks, evenly spaced in 4 rows of 5, each centered in its own invisible cell and filling about 75% of its height. All ducks are the same size and face RIGHT. Each COLUMN is one character, wearing the same complete costume in all 4 rows. Costumes fit snugly on the head and body, and never float or cover the eyes unless the text says so. Every duck is complete, with a thick dark outline. Leave a wide empty gap around every duck, so nothing touches a neighbor or the image edge.
+
+COLUMNS, left to right:
+1. BABY: half a cracked white eggshell on its head, extra round, huge shiny eyes
+2. GRANNY: small round glasses, lilac shawl and a tiny grey bun, kind and slightly cross
+3. SPORTY: blue swim cap and swim goggles pushed up on the forehead, chest out
+4. MUSIC: big purple headphones, eyes closed with joy, mid-dance
+5. NINJA: black headband tied behind the head with two short tails, serious focused eyes. The headband goes around the forehead, never around the neck
+
+ROW 1: walking, one foot forward, showing off the character's own style of walk.
+ROW 2: waiting on a dock and getting impatient, in the character's own way.
+ROW 3: floating in the water, seen from the waterline up, calling for help, in the character's own way. Cut the body off in a clean flat line at the waterline. Do not draw any water.
+ROW 4: rescued and delighted, cheering in the character's own way.
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any duck. No water, dock, shadows on the ground, glow, music notes, text, labels, numbers, grid lines or boxes. Only the 20 ducks.
+```
+
+### `brainy-sheet` (the tips duck; attach `duck-sheet`)
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet of the game's yellow duckling. Draw one new character in the same style: BRAINY, the clever duck who explains things. Brainy is a slightly taller, slightly older version of the same yellow duck, with big round red glasses, a navy blue graduation cap with a gold tassel, and a small navy blue bow tie. Brainy is warm, a little clumsy and very sure of every answer.
+
+LAYOUT: wide 16:9 image with exactly 8 separate poses, evenly spaced in 2 rows of 4, each centered in its own invisible cell and filling about 80% of its height. Brainy has the same size, costume and colors every time. Every pose is complete, with a thick dark outline. Leave a wide empty gap around every pose, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Waving hello with one wing, big smile
+2. Pointing to the RIGHT with one wing, beak open, explaining
+3. Pointing straight UP with one wing, proud: "one important thing!"
+4. Thinking, wing on chin, looking up
+
+ROW 2, left to right:
+1. Reading a big blue book, glasses sliding down
+2. Alarmed, wings on cheeks, cap jumping off the head: "watch out!"
+3. Cheering, both wings up, eyes closed with joy
+4. Oops: cap over one eye, glasses crooked, embarrassed smile
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on the character. No shadows on the ground, glow, text, letters, labels, numbers, grid lines or boxes. Only the 8 poses.
+```
+
+### `splats-sheet` (silly things hitting your screen; attach `hippo-sheet`)
+
+```text
+Create one sprite sheet of funny "squashed against the window" pictures for a children's boat game. The attached image is a character sheet from the same game: match its drawing style (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors), and use this exact hippo for picture 1.
+
+Each character has just bumped into a pane of glass between them and the viewer, and is pressed flat against it: seen from the front, face and belly flattened and spread wide, cheeks squished, both arms or flippers spread out flat, eyes looking in two different directions, tongue out. It is silly and harmless, like a cartoon. Nobody is hurt.
+
+LAYOUT: wide 16:9 image with exactly 8 separate pictures, evenly spaced in 2 rows of 4, each centered in its own invisible cell and filling about 85% of its height. Every picture is complete, with a thick dark outline. Leave a wide empty gap around every picture, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. The purple hippo
+2. A green alligator with a cream belly and a smug grin gone wrong
+3. A round pink jellyfish with its tentacles spread like a star
+4. A grey seal with its nose squashed sideways
+
+ROW 2, left to right:
+1. A white seagull pirate captain with an eye patch, feathers everywhere, black captain's hat bent flat
+2. A red tin wind-up toy duck with a key, squashed, one spring popping out
+3. A big round light blue water splat with drips running down
+4. A big dark purple ink splat with drips running down
+
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF, edge to edge. Never use magenta on any picture. No glass, cracks, frames, glow, text, labels, numbers, grid lines or boxes. Only the 8 pictures.
+```
+
+### `escape-sheet` (the pirates' getaway; attach `pirate-sheet`)
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet from the same game with a seagull pirate captain, his crew and their ship: use these exact same seagulls, with the same costumes, colors and drawing style.
+
+The pirates' ship has just sunk, and they are fleeing in a tiny, overloaded wooden rowboat. Side view, the boat's front pointing LEFT.
+
+LAYOUT: wide 16:9 image with exactly 6 separate pictures, evenly spaced in 2 rows of 3, each centered in its own invisible cell and filling about 80% of its width. The rowboat has the same size and colors every time. Cut the bottom of the boat off in a clean flat line at the waterline. Every picture is complete, with a thick dark outline. Leave a wide empty gap around every picture, so nothing touches a neighbor or the image edge.
+
+ROW 1, left to right:
+1. Rowing in panic: the captain points ahead and shouts, two crew gulls pull the oars forward
+2. The same scene, oars pulled back, everyone leaning the other way
+3. The boat leaks: a small fountain of water in the middle, one gull bails with a teacup
+
+ROW 2, left to right:
+1. Everyone realizes they are going the wrong way: all heads turned back, captain's wing on his forehead
+2. A small yellow duckling in a cannonball helmet stands proudly on the captain's hat and points the way, the captain looks up, furious
+3. The captain shakes his fist at the viewer while the crew wave goodbye politely
+
+BACKGROUND: one perfectly flat solid pure green #00FF00, edge to edge. Never use green on any picture. No water, waves, shadows, speech bubbles, text, labels, numbers, grid lines or boxes. Only the 6 pictures.
+```
+
+### `title-bg` (a painted first screen; attach `harbor-sheet`)
+
+```text
+Create a tall 9:16 title picture for a children's boat game. The attached image is a sheet from the same game: match its houses, trees and drawing style exactly, in a calm storybook way, with soft morning light, gentle colors and a few carefully placed details. It should feel like the cover of a good picture book, not like an advertisement.
+
+SCENE, top to bottom: a wide, open, pale morning sky with two soft clouds (top 30%, kept empty for the title). Low green hills far away. At 35% from the top, the horizon, with one small harbor island on the LEFT: a sandy edge, a blue-roofed house, a green-roofed house, a palm tree and a short wooden dock. Below it, calm turquoise water that slowly gets deeper in color, with a few thin white wave lines. The bottom 55% is only quiet water, because the game puts its buttons there.
+
+No boats, animals, people, text, letters, logo, border or frame.
+```

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.9.6">
+<meta name="app-version" content="1.10.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,16 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>[hidden]{display:none!important}html,body{margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%}</style>
-<title>Quack Harbor</title>
+<title>Quack Harbor: a duck rescue game</title>
+<meta name="description" content="Sail a little boat, rescue the ducks and dodge the hungry-looking hippo. A free game for kids and their grown-ups. No ads, no purchases, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quack Harbor">
+<meta property="og:title" content="Quack Harbor">
+<meta property="og:description" content="Sail a little boat and bring the ducks home. No ads, no purchases, no sign-up.">
+<meta property="og:url" content="https://shkankin.github.io/quack-harbor/">
+<meta property="og:image" content="https://shkankin.github.io/quack-harbor/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
@@ -78,13 +87,80 @@ button:focus-visible,input:focus-visible,label:focus-visible{outline:4px solid v
 .act-spin{grid-column:1;grid-row:2;--c:var(--violet);--cdk:var(--violet-d);}
 
 /* ---------- Banner ---------- */
-#banner{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:6;width:min(92vw,640px);}
-#banner h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(44px,8vw,84px);color:#fff;
-  text-shadow:0 5px 0 var(--coral-d),0 10px 24px rgba(0,0,0,.25);letter-spacing:.02em;}
-#banner p{margin:.4em auto 0;font-size:clamp(18px,2.6vw,26px);color:var(--ink);background:rgba(255,250,240,.95);display:inline-block;
-  padding:10px 20px;border-radius:18px;box-shadow:0 5px 0 rgba(10,60,90,.25);text-wrap:balance;}
-#banner.show{animation:banner 2.2s ease forwards;}
-@keyframes banner{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
+.gone{display:none!important;}
+#banner{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:rgba(6,50,75,.38);
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));}
+#banner[hidden],#tip[hidden],#tour[hidden]{display:none;}
+#banner.coop{background:none;pointer-events:none;place-items:start center;padding-top:120px;}
+#banner.coop .intro-card{width:min(92%,460px);grid-template-columns:1fr;gap:6px;padding:10px 14px;}
+#banner.coop .intro-powers,#banner.coop #intro-brainy,#banner.coop .intro-go,#banner.coop .avatar{display:none;}
+.intro-card{background:var(--cream);border-radius:26px;box-shadow:0 8px 0 rgba(6,50,75,.35),0 20px 44px rgba(0,0,0,.28);width:min(100%,560px);max-height:100%;overflow-y:auto;padding:16px 18px;
+  display:grid;gap:10px;text-align:center;animation:cardIn .35s cubic-bezier(.2,1.4,.4,1);}
+#banner h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(28px,6vw,46px);line-height:1.05;color:var(--ink);text-wrap:balance;}
+#banner p{margin:0;font-size:clamp(16px,2.4vw,20px);line-height:1.3;color:var(--ink);text-wrap:balance;}
+.intro-art{display:grid;gap:4px;justify-items:center;align-content:center;}
+.intro-art canvas{display:block;}
+#intro-brainy{width:150px;height:130px;}
+.intro-info{display:grid;gap:9px;align-content:center;}
+.intro-goals,.intro-powers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.intro-goals > span,.intro-powers > span.pw{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:5px 11px;font-weight:900;font-size:15px;color:var(--ink);box-shadow:inset 0 -3px 0 var(--line);text-align:left;}
+.intro-goals .ic,.intro-powers .ic{width:22px;height:22px;flex:none;}
+.intro-goals .bonus{background:#fff3c4;box-shadow:inset 0 -3px 0 #e8c460;}
+.intro-powers .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;}
+.intro-powers .dot .ic{width:18px;height:18px;}
+.intro-powers small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.15;}
+.intro-powers h4{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--muted);}
+.intro-go{display:flex;gap:10px;justify-content:center;align-items:center;position:sticky;bottom:-16px;padding:6px 0 10px;background:linear-gradient(rgba(255,250,240,0),var(--cream) 35%);}
+.intro-go .btn{flex:1;max-width:300px;padding:12px 20px;}
+.say-btn{border:0;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--blue-d);display:grid;place-items:center;box-shadow:0 4px 0 var(--line);flex:none;}
+.say-btn .ic{width:28px;height:28px;}
+@media (max-height:520px) and (orientation:landscape){
+  .intro-card{width:min(100%,720px);grid-template-columns:minmax(150px,.7fr) 1.5fr;padding:12px 16px;gap:14px;}
+  #intro-brainy{width:120px;height:104px;} #banner #banner-boss{width:150px;height:120px;} .banner-top .avatar{display:none;} #banner h2{font-size:28px;}
+  .intro-go .btn{font-size:24px;padding:9px 18px;} .intro-go{bottom:-12px;}
+}
+/* tips from Brainy, the clever duck */
+#tip{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(6,50,75,.5);padding:14px;}
+.tip-card{background:var(--cream);border-radius:26px;padding:16px 18px;width:min(100%,520px);max-height:100%;overflow-y:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;
+  box-shadow:0 8px 0 rgba(6,50,75,.35),0 20px 44px rgba(0,0,0,.28);animation:cardIn .3s cubic-bezier(.2,1.4,.4,1);}
+.tip-card canvas{width:120px;height:120px;}
+.tip-card h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--ink);}
+.tip-card p{margin:4px 0 0;font-size:18px;line-height:1.35;color:var(--ink);}
+.tip-card .intro-go{grid-column:1/-1;bottom:-16px;}
+@media (max-width:440px){.tip-card canvas{width:92px;height:92px;}.tip-card p{font-size:17px;}}
+/* home tour */
+#tour{position:fixed;inset:0;z-index:44;}
+#tour .hole{position:fixed;border-radius:20px;box-shadow:0 0 0 9999px rgba(6,40,62,.72);outline:4px solid var(--gold);transition:all .25s;pointer-events:none;}
+#tour .tip-card{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),460px);animation:none;padding:12px 14px;}
+#tour .tip-card canvas{width:84px;height:84px;}
+#tour .tip-card h3{font-size:22px;} #tour .tip-card p{font-size:16px;}
+/* how to play + settings */
+.help-body{display:grid;gap:10px;}
+.help-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:inset 0 -4px 0 var(--line);}
+.help-row canvas{width:72px;height:72px;}
+.help-row .dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;margin:auto;}
+.help-row .dot .ic{width:30px;height:30px;}
+.help-row b{font-family:var(--f-display);font-weight:400;font-size:20px;color:var(--ink);}
+.card .help-row p{text-align:left;font-size:16px;color:var(--ink);text-wrap:pretty;}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:0;border-radius:18px;padding:12px 14px;box-shadow:inset 0 -4px 0 var(--line);text-align:left;color:var(--ink);width:100%;}
+.opt b{font-family:var(--f-display);font-weight:400;font-size:19px;display:block;} .opt small{color:var(--muted);font-size:14px;}
+.opt i{width:58px;height:34px;border-radius:99px;background:#cfc6b4;position:relative;transition:background .2s;}
+.opt i::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;}
+.opt[aria-checked=true] i{background:var(--leaf);} .opt[aria-checked=true] i::after{left:28px;}
+/* spare ducks on the goal chip */
+.spares{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding-left:8px;border-left:2px solid var(--line);color:var(--coral-d);}
+.spares .ic{width:20px;height:20px;color:#ff6a55;}
+.spares.none{animation:pop .5s ease 3;color:#fff;background:var(--coral);border-radius:10px;padding:0 6px;border:0;}
+.spares.none .ic{color:#fff;}
+@media (max-width:560px){.chip.goal.has-spares .bar{display:none;}}
+/* one look for every button in the shop */
+.up{align-content:start;grid-template-rows:auto auto 1fr;}
+.up .buy-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:end;}
+.up .buy-row.one{grid-template-columns:1fr;}
+.up .buy-row > *{height:50px;min-width:0;font-size:17px;padding:0 6px;border-radius:15px;white-space:nowrap;gap:5px;}
+.up .buy-row .btn .ic{width:19px;height:19px;}
+.up .buy-row .tag-on{font-size:16px;}
+.jar-box{border:0;background:none;padding:0;text-align:left;color:var(--ink);}
 
 /* ---------- Screens ---------- */
 .screen{position:fixed;inset:0;z-index:10;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
@@ -144,6 +220,34 @@ button:focus-visible,input:focus-visible,label:focus-visible{outline:4px solid v
   display:grid;place-items:center;font-family:var(--f-display);font-size:44px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);position:relative;}
 .avatar.lg{width:140px;height:140px;font-size:64px;}
 .avatar.sm{width:64px;height:64px;font-size:30px;border-width:4px;}
+
+/* v1.10 calmer look: one bright button per screen, everything else is quiet paper */
+.btn{text-shadow:none;box-shadow:0 4px 0 var(--blue-d);}
+.btn.go,.btn.warm,.btn.gold,.btn.violet{text-shadow:none;}
+#scr-players{background:#5cc3d6;align-items:start;padding-top:0;}
+#title-cv{position:fixed;inset:0;width:100%;height:100%;display:block;}
+#scr-players .title-wrap{position:relative;gap:14px;padding-top:var(--title-top,46vh);}
+#scr-players .logo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);animation:none;}
+#scr-players .tag{font-size:24px;text-shadow:none;color:#0f4358;}
+#scr-players .pcard{box-shadow:0 5px 0 rgba(9,60,80,.28);}
+#scr-players .pcard.add{background:rgba(255,250,240,.35);min-height:0;}
+#scr-players .pcard.add .plus{background:rgba(255,255,255,.45);color:#0f4358;} #scr-players .pcard.add b{color:#0f4358;}
+#scr-players .players-tools .link{color:#0f4358;text-shadow:none;}
+@media (max-height:519px) and (min-aspect-ratio:115/100){#scr-players .title-wrap{margin-left:54%;width:44%;min-height:100%;align-content:center;padding-top:0;gap:8px;} #scr-players .pcard{width:136px;padding:10px 8px;gap:4px;} #scr-players .pcard .avatar{width:66px;height:66px;font-size:32px;} #scr-players .pcard.add .plus{width:56px;height:56px;font-size:40px;} #scr-players .pcard small{font-size:13px;} #scr-players .players{gap:10px;}}
+#scr-players .pcard small{text-wrap:balance;text-align:center;}
+.promise{margin:0;font-size:15px;color:#0f4358;text-align:center;} #scr-players .ver{color:#0f4358;}
+#scr-home .btn.together,#scr-home .btn.quest,#scr-home #btn-shop,#scr-home #btn-yard,#scr-home #btn-gift{background:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 var(--line);font-size:20px;}
+#scr-home .btn.together .ic{color:#2a93b5;} #scr-home #btn-shop .ic{color:var(--coral-d);} #scr-home #btn-gift .ic{color:var(--coral);}
+#scr-home #btn-gift{background:#fff3c4;box-shadow:inset 0 -4px 0 #e8c460;}
+.world{background:#f3ead6!important;background:color-mix(in srgb,var(--wc) 16%,#fffaf0)!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--wc) 38%,#fffaf0)!important;}
+.world h3{color:var(--ink)!important;text-shadow:none!important;} .world h3 small{color:var(--muted);}
+.fun{background:none!important;box-shadow:none!important;} .fun-ic{box-shadow:none!important;background:color-mix(in srgb,var(--fc) 80%,#fffaf0)!important;}
+.fun .badge,.qbadge{animation:none!important;box-shadow:none!important;} .badge.dot{width:16px;height:16px;padding:0!important;top:0!important;right:12px!important;}
+.xpbar i{background:var(--leaf)!important;}
+
+body.cine #pad,body.cine #hud{opacity:0;pointer-events:none;transition:opacity .4s;}
+
+#scr-win .row .btn,#scr-lose .row .btn,#scr-pause .row .btn{background:#fff;color:var(--ink);box-shadow:inset 0 -4px 0 var(--line);}
 
 /* Home */
 .home-head{display:flex;align-items:center;gap:14px;}
@@ -251,7 +355,8 @@ button:focus-visible,input:focus-visible,label:focus-visible{outline:4px solid v
 .seg button.on{box-shadow:inset 0 0 0 4px var(--leaf),inset 0 -4px 0 var(--line);}
 .field > label{font-size:15px;color:var(--muted);}
 .banner-top{display:flex;align-items:center;justify-content:center;gap:14px;}
-#banner-boss{display:block;margin:4px auto 0;width:200px;height:160px;}
+#banner-boss{margin:0 auto;width:190px;height:152px;}
+#banner-boss[hidden],#intro-brainy[hidden]{display:none;}
 .frame{background:#fff;padding:12px 12px 14px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.2);transform:rotate(-2.5deg);display:grid;gap:8px;justify-items:center;width:min(100%,340px);margin:0 auto;}
 .frame canvas{width:100%;height:auto;border-radius:6px;display:block;}
 .frame b{font-family:var(--f-display);font-weight:400;font-size:22px;color:var(--ink);text-align:center;text-wrap:balance;}
@@ -592,7 +697,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
 <div id="hud" hidden>
   <div class="hud-side">
     <div class="chip hearts" id="hud-hearts" aria-label="Hearts"></div>
-    <div class="chip goal" aria-label="Ducks delivered"><span class="ic" id="hud-goal-ic" data-ic="duck"></span><div class="bar"><i id="hud-bar"></i></div><b id="hud-goal">0/5</b></div>
+    <div class="chip goal" aria-label="Ducks delivered"><span class="ic" id="hud-goal-ic" data-ic="duck"></span><div class="bar"><i id="hud-bar"></i></div><b id="hud-goal">0/5</b><span class="spares" id="hud-spares" hidden aria-label="Spare ducks"><span class="ic" data-ic="ring"></span><b></b></span></div>
     <div class="chip seats" id="hud-seats" aria-label="Ducks in your boat"></div>
     <div class="chip rival" id="hud-rival" hidden aria-label="Your friend's ducks"><small id="hud-rival-name"></small><span class="ic" data-ic="duck"></span><b id="hud-rival-n">0</b></div>
   </div>
@@ -611,16 +716,28 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
   </div>
 </div>
 
-<div id="banner" hidden><div class="banner-top"><div class="avatar sm" id="banner-avatar"></div><h2 id="banner-title"></h2></div><canvas id="banner-boss" width="400" height="320" hidden></canvas><p id="banner-sub"></p></div>
+<div id="banner" hidden role="dialog" aria-labelledby="banner-title">
+  <div class="intro-card">
+    <div class="intro-art"><div class="banner-top"><div class="avatar sm" id="banner-avatar"></div><h2 id="banner-title"></h2></div><canvas id="banner-boss" width="400" height="320" hidden></canvas><canvas id="intro-brainy" width="300" height="260" aria-hidden="true"></canvas></div>
+    <div class="intro-info"><p id="banner-sub"></p><div class="intro-goals" id="intro-goals"></div><div class="intro-powers" id="intro-powers"></div>
+      <div class="intro-go"><button class="btn big go" id="intro-go"><span class="ic" data-ic="play"></span>Let's go!</button><button class="say-btn" id="intro-say" aria-label="Read it to me"><span class="ic" data-ic="speaker"></span></button></div></div>
+  </div>
+</div>
+<div id="tip" hidden role="dialog" aria-labelledby="tip-title"><div class="tip-card"><canvas id="tip-cv" width="240" height="240" aria-hidden="true"></canvas><div><h3 id="tip-title"></h3><p id="tip-text"></p></div>
+  <div class="intro-go"><button class="btn big go" id="tip-ok">Got it!</button><button class="say-btn" id="tip-say" aria-label="Read it to me"><span class="ic" data-ic="speaker"></span></button></div></div></div>
+<div id="tour" hidden role="dialog" aria-labelledby="tour-title"><div class="hole" id="tour-hole"></div><div class="tip-card" id="tour-card"><canvas id="tour-cv" width="240" height="240" aria-hidden="true"></canvas><div><h3 id="tour-title"></h3><p id="tour-text"></p></div>
+  <div class="intro-go"><button class="link" id="tour-skip">Skip</button><button class="btn go" id="tour-next">Next</button><button class="say-btn" id="tour-say" aria-label="Read it to me"><span class="ic" data-ic="speaker"></span></button></div></div></div>
 <div id="rotate-hint" hidden>Turn the tablet sideways for a bigger harbor</div>
 
 <section class="screen clear" id="scr-players">
+  <canvas id="title-cv" aria-hidden="true"></canvas>
   <div class="title-wrap">
-    <div class="logo" aria-label="Quack Harbor"><span class="l1">Quack</span><span class="l2">Harbor</span></div>
+    <h1 class="logo">Quack Harbor</h1>
     <p class="tag">Who's sailing today?</p>
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
-    <p class="ver">Quack Harbor v1.9.6</p>
+    <p class="promise">No ads. No purchases. No sign-up.</p>
+    <p class="ver">Quack Harbor v1.10.0</p>
   </div>
 </section>
 
@@ -637,6 +754,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     </div>
     <div class="rank"><div class="rank-top"><b id="rank-name">Deckhand</b><small id="rank-level">Captain level 1</small></div><div class="xpbar"><i id="xp-fill"></i></div></div>
     <button class="btn big go" id="btn-play"><span class="ic" data-ic="play"></span>Play Level <span id="home-level">1</span></button>
+    <button class="btn ghost" id="btn-gift" hidden><span class="ic" data-ic="gift"></span>Open today's present</button>
     <div class="row home-duo">
       <button class="btn together" id="btn-together"><span class="ic" data-ic="boat"></span>Play together</button>
       <button class="btn quest" id="btn-log"><span class="ic" data-ic="shell"></span><span id="log-label">Missions</span><em class="qbadge" id="badge-log" hidden>!</em></button>
@@ -644,7 +762,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <div class="worlds" id="home-worlds" aria-label="Worlds and levels"></div>
     <div class="world-dots" id="world-dots"></div>
     <div class="home-extras">
-      <div class="jar-box"><div class="jar"><i id="jar-fill"></i><span class="ic" data-ic="star"></span></div><div><b id="jar-count">0/10</b><small>Star jar</small></div></div>
+      <button class="jar-box" id="btn-jar" aria-label="What is the Star Jar?"><div class="jar"><i id="jar-fill"></i><span class="ic" data-ic="star"></span></div><div><b id="jar-count">0/10</b><small>Star Jar</small></div></button>
       <div class="trophies" id="home-trophies" role="button" tabindex="0" aria-label="Bosses put to sleep. Open the Captain's Album"></div>
     </div>
     <div class="row">
@@ -652,12 +770,12 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
       <button class="btn" id="btn-yard"><span class="ic" data-ic="palette"></span>Dock</button>
     </div>
     <div class="fun-row">
-      <button class="fun" id="btn-wheel"><span class="fun-ic" style="--fc:#ff5fa2"><span class="ic" data-ic="wheel"></span></span><small>Prize Wheel</small><em class="badge" id="badge-wheel">FREE</em></button>
+      <button class="fun" id="btn-wheel"><span class="fun-ic" style="--fc:#ff5fa2"><span class="ic" data-ic="wheel"></span></span><small>Prize Wheel</small><em class="badge dot" id="badge-wheel" aria-label="Ready"></em></button>
       <button class="fun" id="btn-eggs"><span class="fun-ic" style="--fc:#3fc46a"><span class="ic" data-ic="egg"></span></span><small>Hatchery</small><em class="badge" id="badge-eggs" hidden>1</em></button>
       <button class="fun" id="btn-pals"><span class="fun-ic" style="--fc:#ffb000"><span class="ic" data-ic="duck"></span></span><small>Duck Pals</small><em class="badge" id="badge-pals" hidden>!</em></button>
       <button class="fun" id="btn-stickers"><span class="fun-ic" style="--fc:#3f8cff"><span class="ic" data-ic="book"></span></span><small>Stickers <span id="stickers-mini"></span></small></button>
     </div>
-    <div class="links"><button class="link" id="btn-switch">Switch player</button><button class="link" id="btn-stats">Play stats</button><button class="link" id="btn-art">Art Studio</button><button class="link" id="btn-view" hidden>Board: Whole</button><button class="link" id="btn-music">Music: On</button><button class="link" id="btn-sound">Sound: On</button></div>
+    <div class="links"><button class="link" id="btn-help">How to play</button><button class="link" id="btn-opts">Settings</button><button class="link" id="btn-switch">Switch player</button><button class="link" id="btn-stats">Play stats</button><button class="link" id="btn-art">Art Studio</button><button class="link" id="btn-view" hidden>Board: Whole</button><button class="link" id="btn-music">Music: On</button><button class="link" id="btn-sound">Sound: On</button></div>
   </div>
 </section>
 
@@ -783,7 +901,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <h2>Paused</h2>
     <button class="btn big go" id="btn-resume"><span class="ic" data-ic="play"></span>Keep sailing</button>
     <div class="row"><button class="btn" id="btn-restart">Restart</button><button class="btn warm" id="btn-quit">Home</button></div>
-    <div class="links"><button class="link" id="btn-view2" hidden>Board: Whole</button><button class="link" id="btn-music2">Music: On</button><button class="link" id="btn-sound2">Sound: On</button></div>
+    <div class="links"><button class="link" id="btn-help2">How to play</button><button class="link" id="btn-opts2">Settings</button><button class="link" id="btn-view2" hidden>Board: Whole</button><button class="link" id="btn-music2">Music: On</button><button class="link" id="btn-sound2">Sound: On</button></div>
   </div>
 </section>
 
@@ -810,6 +928,13 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <button class="btn big go" id="btn-retry"><span class="ic" data-ic="spin"></span>Try again</button>
     <div class="row"><button class="btn warm" id="btn-lose-shop">Upgrades</button><button class="btn" id="btn-lose-home">Home</button></div>
   </div>
+</section>
+
+<section class="screen" id="scr-help" hidden>
+  <div class="card wide"><button class="back" id="help-back" aria-label="Back">‹</button><h2>How to play</h2><div class="art-chips" id="help-tabs"></div><div class="help-body" id="help-body"></div><button class="btn" id="help-tour">Show me around the home screen</button></div>
+</section>
+<section class="screen" id="scr-opts" hidden>
+  <div class="card"><button class="back" id="opts-back" aria-label="Back">‹</button><h2>Settings</h2><div class="help-body" id="opts-body"></div></div>
 </section>
 
 <section class="screen" id="scr-daily" hidden>
@@ -1021,6 +1146,10 @@ function loadSave() {
   return { profiles: CONFIG.players.slice(0, 1).map((p, i) => newProfile(p, i)), current: null, sound: true };
 }
 const SAVE = loadSave();
+/* v1.10 helpers and settings, kept for the whole device */
+const OPT_DEF = { words: true, loud: false, bold: false, calm: (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })(), slow: false, read: false, gags: true, buzz: true };
+const optOn = id => { const o = SAVE.opts || {}; return o[id] === undefined ? !!OPT_DEF[id] : !!o[id]; };
+const buzz = p => { try { if (optOn('buzz') && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* no motor */ } };
 function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(SAVE)); } catch (e) { /* not fatal */ } }
 const profilePhoto = p => p.photo || (CONFIG.players[p.cfg] && CONFIG.players[p.cfg].photo) || '';
 const upLevel = (p, id) => (p.up && p.up[id]) || 0;
@@ -1077,6 +1206,7 @@ const Sound = {
     src.connect(f); f.connect(g); g.connect(o.bus || this.out); src.start(t);
   },
 };
+const alertVol = () => (optOn('loud') ? 2 : 1);
 const SFX = {
   quack(p = 1, delay = 0) { Sound.tone(560 * p, 0.13, { type: 'sawtooth', to: 330 * p, filter: 1200, q: 4, vol: 0.35, delay }); Sound.tone(500 * p, 0.1, { type: 'sawtooth', to: 300 * p, filter: 1100, q: 4, vol: 0.25, delay: delay + 0.12 }); },
   coin() { Sound.tone(988, 0.08, { type: 'square', vol: 0.08 }); Sound.tone(1319, 0.22, { type: 'square', vol: 0.08, delay: 0.07 }); },
@@ -1089,7 +1219,7 @@ const SFX = {
   spin() { Sound.noise(0.35, { type: 'bandpass', freq: 2500, to: 500, vol: 0.25 }); },
   hit() { Sound.tone(180, 0.45, { type: 'square', to: 60, vol: 0.2 }); Sound.noise(0.5, { freq: 1200, to: 150, vol: 0.4 }); },
   shield() { Sound.tone(700, 0.3, { type: 'triangle', to: 1400, vol: 0.2 }); Sound.noise(0.2, { type: 'highpass', freq: 3000, vol: 0.15 }); },
-  warn() { Sound.tone(660, 0.12, { type: 'square', vol: 0.07 }); Sound.tone(660, 0.12, { type: 'square', vol: 0.07, delay: 0.18 }); },
+  warn() { const v = 0.08 * alertVol(); Sound.tone(660, 0.12, { type: 'square', vol: v }); Sound.tone(660, 0.12, { type: 'square', vol: v, delay: 0.18 }); },
   deliver(n) { [523, 659, 784, 1047].slice(0, Math.min(4, n + 2)).forEach((f, i) => Sound.tone(f, 0.18, { type: 'triangle', vol: 0.2, delay: i * 0.08 })); },
   click() { Sound.tone(900, 0.05, { type: 'triangle', vol: 0.12 }); },
   buy() { [784, 988, 1175, 1568].forEach((f, i) => Sound.tone(f, 0.16, { type: 'square', vol: 0.07, delay: i * 0.07 })); },
@@ -1282,8 +1412,11 @@ const abCd = id => ABILITIES[id].cd[abLv(id)];
 const abPow = id => ABILITIES[id].power[abLv(id)];
 const charmLv = id => (PROFILE && PROFILE.charms && PROFILE.charms[id]) || 0;
 const maxSlots = () => 2 + (charmLv('slot') > 0 ? 1 : 0);
+const LATE_POWERS = ['decoy', 'helpers'];   // defined further down, after saves are first checked: never drop them here
 function migratePowers(p) {
-  p.abilities = Array.isArray(p.abilities) ? p.abilities.filter(id => ABILITIES[id]) : ['turbo', 'twirl'];
+  const known = id => ABILITIES[id] || LATE_POWERS.includes(id);
+  p.abilities = Array.isArray(p.abilities) ? p.abilities.filter(known) : ['turbo', 'twirl'];
+  LATE_POWERS.forEach(id => { if (p.abLv && p.abLv[id] > 0 && !p.abilities.includes(id)) p.abilities.push(id); });   // v1.10: give back the ones an old bug took away
   ['turbo', 'twirl'].forEach(id => { if (!p.abilities.includes(id)) p.abilities.push(id); });
   if (!p.abLv) p.abLv = { turbo: Math.min(3, (p.up && p.up.turbo) || 0), twirl: Math.min(3, (p.up && p.up.spin) || 0) };
   p.supers = Array.isArray(p.supers) ? p.supers.filter(id => SUPERS[id]) : ['rainbow'];
@@ -1559,6 +1692,7 @@ ABILITIES.decoy = { name: 'Decoy Duck', desc: 'Drop a squeaky rubber duck. Creat
 ABILITIES.helpers = { name: 'Duckling Helpers', desc: 'Two duckling boats zoom around grabbing coins and splashed ducks for you.', ic: 'helpers', col: '#2ec4a5', dark: '#1b8f77', unlock: { gems: 9 }, up: [350, 750, 1400], cd: [24, 22, 20, 18], power: [6, 7, 8, 9] };
 SUPERS.coins.cost = 8; SUPERS.stars.cost = 12; SUPERS.party.cost = 14;
 CHARMS.slot.cost = [{ gems: 12 }];
+CHARMS.pick = { name: 'Pick My Powers', desc: 'Choose which powers go on your buttons, instead of a surprise mix every level.', ic: 'star', col: '#3f8cff', cost: [{ coins: 900 }] };
 CHARMS.lucky.cost = [{ coins: 300 }, { coins: 650 }, { coins: 1200 }];
 CHARMS.piggy.cost = [{ coins: 250 }, { coins: 550 }, { coins: 1100 }]; CHARMS.piggy.desc = 'Ducks you bring home pay more coins. +10% each level.';
 CHARMS.charger.cost = [{ coins: 300 }, { coins: 650 }, { gems: 6 }];
@@ -1714,6 +1848,21 @@ Object.assign(SFX, {
   match() { Sound.tone(880, 0.12, { type: 'triangle', vol: 0.2 }); Sound.tone(1320, 0.22, { type: 'triangle', vol: 0.2, delay: 0.1 }); },
   miss() { Sound.tone(330, 0.16, { type: 'square', vol: 0.06 }); Sound.tone(247, 0.24, { type: 'square', vol: 0.06, delay: 0.14 }); },
   cannon() { Sound.noise(0.7, { freq: 700, to: 60, vol: 0.5 }); Sound.tone(95, 0.45, { type: 'sine', to: 38, vol: 0.45 }); },
+  /* v1.10 every boss attack has its own warning, so it can be told apart with eyes closed */
+  teleHippo() { const v = alertVol(); [0, 0.16, 0.32].forEach((d, i) => Sound.tone(180 + i * 60, 0.15, { type: 'triangle', to: 420 + i * 130, vol: 0.24 * v, delay: d })); },
+  teleGator() { const v = alertVol(); Sound.tone(95, 0.55, { type: 'sawtooth', to: 150, filter: 600, q: 3, vol: 0.4 * v }); [0.1, 0.2, 0.3, 0.4, 0.5].forEach(d => Sound.noise(0.04, { type: 'highpass', freq: 2600, vol: 0.2 * v, delay: d })); },
+  teleOcto() { const v = alertVol(); [0, 0.1, 0.2, 0.3].forEach((d, i) => Sound.tone(i % 2 ? 620 : 380, 0.1, { to: i % 2 ? 380 : 700, vol: 0.2 * v, delay: d })); },
+  teleWalrus() { const v = alertVol(); Sound.tone(260, 0.8, { type: 'triangle', to: 1050, vol: 0.24 * v }); Sound.noise(0.7, { type: 'bandpass', freq: 500, to: 2400, vol: 0.12 * v }); },
+  teleRain() { const v = alertVol(); [0, 0.22, 0.44].forEach(d => { Sound.tone(880, 0.1, { type: 'square', vol: 0.07 * v, delay: d }); Sound.tone(587, 0.1, { type: 'square', vol: 0.07 * v, delay: d + 0.11 }); }); },
+  count(n) { const v = alertVol(); Sound.tone(620 + 190 * n, 0.09, { type: 'square', vol: 0.08 * v }); },
+  jumpNow() { const v = alertVol(); Sound.tone(784, 0.08, { type: 'square', vol: 0.09 * v }); Sound.tone(1319, 0.16, { type: 'square', vol: 0.09 * v, delay: 0.08 }); },
+  hunt() { const v = alertVol(); [0, 0.14, 0.28].forEach((d, i) => Sound.tone(330 - i * 35, 0.12, { type: 'sawtooth', filter: 900, q: 3, vol: 0.26 * v, delay: d })); },
+  grab() { Sound.tone(300, 0.18, { type: 'sawtooth', to: 120, filter: 900, q: 4, vol: 0.3 }); Sound.tone(900, 0.3, { type: 'sawtooth', to: 1300, filter: 1800, q: 4, vol: 0.16, delay: 0.1 }); },
+  help() { Sound.tone(760, 0.12, { type: 'sawtooth', to: 1050, filter: 1700, q: 4, vol: 0.16 }); Sound.tone(980, 0.16, { type: 'sawtooth', to: 700, filter: 1700, q: 4, vol: 0.16, delay: 0.13 }); },
+  duckGone() { [523, 440, 349].forEach((f, i) => Sound.tone(f, 0.2, { type: 'triangle', vol: 0.18, delay: i * 0.13 })); },
+  glass() { Sound.noise(0.22, { type: 'highpass', freq: 3800, vol: 0.4 }); [2100, 2900, 3700].forEach((f, i) => Sound.tone(f, 0.18, { type: 'triangle', vol: 0.07, delay: 0.04 * i })); },
+  splat() { Sound.noise(0.18, { freq: 700, to: 150, vol: 0.45 }); Sound.tone(210, 0.16, { to: 70, vol: 0.3 }); },
+  squeegee() { Sound.tone(900, 0.75, { type: 'sine', to: 420, vol: 0.07 }); Sound.tone(960, 0.7, { type: 'triangle', to: 460, vol: 0.05, delay: 0.05 }); },
   whistle() { Sound.tone(1700, 0.75, { type: 'sine', to: 520, vol: 0.05 }); },
   arr() { Sound.tone(160, 0.55, { type: 'sawtooth', to: 105, filter: 700, q: 6, vol: 0.26 }); },
   squawk() { Sound.tone(1150, 0.16, { type: 'sawtooth', to: 700, filter: 2400, q: 5, vol: 0.18 }); Sound.tone(1250, 0.2, { type: 'sawtooth', to: 650, filter: 2400, q: 5, vol: 0.18, delay: 0.2 }); },
@@ -1749,7 +1898,11 @@ ECON.bossBonus = L => Math.round((40 + 2 * rewardL(L)) * encorePay(L));
 ECON.winChest = L => Math.round((randi(8, 18) + 2 * rewardL(L)) * encorePay(L));
 ECON.rankCoins = R => 30 + 10 * Math.min(R, 15);
 const PITY = 30;   // a legendary pal is guaranteed within this many eggs
-EGGS.duck.cost = { coins: 700 }; EGGS.gold.cost = { gems: 8 };   // pals are the long-tail collection; the guarantee keeps it fair
+/* v1.10: eggs get dearer as the collection grows, so the last pals take a while. The first few stay easy to reach */
+const palsOwned = () => (PROFILE && PROFILE.pals ? Object.keys(PROFILE.pals).length : 0);
+Object.defineProperty(EGGS.duck, 'cost', { get: () => ({ coins: 600 + 75 * palsOwned() }) });
+Object.defineProperty(EGGS.gold, 'cost', { get: () => ({ gems: 10 + Math.floor(palsOwned() * 0.6) }) });
+{ const w = WHEEL.find(x => x.kind === 'egg'); if (w) w.w = 3; }
 /* =====================================================================
    WORLD — a 1600 x 1000 board with a shore along the top. Each island
    has a house; ducks waddle along a path to the end of the jetty,
@@ -2046,7 +2199,7 @@ function hitBoat() {
   if (b.seats.some(s => s.prank)) { b.seats = b.seats.filter(s => !s.prank); b.prankT = 0; fizzle(b.x, b.y); }
   if (G.P.hurts) { G.hearts--; if (G.hearts <= 0 && upLevel(PROFILE, 'wind') > 0 && !G.windUsed) { G.windUsed = true; G.hearts = 1; say(b.x, b.y - 110, 'Second Wind!', '#bde3ff', 34, 1.6); SFX.shield(); burst(b.x, b.y, 24, { col: ['#bde3ff', '#fff'], type: 'spark' }); } }
   b.hitT = 0.9; b.invT = 2.4; b.spd = 0; G.slowT = Math.max(G.slowT || 0, 0.14); b.vx *= 0.2; b.vy *= 0.2; G.target = null;
-  SFX.hit(); try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+  SFX.hit(); buzz(120);
   const sticky = upLevel(PROFILE, 'sticky') > 0;
   if (!sticky) b.seats.forEach((s, i) => {
     const a = (i / Math.max(1, b.seats.length)) * Math.PI * 2 + rand(-0.3, 0.3);
@@ -2254,7 +2407,7 @@ const POWER_FX = {
       const near = ['teeter', 'hop', 'swim'].includes(d.state) || (d.state === 'walk' && nearDock(d));
       if (near && dist(b.x, b.y, d.x, d.y) < R) catchDuck(d, d.state !== 'swim');
     });
-    G.lurkers.forEach(h => { const p = lurkerSpot(h); if ((h.state === 'warn' || h.state === 'stalk') && dist(b.x, b.y, p.x, p.y) < R * 0.6) stunLurker(h, 'dizzyT', 1.6); });
+    G.lurkers.forEach(h => { const p = lurkerSpot(h); if (['warn', 'stalk', 'hunt', 'carry'].includes(h.state) && dist(b.x, b.y, p.x, p.y) < R * 0.6) stunLurker(h, 'dizzyT', 1.6); });
   },
   magnet() {
     const b = G.boat; G.magnetT = abPow('magnet'); SFX.gem();
@@ -2513,8 +2666,6 @@ function prankSpawned(d) {
   PROFILE.seen = PROFILE.seen || {};
   if (!PROFILE.seen.prank) {
     PROFILE.seen.prank = true; persist(); G.prankIntro = { d, t: 0 };
-    if (G.mode === 'little') toast('Silly Prank Duck!', 'It has a wind-up key. Catch it and it goes POP!', 'alert', '#ff5a4e');
-    else toast('Prank Duck!', 'See the wind-up key? Don\'t catch it! If you do, JUMP or tap your boat.', 'alert', '#ff5a4e');
   }
 }
 function armPrank() {
@@ -2526,7 +2677,7 @@ function fizzle(x, y) { SFX.fizzle(); burst(x, y, 10, { col: ['#fff', '#cfd8e0']
 function ejectPranks(how) {
   const b = G.boat, n = b.seats.filter(s => s.prank).length; if (!n) return;
   b.seats = b.seats.filter(s => !s.prank); b.prankT = 0;
-  for (let i = 0; i < n; i++) { const a = b.a + Math.PI + rand(-0.8, 0.8); G.flingers.push({ x: b.x, y: b.y, vx: Math.cos(a) * 280, vy: Math.sin(a) * 200, z: 10, vz: 460, t: 0, spin: rand(8, 14) }); }
+  for (let i = 0; i < n; i++) { const a = b.a + Math.PI + rand(-0.8, 0.8); G.flingers.push(aimPrank({ x: b.x, y: b.y, vx: Math.cos(a) * 280, vy: Math.sin(a) * 200, z: 10, vz: 460, t: 0, spin: rand(8, 14) })); }
   SFX.catchFx('boing'); say(b.x, b.y - 84, how === 'tap' ? 'Toss!' : 'Bounced it!', '#3fc46a', 36); addCoins(b.x, b.y, ECON.prank);
   PROFILE.stats.pranks = (PROFILE.stats.pranks || 0) + n; G.seenPrankHint = true;
   PROFILE.seen = PROFILE.seen || {}; PROFILE.seen.prankBounce = true;
@@ -2535,6 +2686,7 @@ function kaboom() {
   const b = G.boat;
   b.seats = b.seats.filter(s => !s.prank); b.prankT = 0;
   if (G.won) { fizzle(b.x, b.y); return; }   // the level is over: no soot, no lost star
+  gag('crack');
   if (artEntry('prank', 'broken')) G.flingers.push({ x: b.x, y: b.y, vx: rand(-1, 1) < 0 ? -190 : 190, vy: rand(-60, 60), z: 20, vz: 560, t: 0, spin: rand(3, 5), broken: true });
   if (G.mode === 'little') {
     SFX.pop(); SFX.jar(); say(b.x, b.y - 84, 'POP!', '#ff7ac0', 50);
@@ -2556,7 +2708,7 @@ function kaboom() {
     if (G.hearts <= 0 && upLevel(PROFILE, 'wind') > 0 && !G.windUsed) { G.windUsed = true; G.hearts = 1; say(b.x, b.y - 120, 'Second Wind!', '#bde3ff', 34); }
     if (G.hearts <= 0) { G.over = true; G.endT = 0; }
   }
-  try { navigator.vibrate && navigator.vibrate([60, 40, 140]); } catch (e) {}
+  buzz([60, 40, 140]);
 }
 function updatePranks(dt) {
   const b = G.boat;
@@ -2576,7 +2728,7 @@ function updatePranks(dt) {
   }
   for (const f of G.flingers) {
     f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vz -= 1200 * dt; f.z += f.vz * dt;
-    if (f.z <= 0 && f.t > 0.1) { f.dead = true; fizzle(f.x, f.y); SFX.splash(); ring(f.x, f.y); }
+    if (f.z <= 0 && f.t > 0.1) { f.dead = true; if (f.aimed) prankLands(f); else { fizzle(f.x, f.y); SFX.splash(); ring(f.x, f.y); } }
   }
   G.flingers = G.flingers.filter(f => !f.dead);
   for (const bm of G.booms) bm.t += dt;
@@ -2807,7 +2959,7 @@ function startLevel(L) {
   POOLS = boss && world.bossKind === 'octo' ? [] : (lay.pools || []).map(([x, y]) => ({ x, y, r: 46, pull: 165, sayT: 0 }));
   const P = levelParams(L, mode), S = boatStats(PROFILE), u = id => upLevel(PROFILE, id);
   P.teeter += 0.3 * u('whistle'); P.warn += 0.12 * u('alarm') * (L > LOOP_LEN ? 0.5 : 1); P.bossTele += 0.1 * u('alarm');
-  P.swimTime = (P.waits ? 9 : 5) + 1.5 * u('rings');
+  P.swimTime = (P.waits ? 11 : 8) + 1.5 * u('rings');
   if (T.gold) P.goldChance = Math.max(P.goldChance, T.gold);
   if (T.parade) { P.maxDucks = Math.min(5, P.maxDucks + 2); P.spawnGap *= 0.5; P.goal += mode === 'little' ? 1 : 3; P.calm *= 1.5; }
   const cr = mulberry(L * 13 + 5);
@@ -2937,7 +3089,7 @@ function updateDucks(dt) {
       collideWorld(d, 14); if (d.y < SHORE + 40) d.y = SHORE + 40;
       for (const f of G.drift) { const R = driftRect(f); if (pushOutRect(d, 14, R.l, R.t, R.r, R.b)) d.x += f.vx * dt; }
       if (canGrab && !d.prank && d.t > 0.3 && dist(b.x, b.y, d.x, d.y) < netR() * 0.85 && catchDuck(d, false)) continue;
-      if (d.t > (d.prank ? 1.4 : P.swimTime || 5)) { d.state = 'gone'; burst(d.x, d.y, 8, { col: '#fff' }); ring(d.x, d.y, 'rgba(255,255,255,.7)', 0.5, 30); }
+      if (d.t > (d.prank ? 1.4 : P.swimTime || 5) && (d.prank || G.t - (G.lostAt || -9) > 2.2)) { d.state = 'gone'; if (!d.prank) duckLost(d, 'swam'); burst(d.x, d.y, 8, { col: '#fff' }); ring(d.x, d.y, 'rgba(255,255,255,.7)', 0.5, 30); }
     } else if (d.state === 'fly') {
       const k = Math.min(1, d.t / (d.fd || 0.3)), tb = d._tb || b;   // co-op: fly to the boat that caught it
       d.x = lerp(d.sx, tb.x, k); d.y = lerp(d.sy, tb.y, k) - Math.sin(k * Math.PI) * 50;
@@ -2945,7 +3097,7 @@ function updateDucks(dt) {
     }
   }
   G.ducks = G.ducks.filter(d => d.state !== 'gone');
-  const live = G.ducks.filter(d => d.state !== 'swim').length, inPlay = G.delivered + b.seats.filter(s => !s.prank).length + G.ducks.filter(d => !d.prank).length;
+  const live = G.ducks.filter(d => d.state !== 'swim').length, inPlay = G.delivered + b.seats.filter(s => !s.prank).length + G.ducks.filter(d => !d.prank).length + G.lurkers.filter(h => h.duck).length;
   G.spawnT -= dt;
   if (G.spawnT <= 0 && live < P.maxDucks && inPlay < P.goal && !G.won) { spawnDuck(); G.spawnT = rand(P.spawnGap, P.spawnGap + 1.6); }
 }
@@ -2964,6 +3116,7 @@ function updateLurkers(dt) {
       continue;
     }
     const move = (tx, ty, sp) => { const dx = tx - h.x, dy = ty - h.y, L = Math.hypot(dx, dy); if (L > 1) { const s = Math.min(L, sp * dt); h.x += dx / L * s; h.y += dy / L * s; } return L; };
+    if (creatureGrab(h, dt, move)) continue;
     if (h.state === 'roam') {
       if (move(h.tx, h.ty, P.lurkSpeed * 0.5) < 10) { const p = waterPoint(50); h.tx = p.x; h.ty = p.y; }
       h.cd -= dt;
@@ -3335,7 +3488,8 @@ winLevel = function () { if (G.pirates && !G.pirates.done) return; G.barrage = [
    the Duck Cannon on the beach; three hits and the pirates sink.
    ===================================================================== */
 let PIRATE_NEXT = null;
-const SHIP_X = 1360;
+const SHIP_X = 1360, SINK_TIME = 7.6;
+const CREW_LINES = [[0.7, 'Abandon ship!'], [2, 'Row! ROW!'], [3.3, 'Other way, ya noodle!'], [4.9, "We'll be back!"], [6.3, '…after a snack!']];
 const _twistOfV13 = twistOf;
 twistOf = function (L) { return PIRATE_NEXT ? 'pirates' : _twistOfV13(L); };
 function pirateLayout() {
@@ -3395,12 +3549,12 @@ function updatePirates(dt) {
     if (k >= 1) { S.state = 'sail'; S.t = 0; S.cd = G.mode === 'little' ? 3 : 1.6; }
   } else if (S.state === 'sail') {
     S.y += clamp(S.ty - S.y, -32 * dt, 32 * dt); if (Math.abs(S.ty - S.y) < 4) S.ty = rand(310, 520);
-    if (G.freezeT <= 0 && !G.won) { S.cd -= dt; if (S.cd <= 0 && b.invT <= 0 && b.hitT <= 0) pirateAttack(S); }
+    if (G.freezeT <= 0 && !G.won) { S.cd -= dt; if (S.cd <= 0 && b.invT <= 0 && b.hitT <= 0 && !(S.cine > 0)) pirateAttack(S); }
   } else if (S.state === 'sink') {
     S.sinkT += dt;
-    if (S.sinkT - dt <= 1.2 && S.sinkT > 1.2) { SFX.squawk(); say(S.x + 60, S.y - 60, "We'll be back!", '#fff', 38, 2); }
-    if (Math.random() < 0.5) burst(S.x + rand(-140, 140), S.y + rand(0, 40), 1, { type: 'bubble', col: 'rgba(255,255,255,.8)', min: 10, max: 40, up: -60 });
-    if (S.sinkT > 3.4 && !S.done) { S.done = true; winLevel(); }
+    CREW_LINES.forEach(([at]) => { if (S.sinkT - dt <= at && S.sinkT > at) { if (at > 3 && at < 4) SFX.boing(); else SFX.squawk(); } });
+    if (S.sinkT < 3.4 && Math.random() < 0.5) burst(S.x + rand(-140, 140), S.y + rand(0, 40), 1, { type: 'bubble', col: 'rgba(255,255,255,.8)', min: 10, max: 40, up: -60 });
+    if (S.sinkT > SINK_TIME && !S.done) { S.done = true; winLevel(); }
   }
   if (!S.sinking && S.state !== 'enter' && b.jumpT <= 0 && pushOutRect(b, b.r * 0.8, S.x - 150, S.y - 45, S.x + 150, S.y + 65)) { b.spd *= 0.5; if (b.bumpT <= 0) { b.bumpT = 0.6; SFX.bump(); } }
   const C = S.cannon, cd = dist(b.x, b.y, C.x, C.y + 22), cr = 92 + b.r * 0.7;   // the cannon's little sandbar is solid
@@ -3435,10 +3589,10 @@ function pirateAttack(S) {
 }
 function updateDuckCannon(S, dt) {
   const C = S.cannon; C.recoil = Math.max(0, C.recoil - dt * 2.5);
-  if (C.state === 'idle' && S.charge >= S.per && S.state === 'sail' && !S.duckShot) { C.state = 'aim'; C.t = 0; say(C.x + 60, C.y - 70, 'Duck Cannon ready!', '#ffe14d', 30, 1.3); SFX.warn(); }
+  if (C.state === 'idle' && S.charge >= S.per && S.state === 'sail' && !S.duckShot) { C.state = 'aim'; C.t = 0; cannonReady(S); }
   else if (C.state === 'aim') {
     C.t += dt;
-    if (C.t > 1.05) {
+    if (C.t > CANNON_AIM) {
       C.state = 'idle'; C.recoil = 1; S.charge -= S.per;
       S.duckShot = { sx: C.x + 62, sy: C.y - 46, t: 0, dur: 1.2 };
       SFX.cannon(); SFX.quack(0.8); G.shake = Math.max(G.shake || 0, 8);
@@ -3596,7 +3750,7 @@ function resize() {
   // v1.8: when the whole board would come out tiny (upright phones, small phones), the close-up view takes over.
   const forced = small && (ch > cw * 1.15 || Math.min(ch / H, (cw - gl - gr) / W) < 0.33), follow = view === 'close' || forced, gutters = small && !follow && cw > ch;
   document.body.classList.toggle('gutters', gutters);
-  const s = follow ? (small ? Math.max(sFit, Math.min(0.62, (ch - 56) / 620, cw / 700)) : Math.min(sFit * 1.45, 1.25)) : gutters ? Math.min(ch / H, (cw - gl - gr) / W) : sFit;
+  const s = follow ? (small ? Math.max(sFit, Math.min(0.62, (ch - 56) / 620, cw / 800)) : Math.min(sFit * 1.45, 1.25)) : gutters ? Math.min(ch / H, (cw - gl - gr) / W) : sFit;
   const camX = gutters ? -(gl + (cw - gl - gr - W * s) / 2) / s : -(cw - W * s) / 2 / s;
   VIEW = { s, dpr, cw, ch, follow, forced, small, gutters, camX, camY: -(ch - H * s) / 2 / s };
   if (follow) updateCamera(0, true);
@@ -3955,7 +4109,7 @@ function render(t) {
   drawGlints(ctx, t);
   drawCurrentFx(ctx, t);
   if (G) G.lurkers.forEach(h => { if ((h.state === 'roam' || h.state === 'stalk') && !napping(h)) drawLurker(ctx, h, t); });
-  { const vx = VIEW.camX, vy = VIEW.camY, vw = cw / s; const sg = ctx.createLinearGradient(0, 0, 0, SHORE + 10); sg.addColorStop(0, THEME[WORLD.id].sand[0]); sg.addColorStop(1, THEME[WORLD.id].sand[1]); ctx.fillStyle = sg;   /* same shading as the board's own beach, so wide screens show no seam */ const top = Math.min(0, vy) - 20; if (vy < 0) ctx.fillRect(vx - 20, top, vw + 40, -top + 1); if (vx < 0) ctx.fillRect(vx - 20, top, -vx + 21, SHORE + 4 - top); if (vx + vw > W) ctx.fillRect(W - 1, top, vx + vw - W + 21, SHORE + 4 - top); }
+  drawShoreEdges(ctx, VIEW.camX, VIEW.camY, cw / s);
   if (STATIC) ctx.drawImage(STATIC, 0, 0, W, H);
   ctx.strokeStyle = WORLD.foam; ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.beginPath(); for (let x = Math.floor(VIEW.camX / 16) * 16 - 16; x <= VIEW.camX + cw / s + 16; x += 16) ctx.lineTo(x, SHORE + 8 + Math.sin(x * 0.018) * 7 + Math.sin(t * 1.6 + x * 0.01) * 3); ctx.stroke();
@@ -4002,14 +4156,15 @@ function render(t) {
   drawFxWorld(ctx, t); drawExtrasWorld(ctx, t);
   drawBoat(ctx, b, t);
   if (G.boss && G.boss.state === 'leap') drawBoss(ctx, G.boss, t);
-  G.lurkers.forEach(h => { if (napping(h)) drawNapper(ctx, h, t); else if (h.state === 'warn' || h.state === 'pop') drawLurker(ctx, h, t); });
+  G.lurkers.forEach(h => { if (napping(h)) drawNapper(ctx, h, t); else if (h.state === 'hunt' || h.state === 'carry') drawGrabber(ctx, h, t); else if (h.state === 'warn' || h.state === 'pop') drawLurker(ctx, h, t); });
   if (handAt && !G.won) drawHand(ctx, handAt.x, handAt.y, t);
   drawWeatherWorld(ctx, t);
   drawPrankFx(ctx, t);
   drawTexts(ctx);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawWeatherScreen(ctx, t); drawExtrasScreen(ctx, t); drawFxScreen(ctx, t);
-  if (VIEW.follow) drawEdgeArrows(ctx, t);
+  if (VIEW.follow) { drawEdgeArrows(ctx, t); drawMiniMap(ctx, t); }
+  drawHudExtras(ctx, t); drawGags(ctx);
   drawFlyers(ctx);
   drawJoystick(ctx, t);
 }
@@ -4149,7 +4304,7 @@ function drawFxScreen(c, t) {
   }
   if (G.flash > 0) { c.fillStyle = `rgba(${G.flashCol || '255,255,255'},${Math.min(0.85, G.flash)})`; c.fillRect(0, 0, cw, ch); }
   if (G.banner) {
-    const k = G.banner.t, pop = k < 0.2 ? 0.4 + k / 0.2 * 0.8 : k < 0.3 ? 1.2 - (k - 0.2) : 1.1, size = Math.min(cw * 0.1, 88) * pop;
+    const k = G.banner.t, pop = k < 0.2 ? 0.4 + k / 0.2 * 0.8 : k < 0.3 ? 1.2 - (k - 0.2) : 1.1, size = Math.min(cw * 0.1, 88, cw * 1.5 / G.banner.text.length) * (G.pirates ? 0.62 : 1) * pop;
     c.globalAlpha = k > 1.4 ? Math.max(0, (1.8 - k) / 0.4) : 1;
     c.font = `${Math.round(size)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     c.lineWidth = size * 0.16; c.strokeStyle = 'rgba(20,59,82,.9)'; c.strokeText(G.banner.text, cw / 2, ch * 0.38);
@@ -4642,10 +4797,10 @@ function drawBoss(c, B, t) {
   c.scale(sc * sx, sc * sy);
   if (B.dizzyT > 0) c.rotate(Math.sin(t * 6) * 0.12);
   const deep = artWater(B.kind); if (deep) c.translate(0, 38 - deep);
-  ART_BODY = lift > 0;
-  drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look); ART_BODY = false;
+  drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look);
   if (B.state === 'asleep') { const s = snotAt(B.kind); snotBubble(c, s[0], s[1], t, 4); }
   c.restore();
+  if (lift > 0) leapSpray(c, B, lift, deep ? 38 * sc * sy : 30 * sc * sy, sc * sx, t);
   if (B.state === 'tele' && B.kind !== 'walrus') for (let i = 0; i < 2; i++) { const k = (t * 1.5 + i * 0.5) % 1, sd = i ? 1 : -1; c.globalAlpha = 1 - k; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x + sd * (60 + k * 30), B.y - 90 - k * 50, 10 + k * 14, 0, 7); c.fill(); c.globalAlpha = 1; }
   if (B.dizzyT > 0) dizzyStars(c, B.x, B.y - 130, 44, t);
   if (B.state === 'asleep' || B.state === 'yawn' || B.zz > 0) {
@@ -5659,7 +5814,8 @@ function drawShip(c, S, t, mini) {
     c.fillStyle = 'rgba(20,59,82,.45)'; rr(c, S.x - w / 2, S.y + 84, w, 36, 18); c.fill();
     for (let i = 0; i < n; i++) { c.fillStyle = i < hp ? '#ff4d6d' : 'rgba(255,255,255,.45)'; drawHeartShape(c, S.x - (n - 1) * 18 + i * 36, S.y + 104 + Math.sin(t * 3 + i) * 2, 14); }
   }
-  if (S.sinking) {   // the crew rows away, shaking a fist
+  if (S.sinking && !mini) drawCrewEscape(c, S, t);
+  else if (S.sinking) {   // the crew rows away, shaking a fist
     const k = sink, rx = S.x + 40 + k * 150, ry = S.y + 120;
     drawGull(c, rx + 18, ry - 20, 0.75, t, { hat: true, patch: true, talk: true, flap: true });
     drawGull(c, rx - 22, ry - 14, 0.6, t + 2, { bandana: true });
@@ -5952,13 +6108,13 @@ function renderPlayers() {
   }
   show('scr-players');
 }
-function selectProfile(p, quiet) { PROFILE = migrateExtras(migratePowers(migrateProfile(p))); SAVE.current = p.id; persist(); backdrop(worldOf(p.level)); if (!quiet) { renderHome(); if (dailyReady()) showDaily(); setTimeout(checkStickers, 700); } }
+function selectProfile(p, quiet) { PROFILE = migrateExtras(migratePowers(migrateProfile(p))); SAVE.current = p.id; persist(); backdrop(worldOf(p.level)); if (!quiet) { renderHome(); setTimeout(checkStickers, 700); } }
 const totalStars = p => Object.values(p.best || {}).reduce((a, b) => a + b, 0);
 function renderHome() {
   const p = PROFILE;
   paintAvatarEl($('home-avatar'), p);
   $('home-name').textContent = p.name;
-  $('home-sub').textContent = `${MODES[p.mode].name} · ${p.ducks || 0} ducks rescued`;
+  $('home-sub').textContent = `${MODES[p.mode].name} · ${p.ducks || 0} duck${p.ducks === 1 ? '' : 's'}`;
   $('home-coins').textContent = p.coins; $('home-gems').textContent = p.gems;
   $('home-level').textContent = `${levelInWorld(p.level)}${isBossLevel(p.level) ? ' (Boss)' : ''}`;
   const wrap = $('home-worlds'); wrap.innerHTML = '';
@@ -6018,7 +6174,7 @@ function shopCard(o) {
   card.innerHTML = `<div class="up-top"><div class="up-ic" style="background:${o.col}">${icon(o.ic)}</div><div><h4>${o.name}</h4><p>${o.desc}</p></div></div>` + (o.max ? `<div class="pips">${pips}</div>` : '');
   return card;
 }
-const equip = id => { PROFILE.slots = [id, ...PROFILE.slots.filter(s => s !== id)].slice(0, maxSlots()); };
+const equip = id => { PROFILE.slots = [id, ...(PROFILE.mySlots || PROFILE.slots).filter(s => s !== id && PROFILE.abilities.includes(s))].slice(0, maxSlots()); PROFILE.mySlots = PROFILE.slots.slice(); };
 function renderShop(tab) {
   SHOP_TAB = tab || SHOP_TAB; walletLabels();
   const tabs = $('shop-tabs'); tabs.innerHTML = '';
@@ -6029,34 +6185,33 @@ function renderShop(tab) {
   const list = $('shop-list'), lo = $('shop-loadout'); list.innerHTML = ''; lo.hidden = SHOP_TAB !== 'powers';
   if (SHOP_TAB === 'boat') UPGRADES.forEach(u => {
     const lvl = upLevel(PROFILE, u.id), max = u.cost.length, card = shopCard({ ic: u.ic, col: u.col, name: u.name, desc: u.desc, lvl, max });
-    card.append(lvl >= max ? tagEl('Maxed out!') : priceBtn({ coins: u.cost[lvl] }, '', () => { PROFILE.up[u.id] = lvl + 1; }));
+    buyRow(card, lvl >= max ? tagEl('Max level') : priceBtn({ coins: u.cost[lvl] }, 'Upgrade', () => { PROFILE.up[u.id] = lvl + 1; }));
     list.append(card);
   });
   else if (SHOP_TAB === 'powers') {
-    lo.innerHTML = '<b>Your buttons</b>' + Array.from({ length: maxSlots() }, (_, i) => { const id = PROFILE.slots[i]; return id ? `<span class="slot" style="background:${ABILITIES[id].col}" title="${ABILITIES[id].name}">${icon(ABILITIES[id].ic)}</span>` : '<span class="slot empty"></span>'; }).join('') + '<small>Tap Equip to put a power on your first button.</small>';
+    const choose = picking();
+    if (choose && !PROFILE.mySlots) PROFILE.mySlots = PROFILE.slots.slice();
+    lo.innerHTML = choose ? '<b>Your buttons</b>' + Array.from({ length: maxSlots() }, (_, i) => { const id = PROFILE.slots[i]; return id ? `<span class="slot" style="background:${ABILITIES[id].col}" title="${ABILITIES[id].name}">${icon(ABILITIES[id].ic)}</span>` : '<span class="slot empty"></span>'; }).join('') + '<small>Tap Use to put a power on your first button.</small>'
+      : `<b>Surprise mix</b><small>Every level deals you ${maxSlots()} of the powers you own. ${canPick() ? '' : 'The Pick My Powers charm lets you choose.'}</small>`;
+    if (canPick()) { const tg = document.createElement('button'); tg.className = 'btn'; tg.textContent = choose ? 'Switch to surprise mix' : 'Choose my own'; tg.addEventListener('click', () => { PROFILE.pickOn = !choose; if (!choose) dealPowers(); persist(); SFX.click(); renderShop('powers'); }); lo.append(tg); }
     Object.entries(ABILITIES).forEach(([id, A]) => {
       const owned = PROFILE.abilities.includes(id), lvl = abLv(id), max = A.up.length;
       const card = shopCard({ ic: A.ic, col: A.col, name: A.name, desc: A.desc, lvl, max: owned ? max : 0, locked: !owned });
-      if (!owned) card.append(priceBtn(A.unlock, 'Unlock', () => { PROFILE.abilities.push(id); equip(id); }));
+      if (!owned) buyRow(card, priceBtn(A.unlock, 'Unlock', () => { PROFILE.abilities.push(id); PROFILE.newPower = id; if (choose) equip(id); }));
       else {
-        const row = document.createElement('div'); row.className = 'btn-row';
-        if (PROFILE.slots.includes(id)) row.append(tagEl('On a button'));
-        else { const eq = document.createElement('button'); eq.className = 'btn'; eq.textContent = 'Equip'; eq.addEventListener('click', () => { equip(id); persist(); SFX.click(); renderShop('powers'); }); row.append(eq); }
-        row.append(lvl >= max ? tagEl('Maxed out!') : priceBtn({ coins: A.up[lvl] }, '', () => { PROFILE.abLv[id] = lvl + 1; }));
-        card.append(row);
+        buyRow(card, choose ? useBtn(PROFILE.slots.includes(id), () => equip(id)) : tagEl('In the mix'), lvl >= max ? tagEl('Max level') : priceBtn({ coins: A.up[lvl] }, 'Upgrade', () => { PROFILE.abLv[id] = lvl + 1; }));
       }
       list.append(card);
     });
   } else if (SHOP_TAB === 'supers') Object.entries(SUPERS).forEach(([id, S2]) => {
     const owned = PROFILE.supers.includes(id), card = shopCard({ ic: S2.ic, col: S2.col, name: S2.name, desc: S2.desc, locked: !owned });
-    if (!owned) card.append(priceBtn({ gems: S2.cost }, 'Unlock', () => { PROFILE.supers.push(id); PROFILE.superSel = id; }));
-    else if (PROFILE.superSel === id) card.append(tagEl('Your SUPER'));
-    else { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Use this one'; b.addEventListener('click', () => { PROFILE.superSel = id; persist(); SFX.click(); renderShop('supers'); }); card.append(b); }
+    if (!owned) buyRow(card, priceBtn({ gems: S2.cost }, 'Unlock', () => { PROFILE.supers.push(id); PROFILE.superSel = id; }));
+    else buyRow(card, useBtn(PROFILE.superSel === id, () => { PROFILE.superSel = id; }));
     list.append(card);
   });
   else Object.entries(CHARMS).forEach(([id, C]) => {
     const lvl = charmLv(id), max = C.cost.length, card = shopCard({ ic: C.ic, col: C.col, name: C.name, desc: C.desc, lvl, max: max > 1 ? max : 0 });
-    card.append(lvl >= max ? tagEl(max > 1 ? 'Maxed out!' : 'Got it!') : priceBtn(C.cost[lvl], '', () => { PROFILE.charms[id] = lvl + 1; }));
+    buyRow(card, lvl >= max ? tagEl(max > 1 ? 'Max level' : 'Owned') : priceBtn(C.cost[lvl], lvl ? 'Upgrade' : 'Unlock', () => { PROFILE.charms[id] = lvl + 1; }));
     list.append(card);
   });
   show('scr-shop');
@@ -6144,9 +6299,7 @@ function startGame(L) {
   if (PROFILE.steer === 'stick' && L === 1) tip = 'Drag anywhere to steer. Wait at the dock for the duck, then bring it to the shore!';
   $('banner-sub').textContent = tip;
   bossCv.hidden = !G.isBoss; if (G.isBoss) creatureCanvas(bossCv, w.bossKind, 'mad', 1.25);
-  const dur = G.isBoss || TIPS[L] || newWorld ? 3.6 : 2.3;
-  bn.hidden = false; bn.style.animationDuration = dur + 's'; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show');
-  clearTimeout(startGame.tm); startGame.tm = setTimeout(() => { bn.hidden = true; }, dur * 1000);
+  bn.hidden = false;   // openIntro() fills in the rest and waits for a tap
   Music.play(G.isBoss ? 'boss' : w.song);
   try { if (navigator.wakeLock && !wakeLock) navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {}); } catch (e) {}
 }
@@ -6251,9 +6404,9 @@ let lastNow = performance.now(), CLOCK = 0;
 function frame(now) {
   requestAnimationFrame(frame); // schedule first so one bad frame can never freeze the game
   const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000)); lastNow = now; CLOCK += dt;
-  if (G && !G.paused) { let gdt = dt; if (G.slowT > 0) { G.slowT -= dt; gdt *= 0.3; } G.input = readInput(); updateGame(gdt); updateFx(gdt); updateFlyers(dt); } else if (!G) updateMenu(dt);
+  if (G && !G.paused) { let gdt = dt; if (G.slowT > 0) { G.slowT -= dt; gdt *= 0.3; } if (optOn('slow') && !mpConnected()) gdt *= 0.75; G.input = readInput(); updateGame(gdt); updateFx(gdt); updateFlyers(dt); } else if (!G) updateMenu(dt);
   updateCamera(dt);
-  if (G && REDUCED_MOTION) { G.shake = 0; G.flash = Math.min(G.flash || 0, 0.25); }
+  if (G && optOn('calm')) { G.shake = 0; G.flash = Math.min(G.flash || 0, 0.25); }
   if (G && TAP.id !== null && VIEW.follow && !G.paused && !G.won) setTapTarget(TAP.sx, TAP.sy); // keep a held finger's target under the finger while the view slides
   render(CLOCK);
   if (G && !$('hud').hidden) updateHud();
@@ -7391,8 +7544,9 @@ BONUS_GAMES.barnacle = {
     for (const ch of B.chunks) { c.globalAlpha = Math.min(1, (2.2 - ch.life) * 2); c.save(); c.translate(ch.x, ch.y); c.rotate(ch.rot); if (pic(c, 'barnacle', ch.weed ? 'weed' : 'small', 0, 0, ch.weed ? 34 : ch.r * 2.3)) { /* picture */ } else if (ch.weed) { c.strokeStyle = '#2f9a4a'; c.lineWidth = 5; c.beginPath(); c.moveTo(-14, 0); c.quadraticCurveTo(0, -10, 14, 0); c.stroke(); } else { c.fillStyle = '#e9e2cf'; c.strokeStyle = '#a89c80'; c.lineWidth = 2; c.beginPath(); c.moveTo(-ch.r, ch.r * 0.5); c.lineTo(0, -ch.r * 0.7); c.lineTo(ch.r, ch.r * 0.5); c.closePath(); c.fill(); c.stroke(); } c.restore(); c.globalAlpha = 1; }
     const D = B.duck, kick = D.st === 'kick', air = D.st !== 'idle';
     if (D.st === 'dash') { c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(D.x - D.face * (30 + i * 10), D.y - 20 + i * 16); c.lineTo(D.x - D.face * (90 + i * 20), D.y - 20 + i * 16); c.stroke(); } }
-    drawDuck(c, D.x, D.y, 2.6, D.face, t * 8, { air, walk: !air, mood: 'happy', rot: kick ? -0.55 : 0, flap: air ? 0.8 : 0, t });
-    drawHeadband(c, D.x, D.y, 2.6, D.face, t);
+    const band = !!(sheetPic('duckhats', 'ninja') && artEntry('duck', 'walk'));   // the picture sits right on the duck's head
+    drawDuck(c, D.x, D.y, 2.6, D.face, t * 8, { air, walk: !air, mood: 'happy', rot: kick ? -0.55 : 0, flap: air ? 0.8 : 0, t, acc: band ? 'ninja' : null });
+    if (!band) drawHeadband(c, D.x, D.y, 2.6, D.face, t);
     if (kick) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 7; c.beginPath(); c.arc(D.x + D.face * 40, D.y - 10, 44, -0.9, 0.9); c.stroke(); }
     if (B.phase === 'end' && B.perfect) {
       const k = Math.min(1, B.endT / 0.6); drawPeek(c, 'hippo', 1500, 600 - k * 20, t, 'surprised', { x: -1, y: 0 }, 0.95, k * 20);
@@ -7792,7 +7946,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.9.6', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.10.0', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -7958,7 +8112,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.9.6';
+const LOG_MAX = 500, APP_VER = '1.10.0';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
@@ -8017,7 +8171,7 @@ $('btn-stats-csv').addEventListener('click', () => {
    Connections go through PeerJS (free, no account); ?mptest uses a
    BroadcastChannel so two tabs can play each other for testing.
    ===================================================================== */
-const MP_VER = 1, MP_PREFIX = 'quackharbor-v1-', MP_SNAP_GAP = 0.05;
+const MP_VER = 2, MP_PREFIX = 'quackharbor-v1-', MP_SNAP_GAP = 0.05;
 let MP = null;
 
 /* ---------- transport ---------- */
@@ -8134,7 +8288,7 @@ function mpDropGuest() { if (!G) return; G.mpHost = false; if (MP) MP.seats = nu
 function mpDoAct(a) {
   if (a.a === 'jump') doJump();
   else if (a.a === 'super') useSuper();
-  else if (a.a === 'ab' && ABILITIES[a.id] && (PROFILE.slots || []).includes(a.id)) useAbility(a.id);
+  else if (a.a === 'ab' && ABILITIES[a.id] && (PROFILE.abilities || []).includes(a.id)) useAbility(a.id);
 }
 const _updateGameMP = updateGame;
 updateGame = function (dt) {
@@ -9193,6 +9347,782 @@ $('btn-album').addEventListener('click', () => { SFX.click(); ALBUM_BACK = 'stic
 $('home-trophies').addEventListener('click', () => { SFX.click(); ALBUM_BACK = 'home'; renderAlbum(); });
 $('home-trophies').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('home-trophies').click(); } });
 $('album-back').addEventListener('click', () => { SFX.click(); if (ALBUM_BACK === 'stickers') renderStickers(); else renderHome(); });
+/* =====================================================================
+   v1.10 PLAYTEST NOTES — ducks can run out, creatures carry them off,
+   Brainy the clever duck explains things, powers are dealt fresh every
+   level, bosses announce what they are about to do, and the pirate
+   finale shows what is going on.
+   ===================================================================== */
+const inCoop = () => !!(MP && MP.live && G && (G.mpHost || G.mpGuest || MP.role === 'guest'));
+const myBoat = () => !(MP && MP.inSim && MP.pass === 1);   // false while the host works out the friend's half of the frame
+const seenOnce = id => { if (!PROFILE) return true; PROFILE.seen = PROFILE.seen || {}; if (PROFILE.seen[id]) return true; PROFILE.seen[id] = 1; persist(); return false; };
+
+/* ---------- Brainy, the clever duck: glasses and a graduation cap ---------- */
+const _drawAccV110 = drawAcc;
+drawAcc = function (c, acc, bob, t) {
+  if (acc !== 'brainy') return _drawAccV110(c, acc, bob, t);
+  _drawAccV110(c, 'glasses', bob, t);
+  const y = -13 + bob; c.save(); c.translate(8, y - 9); c.rotate(-0.08); c.lineJoin = 'round'; c.lineWidth = 1.3; c.strokeStyle = '#1b2440';
+  c.fillStyle = '#2f3d6b'; c.beginPath(); c.moveTo(-8, -2); c.lineTo(8, -2); c.lineTo(7, 4); c.quadraticCurveTo(0, 7, -7, 4); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#4559a0'; c.beginPath(); c.moveTo(-15, -4); c.lineTo(0, -10); c.lineTo(15, -4); c.lineTo(0, 1.5); c.closePath(); c.fill(); c.stroke();
+  const sw = Math.sin((t || 0) * 3) * 1.5; c.strokeStyle = '#ffc531'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -4); c.lineTo(-11, -2.5); c.lineTo(-12 + sw, 5); c.stroke();
+  c.fillStyle = '#ffc531'; c.beginPath(); c.ellipse(-12 + sw, 6.5, 1.8, 2.6, 0, 0, 7); c.fill(); c.restore();
+};
+function drawBrainy(cv2, t, pose = 'wave') {
+  const c = cv2.getContext('2d'), k = cv2.height / 260; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv2.width, cv2.height); c.setTransform(k, 0, 0, k, cv2.width / 2, cv2.height * 0.72);
+  drawDuck(c, 0, 0, 4.1, 1, t * 5, { mood: 'happy', pose: artEntry('duck', pose) ? pose : null, acc: 'brainy', t });
+}
+/* pictures for tips, by name */
+const TIP_PIC = {
+  boat(c, t) { c.save(); c.translate(0, -10); c.rotate(-0.5 + Math.sin(t * 2) * 0.06); c.scale(1.7, 1.7); drawHull(c, curSkin(), t, false, PROFILE.decal); c.restore(); drawAvatar(c, 0, -14, 32, PROFILE, t); },
+  duck(c, t) { drawDuck(c, 0, 20, 3.4, 1, t * 7, { walk: true, mood: 'happy', t }); },
+  gold(c, t) { drawDuck(c, 0, 20, 3.4, 1, t * 7, { walk: true, gold: true, t }); },
+  grab(c, t) { drawPeek(c, 'hippo', 0, 70, t, 'smug', { x: 0, y: 0 }, 1.05, 10); drawDuck(c, 0, -42 + Math.sin(t * 9) * 3, 1.9, Math.sin(t * 5) > 0 ? 1 : -1, t * 9, { air: true, mood: 'panic', t }); },
+  creature(c, t) { drawPeek(c, 'gator', 0, 60, t, 'smug', { x: Math.sin(t), y: 0 }, 1.3, 10); },
+  prank(c, t) { drawDuck(c, 0, 20, 3.4, 1, t * 7, { walk: true, prank: true, t }); },
+  boss(c, t) { c.save(); c.translate(0, 20); c.scale(1.1, 1.1); drawCreature(c, 'hippo', 'mad', 0.6, t, true); c.restore(); },
+  pirates(c, t) { c.save(); c.translate(10, 60); c.scale(0.52, 0.52); drawShip(c, { x: 0, y: 0, hp: 3, hitT: 0, sinkT: 0, sinking: false, flashT: 0, talkT: 1 }, t, true); c.restore(); },
+};
+function drawTipPic(cv2, pic0, t) {
+  const f = TIP_PIC[pic0], ic = pic0 && pic0.ic;
+  if (!f && !ic) return drawBrainy(cv2, t);
+  const c = cv2.getContext('2d'), k = cv2.height / 220; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv2.width, cv2.height); c.setTransform(k, 0, 0, k, cv2.width / 2, cv2.height / 2);
+  if (f) { try { f(c, t); } catch (e) { drawBrainy(cv2, t); } return; }
+  c.fillStyle = pic0.col; c.beginPath(); c.arc(0, 0, 78 + Math.sin(t * 4) * 3, 0, 7); c.fill(); const img = iconImg(ic, '#ffffff'); if (img) c.drawImage(img, -46, -46, 92, 92);
+}
+
+/* ---------- reading aloud, for captains who can't read yet ---------- */
+const canSpeak = () => typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+function hush() { try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) { /* fine */ } }
+function speak(text) { if (!canSpeak()) return; try { hush(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.15; speechSynthesis.speak(u); } catch (e) { /* no voice here */ } }
+
+/* ---------- tips: the game waits until the tip is closed ---------- */
+const TIP_LIST = []; let TIP = null;
+function brainyTip(o) { TIP_LIST.push(o); nextTip(); }
+function tipOnce(id, title, text, pic0) {
+  if (!PROFILE || (G && G.mpGuest)) return;
+  if (seenOnce('tip_' + id)) return;
+  if (inCoop()) { toast(title, text, 'alert', '#3f8cff'); return; }   // two captains: nobody's game stops
+  brainyTip({ title, text, pic: pic0, game: true });
+}
+function nextTip() {
+  if (TIP || INTRO || !TIP_LIST.length) return;
+  TIP = TIP_LIST.shift();
+  if (TIP.game && (!G || G.won || G.over)) { TIP = null; return nextTip(); }
+  TIP.resume = !!(G && !G.paused && !CUR); if (TIP.resume) G.paused = true;
+  JOY.id = null; TAP.id = null;
+  $('tip-title').textContent = TIP.title; $('tip-text').textContent = TIP.text; $('tip-say').hidden = !canSpeak();
+  $('tip').hidden = false; SFX.quack(1.35); if (optOn('read')) speak(TIP.title + ' ' + TIP.text);
+  const me = TIP, t0 = performance.now(); me.at = t0; const loop = now => { if (TIP !== me) return; drawTipPic($('tip-cv'), me.pic, (now - t0) / 1000); requestAnimationFrame(loop); }; loop(t0);
+}
+function closeTip() {
+  if (!TIP || performance.now() - TIP.at < 350) return;   // a tap meant for the boat doesn't skip it
+  const T = TIP; TIP = null; $('tip').hidden = true; hush(); SFX.click();
+  if (T.resume && G) G.paused = false; if (T.then) T.then(); nextTip();
+}
+$('tip-ok').addEventListener('click', closeTip); $('tip-say').addEventListener('click', e => { e.stopPropagation(); if (TIP) speak(TIP.title + ' ' + TIP.text); });
+
+/* ---------- what each power is good for, in a few words ---------- */
+const POWER_HINT = {
+  turbo: 'Zoom! Ram creatures too', twirl: 'Spin creatures away', bubble: 'Bubbles trap creatures', horn: 'HONK! Ducks fly to you', magnet: 'Pulls in all the coins',
+  lullaby: 'Creatures fall asleep', freeze: 'Freezes everything but you', giant: 'Get huge and bonk!', beam: 'Beams your ducks home', decoy: 'Creatures chase a toy', helpers: 'Two boats help you',
+};
+/* ---------- a fresh mix of powers every level; choosing them yourself can be unlocked ---------- */
+const canPick = () => charmLv('pick') > 0, picking = () => canPick() && PROFILE.pickOn !== false;
+function dealPowers() {
+  const own = [...new Set(PROFILE.abilities.filter(id => ABILITIES[id]))], n = Math.min(maxSlots(), own.length);
+  if (picking()) {
+    const mine = (PROFILE.mySlots || PROFILE.slots).filter(id => own.includes(id));
+    PROFILE.slots = [...new Set([...mine, ...PROFILE.slots.filter(id => own.includes(id)), ...own])].slice(0, n); return;
+  }
+  const was = PROFILE.slots.slice().sort().join(); let got = null;
+  for (let k = 0; k < 8; k++) {
+    const bag = own.slice(); got = [];
+    if (PROFILE.newPower && bag.includes(PROFILE.newPower)) got.push(bag.splice(bag.indexOf(PROFILE.newPower), 1)[0]);   // just bought: try it right away
+    while (got.length < n) got.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+    if (got.slice().sort().join() !== was) break;
+  }
+  PROFILE.newPower = null; PROFILE.slots = got;
+}
+
+/* ---------- the level card: stays up until it is tapped ---------- */
+let INTRO = null;
+const chipHtml = (ic, text, cls = '') => `<span class="${cls}">${icon(ic)}${text}</span>`;
+function sideText(s) { return s.kind === 'bonk' ? `Bonus: bonk ${s.need} creature${s.need > 1 ? 's' : ''}` : 'Bonus: lose no ducks'; }
+function openIntro() {
+  if (!G) return;
+  const coop = inCoop(), bn = $('banner'), me = INTRO = { coop, at: performance.now(), L: G.L };
+  if (!coop) G.paused = true;
+  bn.classList.toggle('coop', coop); bn.hidden = false; bn.querySelector('.intro-card').scrollTop = 0;
+  const fill = () => {   // after everyone has had their say about the title and the tip
+    if (INTRO !== me || !G) return;
+    $('intro-brainy').hidden = !$('banner-boss').hidden;
+    const g = [chipHtml(G.isBoss ? 'crown' : 'duck', G.vs ? `First to ${G.P.goal}` : `Bring home ${G.P.goal}`)];
+    if (G.spares != null) g.push(chipHtml('ring', `${G.spares} spare duck${G.spares === 1 ? '' : 's'}`));
+    if (G.side) g.push(chipHtml('star', `${sideText(G.side)} +${G.side.coins}`, 'bonus'));
+    $('intro-goals').innerHTML = g.join('');
+    const ids = PROFILE.slots.slice(0, maxSlots());
+    $('intro-powers').innerHTML = `<h4>${picking() ? 'Your powers' : "Today's powers"}</h4>` + ids.map(id => { const A = ABILITIES[id]; return `<span class="pw"><span class="dot" style="background:${A.col}">${icon(A.ic)}</span><span>${A.name}<small>${POWER_HINT[id] || ''}</small></span></span>`; }).join('');
+    $('intro-say').hidden = !canSpeak() || coop; $('intro-go').hidden = coop;
+    if (optOn('read') && !coop) speak(introText());
+  };
+  queueMicrotask(fill);
+  const loop = now => { if (INTRO !== me) return; if (!$('intro-brainy').hidden) drawBrainy($('intro-brainy'), (now - me.at) / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  if (coop) setTimeout(() => { if (INTRO === me) closeIntro(); }, G.vs ? 3500 : 4500);
+}
+const introText = () => `${$('banner-title').textContent}. ${$('banner-sub').textContent} ${[...$('intro-goals').children].map(e => e.textContent).join('. ')}`;
+function closeIntro(quiet) {
+  if (!INTRO) return; const I0 = INTRO; INTRO = null; $('banner').hidden = true; hush();
+  if (quiet || !G) return;
+  if (!I0.coop) { G.paused = false; SFX.click(); if (I0.quiet) Music.play(G.pirates ? 'pirate' : G.isBoss ? 'boss' : G.world.song); }
+  nextTip();
+}
+$('banner').addEventListener('click', e => { if (!INTRO || INTRO.coop || e.target.closest('#intro-say') || performance.now() - INTRO.at < 500) return; closeIntro(); });
+$('intro-say').addEventListener('click', () => speak(introText()));
+addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (!TIP && !(INTRO && !INTRO.coop) && !TOUR) return;
+  if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; if (TIP) closeTip(); else if (TOUR) stepTour(e.key === 'Escape' ? 99 : 1); else closeIntro(); }
+}, true);
+const _startGameV110 = startGame;
+startGame = function (L) {
+  closeIntro(true); TIP_LIST.length = 0; GAGS.length = 0; if (TIP) { TIP = null; $('tip').hidden = true; }
+  if (PROFILE) dealPowers();
+  const r = _startGameV110(L); openIntro(); return r;
+};
+const _guestStartV110 = mpGuestStart;
+mpGuestStart = function (d) { closeIntro(true); GAGS.length = 0; if (TIP) { TIP = null; $('tip').hidden = true; } TIP_LIST.length = 0; _guestStartV110(d); if (G) { G.spares = null; G.side = null; } openIntro(); };
+const _leaveGameV110 = leaveGame;
+leaveGame = function () { document.body.classList.remove('cine'); closeIntro(true); TIP_LIST.length = 0; GAGS.length = 0; if (TIP) { TIP = null; $('tip').hidden = true; } return _leaveGameV110(); };
+const _pauseGameV110 = pauseGame;
+pauseGame = function () { if (INTRO && !INTRO.coop) { INTRO.quiet = true; return; } if (TIP) return; return _pauseGameV110(); };   // both already hold the game still
+Object.assign(TIPS, {
+  4: 'Creatures love ducks! If one swims off with a duck, bump it with your boat. It lets go!',
+  5: 'See the ring with a number, up top? Those are your spare ducks. Try not to run out!',
+  6: 'Bubbles on the water give you a power for free. Sail right into them!',
+  10: 'Got a swimming duck? Grab it before a creature does!',
+  12: 'Fill the SUPER button by catching ducks. Then press it for a big surprise!',
+  18: 'Watch for red Prank Ducks with a wind-up key. Catch one by mistake? JUMP to toss it at a creature!',
+});
+
+/* ---------- spare ducks: lose too many and the level starts over ---------- */
+const HARD_TWIST = { parade: 4, whirl: 4, snow: 4, icebergs: 4, aurora: 4, gumdrops: 3, fireflies: 3, stumps: 2, slippery: 2, goldglacier: 3, blizzard: 2, fog: 2, rain: 2, choco: 2 };   // extra spares where the ducks come thick and fast
+const _startLevelV110 = startLevel;
+startLevel = function (L) {
+  _startLevelV110(L);
+  const m = G.mode, big = G.isBoss || !!G.pirates, F = PROFILE && PROFILE.fails, again = F && F.L === G.L && F.pir === !!G.pirates ? F.n : 0;
+  G.ducksLost = 0; G.why = null; G.bonked = 0; G.alert = null;
+  G.spares = m === 'little' ? null : Math.round(m === 'grown' ? 3 + G.P.goal * 0.4 : 4 + G.P.goal * 0.35) + (big ? 4 : 0) + (HARD_TWIST[G.twist] || 0) + Math.min(4, again > 1 ? (again - 1) * 2 : 0);   // stuck? a few more each try
+  G.grabs = L >= 4 && !big && G.lurkers.length > 0;
+  G.side = null;
+  if (!big && L >= 4 && !G.replay) {
+    const coins = 15 + Math.min(15, Math.floor(rewardL(L) / 2));
+    if (G.grabs && (L % 2 === 0 || m === 'little')) G.side = { kind: 'bonk', need: m === 'little' ? 1 : m === 'big' ? 2 : 3, coins, done: false };
+    else if (m !== 'little') G.side = { kind: 'safe', need: 0, coins, done: false };
+  }
+};
+const _setupV110 = mpSetupHostLevel;
+mpSetupHostLevel = function () { _setupV110(); if (G.vs) { G.spares = null; G.side = null; } else if (G.spares != null) G.spares += 2; };
+function duckLost(d, how) {
+  if (!G || G.won || G.over || G.mpGuest) return;
+  G.ducksLost = (G.ducksLost || 0) + 1; G.lostAt = G.t; SFX.duckGone();   // never two in a blink
+  say(clamp(d.x, 120, W - 120), d.y - 50, how === 'taken' ? 'It took the duck!' : 'Swam away!', '#ffd6d0', 30, 1.6);
+  if (G.spares == null) return;
+  G.spares--;
+  if (G.spares < 0) { G.spares = 0; G.over = true; G.endT = 0; G.why = 'ducks'; return; }
+  if (G.spares === 0) say(G.boat.x, G.boat.y - 110, 'No spare ducks left!', '#ffb3a8', 34, 2);
+  tipOnce('spares', 'Oh no, a duck got away!', `The number next to the ring is your spare ducks. You have ${G.spares} left. Run out and the level starts over, so scoop up swimming ducks fast!`, { ic: 'ring', col: '#ff6a55' });
+}
+const _hudV110 = updateHud;
+updateHud = function () {
+  _hudV110(); document.body.classList.toggle('cine', !!(G.pirates && G.pirates.sinking && !G.won && !CUR)); const el = $('hud-spares'), on = G.spares != null, k = on ? String(G.spares) : '';
+  if (el.dataset.k === k && el.hidden !== on) return;
+  el.dataset.k = k; el.hidden = !on; el.parentNode.classList.toggle('has-spares', on); if (!on) return;
+  el.querySelector('b').textContent = k; el.classList.toggle('none', G.spares === 0);
+};
+const LOSE_TIPS = ['Grab the ducks in the water first. The ones on the dock can wait a moment.', 'Bump into a creature that has a duck. It lets go!', 'A full boat is slow to help. Drop your ducks off often.', 'Ducks hop in when their yellow ring runs out. Wait by the dock and catch them.'];
+const _showLoseV110 = showLose;
+showLose = function () {
+  if (G && G.mpHost && MP && MP.inSim) return _showLoseV110();
+  if (G && PROFILE && !G.mpGuest) { const F = PROFILE.fails, pir = !!G.pirates; PROFILE.fails = { L: G.L, pir, n: (F && F.L === G.L && F.pir === pir ? F.n : 0) + 1 }; }
+  _showLoseV110(); if (!G) return;
+  const out = G.why === 'ducks'; $('scr-lose').querySelector('h2').textContent = out ? 'Out of ducks!' : 'Splash!';
+  if (out) $('lose-text').textContent = `Too many ducks got away. Brainy says: ${pick(LOSE_TIPS)}`;
+};
+const _showWinV110 = showWin;
+showWin = function () {
+  const r = _showWinV110(); if (!G || CUR !== 'scr-win' || G._won110 || !PROFILE) return r;
+  G._won110 = true; PROFILE.fails = null;
+  const s = G.side; if (s && s.kind === 'safe') s.done = !G.ducksLost;
+  if (s && s.done) { PROFILE.coins += s.coins; PROFILE.stats.coins += s.coins; $('win-rewards').insertAdjacentHTML('beforeend', `<div class="reward"><span>${s.kind === 'bonk' ? 'Creatures bonked' : 'Every duck safe'}</span><span>+${s.coins}${icon('coin')}</span></div>`); }
+  persist(); return r;
+};
+
+/* ---------- creatures go after ducks in the water ---------- */
+const GRAB_WORD = ['Mine!', 'Yoink!', 'Snack? Friend!', 'Gotcha!'];
+function creatureGrab(h, dt, move) {
+  const P = G.P, b = G.boat, little = G.mode === 'little', grown = G.mode === 'grown';
+  if (h.state === 'roam') {
+    if (!G.grabs || G.won || G.over) return false;
+    h.huntCd = (h.huntCd === undefined ? rand(2, 6) : h.huntCd) - dt;
+    if (h.huntCd > 0 || G.decoy || G.lurkers.some(o => o !== h && (o.state === 'hunt' || o.state === 'carry'))) return false;
+    let best = null, bd = 950;
+    for (const d of G.ducks) if (d.state === 'swim' && !d.prank && d.t > 0.8) { const q = dist(h.x, h.y, d.x, d.y); if (q < bd) { bd = q; best = d; } }
+    if (!best) return false;
+    h.state = 'hunt'; h.t = 0; h._d = best; h.dx = best.x; h.dy = best.y; SFX.hunt(); say(best.x, best.y - 62, 'Look out!', '#ffb3a8', 28, 1.3);
+    tipOnce('hunt', 'Uh oh! It wants your duck!', 'That creature is swimming to a duck. Grab the duck first, or bump the creature to shoo it away!', 'creature');
+    return true;
+  }
+  if (h.state !== 'hunt' && h.state !== 'carry') return false;
+  const rest = () => { h.state = 'roam'; h.t = 0; h._d = null; h.huntCd = little ? rand(12, 18) : grown ? rand(5, 9) : rand(8, 13); h.cd = Math.max(h.cd || 0, 2); };
+  if (G.won || G.over) { h.duck = null; rest(); return true; }
+  if (b.hitT <= 0 && dist(b.x, b.y, h.x, h.y) < b.r + 44) { bonkCreature(h); return true; }
+  if (h.state === 'hunt') {
+    const d = h._d;
+    if (!d || d.state !== 'swim' || h.t > 9) { say(h.x, h.y - 60, 'Aww!', '#fff', 26); rest(); return true; }
+    d.t = Math.min(d.t, (P.swimTime || 8) - 1.5);   // it stays afloat while there is still a rescue to make
+    h.dx = d.x; h.dy = d.y;
+    if (move(d.x, d.y, Math.max(little ? 70 : 120, P.lurkSpeed * (little ? 0.8 : 0.9))) < 30) {
+      d.state = 'gone'; h.duck = { gold: !!d.gold, pers: d.pers, seed: d.seed || 0, size: d.size || 1 }; h.state = 'carry'; h.t = 0; h.carryT = little ? 9 : grown ? 5.5 : 7.5; h.helpT = 0.8;
+      const p = waterPoint(60, b, 420); h.tx = p.x; h.ty = p.y; h.leg = 0;
+      SFX.grab(); say(h.x, h.y - 96, pick(GRAB_WORD), '#fff', 32); burst(h.x, h.y, 14, { col: ['#fff', '#bdf3ff'], min: 60, max: 180 });
+      tipOnce('carry', 'It took a duck!', 'Sail right into that creature. BONK! It gets dizzy and lets the duck go.', 'grab');
+    }
+  } else {
+    h.leg += dt;
+    if (move(h.tx, h.ty, Math.min(135, P.lurkSpeed * 0.6)) < 12 || h.leg > 4) { const p = waterPoint(60, b, 380); h.tx = p.x; h.ty = p.y; h.leg = 0; }
+    h.helpT -= dt; if (h.helpT <= 0) { h.helpT = 1.5; SFX.help(); }
+    if (h.t > h.carryT) {
+      if (little) { dropDuck(h); say(h.x, h.y - 80, 'Just playing!', '#fff', 28); }   // little captains never lose one
+      else { ring(h.x, h.y, 'rgba(255,255,255,.9)', 0.7, 80); burst(h.x, h.y, 14, { col: '#fff' }); h.duck = null; duckLost({ x: h.x, y: h.y }, 'taken'); }
+      rest(); return true;
+    }
+  }
+  collideWorld(h, 26); if (h.y < SHORE + 60) h.y = SHORE + 60;
+  return true;
+}
+function dropDuck(h) {
+  const D = h.duck; if (!D) return; h.duck = null; const a = rand(0, 7);
+  G.ducks.push({ isl: 0, state: 'swim', x: h.x, y: h.y, vx: Math.cos(a) * 70, vy: Math.sin(a) * 70, t: 0, face: 1, gold: D.gold, pers: D.pers, seed: D.seed, size: D.size, ph: 0 }); SFX.quack(1.5);
+}
+function bonkCreature(h) {
+  const had = !!h.duck; stunLurker(h, 'dizzyT', 3.6, G.boat);
+  SFX.bonk(); G.shake = Math.max(G.shake, 6); say(h.x, h.y - 60, 'BONK!', '#ffe14d', 42); if (had) say(G.boat.x, G.boat.y - 90, 'Duck saved!', '#3fc46a', 32, 1.5);
+  addCoins(h.x, h.y, 5); if (Math.random() < 0.3) gag('splat', { kind: h.kind });
+}
+const _stunV110 = stunLurker;
+stunLurker = function (h, kind, time, from) {
+  const busy = h.state === 'hunt' || h.state === 'carry', awake = !napping(h);
+  if (h.duck) dropDuck(h);
+  if (busy) { h._d = null; h.huntCd = rand(9, 14); }
+  _stunV110(h, kind, time > 0.5 && kind !== 'sleepT' ? time * 1.7 : time, from);   // bonked creatures stay out of the way for longer
+  if (awake && time > 0.5 && kind !== 'sleepT' && !G.won) {
+    G.bonked = (G.bonked || 0) + 1; const s = G.side;
+    if (s && s.kind === 'bonk' && !s.done && G.bonked >= s.need) { s.done = true; SFX.saved(); say(G.boat.x, G.boat.y - 130, 'Bonus done!', '#ffc531', 38, 1.8); }
+  }
+};
+/* turbo rams any creature that has its head up */
+const _updateLurkersV110 = updateLurkers;
+updateLurkers = function (dt) {
+  _updateLurkersV110(dt); const b = G.boat; if (!(b.turboT > 0) || b.hitT > 0 || G.won) return;
+  for (const h of G.lurkers) if (!napping(h) && h.state !== 'hunt' && h.state !== 'carry') { const p = lurkerSpot(h); if (h.state !== 'pop' && dist(b.x, b.y, p.x, p.y) < b.r + 30) bonkCreature(h); }
+};
+function drawGrabber(c, h, t) {
+  if (h.state === 'hunt') {
+    drawLurker(c, { ...h, state: 'stalk' }, t);
+    const k = 0.5 + 0.5 * Math.sin(t * 9);
+    c.strokeStyle = `rgba(255,90,78,${0.55 + 0.35 * k})`; c.lineWidth = 4; c.setLineDash([4, 14]); c.lineCap = 'round'; c.lineDashOffset = -t * 60; c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(h.dx, h.dy); c.stroke(); c.setLineDash([]);
+    c.lineWidth = 5; c.beginPath(); c.arc(h.dx, h.dy - 6, 34 + k * 5, 0, 7); c.stroke();
+    c.fillStyle = '#ff5a4e'; c.beginPath(); c.arc(h.dx, h.dy - 62, 17, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = `27px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('!', h.dx, h.dy - 60);
+    return;
+  }
+  const D = h.duck || {}, left = clamp(1 - h.t / (h.carryT || 7), 0, 1), y = h.y + 4, wob = Math.sin(t * 13) * 0.16;
+  drawPeek(c, h.kind, h.x, y, t, 'smug', { x: h.tx > h.x ? 1 : -1, y: 0 }, 0.8, 16);
+  drawDuck(c, h.x, y - 76 + Math.sin(t * 8) * 3, 0.95 * (D.size || 1), Math.sin(t * 6) > 0 ? 1 : -1, t * 14, { air: true, mood: 'panic', gold: D.gold, acc: D.pers && PERS[D.pers] ? PERS[D.pers].acc : null, rot: wob, t });
+  const px = h.x, py = y - 128, r = 19;   // the clock: how long until it dives with the duck
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); c.fillStyle = left > 0.35 ? '#ffb000' : '#ff5a4e'; c.beginPath(); c.moveTo(px, py); c.arc(px, py, r - 3, -Math.PI / 2, -Math.PI / 2 + left * Math.PI * 2); c.closePath(); c.fill();
+  c.font = `24px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 6; c.strokeStyle = 'rgba(20,59,82,.9)'; c.strokeText('HELP!', px + 26, py + Math.sin(t * 9) * 3); c.fillStyle = '#ffe14d'; c.fillText('HELP!', px + 26, py + Math.sin(t * 9) * 3);
+}
+
+/* ---------- prank ducks can be put to good use: toss them at a troublemaker ---------- */
+function aimPrank(f) {
+  let best = null, bd = 560;
+  for (const h of G.lurkers) if (!napping(h)) { const p = lurkerSpot(h), d = dist(f.x, f.y, p.x, p.y); if (d < bd) { bd = d; best = p; } }
+  if (G.boss && !['asleep', 'intro'].includes(G.boss.state)) { const d = dist(f.x, f.y, G.boss.x, G.boss.y); if (d < 700) best = G.boss; }
+  if (!best) return f;
+  const T = 0.788; f.vx = (best.x - f.x) / T; f.vy = (best.y - f.y) / T; f.aimed = true; return f;
+}
+function prankLands(f) {
+  SFX.kaboom(); G.shake = Math.max(G.shake, 10); G.booms.push({ x: f.x, y: f.y, t: 0.25 });
+  burst(f.x, f.y, 24, { col: ['#ff5a4e', '#ffc531', '#fff', '#8a8a94'], min: 90, max: 320, size: [4, 9] });
+  let hit = false;
+  for (const h of G.lurkers) { const p = lurkerSpot(h); if (!napping(h) && dist(f.x, f.y, p.x, p.y) < 150) { stunLurker(h, 'dizzyT', 4.5); hit = h.kind; } }
+  if (G.boss && dist(f.x, f.y, G.boss.x, G.boss.y) < 170) { bossDizzy(3.2); hit = G.boss.kind; }
+  if (hit) { say(f.x, f.y - 90, 'Pranked!', '#ffe14d', 40, 1.5); addCoins(f.x, f.y, 6); if (Math.random() < 0.5) gag('splat', { kind: hit }); }
+}
+const _prankSpawnedV110 = prankSpawned;
+prankSpawned = function (d) {
+  _prankSpawnedV110(d);
+  if (G.mode === 'little') tipOnce('prank', 'A Prank Duck!', 'See the wind-up key on its back? It is a silly toy. If you catch it, it goes POP!', 'prank');
+  else tipOnce('prank', 'Watch out, a Prank Duck!', 'It is red, it ticks, and it has a wind-up key. Leave it on the dock! Caught one? JUMP to toss it out. It flies at the nearest creature and makes it dizzy!', 'prank');
+};
+const _levelParamsV110 = levelParams;
+levelParams = function (L, mode) { const P = _levelParamsV110(L, mode); if (isBossLevel(L) && L >= 24 && mode !== 'little') P.prankChance = 0.12; return P; };   // something to throw at the later bosses
+
+/* ---------- bosses say what is coming, in sound and in words ---------- */
+const ALERTS = {
+  hippo: ['teleHippo', 'BELLY FLOP!', 'Sail out of the circle'], gator: ['teleGator', 'CHARGE!', 'Get out of the lane'], octo: ['teleOcto', 'TENTACLES!', 'Stay out of the circles'],
+  walrus: ['teleWalrus', 'BIG SNEEZE!', 'Get ready to JUMP'], rain: ['teleRain', 'LOOK UP!', 'Dodge the shadows'],
+};
+const _bossAttackV110 = bossAttack;
+bossAttack = function (B) {
+  if (B.cameo) { if (B.left <= 0) { cameoLeaves(B); return; } B.left--; }
+  _bossAttackV110(B);
+  const k = B.state === 'barrage' ? 'rain' : B.state === 'tele' ? B.kind : null; if (!k) return;
+  const A = ALERTS[k]; SFX[A[0]](); G.alert = { a: A[1], b: A[2], t: 0, life: 1.9 }; B.beat = 0; buzz(40);
+};
+function bossBeats(dt) {
+  if (G.alert) { G.alert.t += dt; if (G.alert.t > G.alert.life) G.alert = null; }
+  const B = G.boss; if (!B || G.won) return;
+  if (B.state === 'tele') { const n = Math.floor(clamp(B.t / G.P.bossTele, 0, 0.99) * 4); if (n > (B.beat || 0)) { B.beat = n; SFX.count(n); } }   // tick, tick, TICK: the hit lands after the third
+  if (B.state === 'sneeze' && !B.hitDone && !B.hopDone) {
+    const d = dist(G.boat.x, G.boat.y, B.x, B.y) - B.ring, near = d > 0 && d < G.P.ringSpeed * 0.42;
+    if (near && !B.jumpCue) { B.jumpCue = true; SFX.jumpNow(); G.alert = { a: 'JUMP NOW!', b: '', t: 0, life: 0.8 }; }
+  } else if (B.state !== 'sneeze') B.jumpCue = false;
+}
+const _dangerV110 = dangerCircle;
+dangerCircle = function (c, x, y, r, k, t) {
+  _dangerV110(c, x, y, r, k, t); if (!optOn('bold')) return;   // Settings: bold danger zones
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.strokeStyle = 'rgba(20,20,40,.55)'; c.lineWidth = 12; c.beginPath(); for (let i = -r * 2; i < r * 2; i += 34) { c.moveTo(x + i, y - r); c.lineTo(x + i + r * 2, y + r); } c.stroke(); c.restore();
+  c.strokeStyle = '#141428'; c.lineWidth = 12; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.stroke(); c.strokeStyle = '#ffe14d'; c.lineWidth = 6; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.stroke();
+};
+/* a leaping boss brings the sea along, so its flat bottom edge never shows */
+function leapSpray(c, B, lift, waist, sx, t) {
+  const y = B.y - lift + waist, w = 62 * sx, foot = B.y + 34, g = c.createLinearGradient(0, y - 6, 0, foot);
+  g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.35, 'rgba(200,240,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,.12)');
+  if (foot > y) { c.fillStyle = g; c.beginPath(); c.moveTo(B.x - w, y - 4); c.quadraticCurveTo(B.x - w * 0.55, (y + foot) / 2, B.x - w * 0.95, foot); c.quadraticCurveTo(B.x, foot + 18, B.x + w * 0.95, foot); c.quadraticCurveTo(B.x + w * 0.55, (y + foot) / 2, B.x + w, y - 4); c.closePath(); c.fill(); }
+  c.fillStyle = '#fff'; for (let i = 0; i <= 8; i++) { const k = i / 4 - 1; c.beginPath(); c.arc(B.x + k * w, y + Math.sqrt(Math.max(0, 1 - k * k)) * 12 - 2 + Math.sin(t * 22 + i * 1.9) * 3, 15 + (i % 3) * 4, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(190,236,255,.95)'; for (let i = 0; i < 7; i++) { const k = (t * 2.2 + i * 0.29) % 1; c.beginPath(); c.arc(B.x + (i / 3 - 1) * w * 1.15, y + 10 + k * Math.max(20, foot - y), 6 * (1 - k * 0.5), 0, 7); c.fill(); }
+}
+
+/* ---------- silly things hitting the screen ---------- */
+const GAGS = [];
+function gag(type, o = {}) {
+  if (!G || G.mpGuest || !myBoat() || G.mode === 'little' && type === 'wet' || !optOn('gags') || optOn('calm') || GAGS.length || (G.boss && ['tele', 'leap', 'charge', 'sneeze', 'slam', 'barrage'].includes(G.boss.state) && type !== 'splat')) return;   // never hide a boss attack
+  const p = toScreen(G.boat.x, G.boat.y), left = p.x > VIEW.cw / 2;   // on the side away from the boat
+  GAGS.push({ type, t: 0, x: VIEW.cw * (left ? rand(0.24, 0.34) : rand(0.6, 0.72)), y: VIEW.ch * rand(0.38, 0.5), seed: randi(1, 9999), life: { crack: 2.8, splat: 2.6, wet: G.mode === 'grown' ? 2.4 : 1.8 }[type], done: 0, ...o });
+}
+function updateGags(dt) {
+  for (const g of GAGS) {
+    g.t += dt;
+    if (g.type !== 'wet') { if (!g.done && g.t > 0.22) { g.done = 1; (g.type === 'crack' ? SFX.glass : SFX.splat)(); } if (g.done === 1 && g.t > 1) { g.done = 2; SFX.squeegee(); } }
+  }
+  for (let i = GAGS.length - 1; i >= 0; i--) if (GAGS[i].t > GAGS[i].life) GAGS.splice(i, 1);
+}
+const WET_COL = { harbor: ['#d9f5ff', '#8fdcf5'], swamp: ['#c6e87a', '#86b53a'], candy: ['#ffc0e0', '#ff7ac0'], frosty: ['#ffffff', '#cfeaff'] };
+function drawGags(c) {
+  if (!G) return;
+  for (const g of GAGS) {
+    const { cw, ch } = VIEW, m = Math.min(cw, ch), rng = mulberry(g.seed), out = clamp((g.life - g.t) / 0.45, 0, 1), k = Math.min(1, g.t / 0.22), fall = Math.max(0, g.t - 1), slide = fall * fall * ch * 0.34;
+    c.save();
+    if (g.type === 'wet') {
+      const cols = WET_COL[G.world.id] || WET_COL.harbor;
+      for (let i = 0; i < 11; i++) {
+        const x = rng() * cw, y0 = rng() * ch * 0.7, r = m * (0.035 + rng() * (G.mode === 'grown' ? 0.085 : 0.055)), run = Math.max(0, g.t - 0.3 - rng() * 0.4) * ch * (0.12 + rng() * 0.2);
+        c.globalAlpha = 0.72 * out * Math.min(1, g.t * 8); c.fillStyle = cols[1]; c.beginPath(); c.ellipse(x, y0 + run, r, r * 1.18, 0, 0, 7); c.fill(); c.fillRect(x - r * 0.28, y0, r * 0.56, run);
+        c.fillStyle = cols[0]; c.beginPath(); c.ellipse(x - r * 0.25, y0 + run - r * 0.35, r * 0.4, r * 0.3, -0.5, 0, 7); c.fill();
+      }
+    } else if (g.type === 'crack') {
+      if (g.t > 0.22) {
+        const R = m * 0.42; c.globalAlpha = out; c.lineJoin = 'round'; c.lineCap = 'round';
+        const lines = []; for (let i = 0; i < 11; i++) { let a = i / 11 * Math.PI * 2 + rng() * 0.4, x = 0, y = 0; const pts = [[0, 0]], len = R * (0.5 + rng() * 0.6); for (let s = 0; s < 4; s++) { a += (rng() - 0.5) * 0.7; x += Math.cos(a) * len / 4; y += Math.sin(a) * len / 4; pts.push([x, y]); } lines.push(pts); }
+        c.translate(g.x, g.y);
+        for (const [col, w, o] of [['rgba(20,50,80,.4)', 5, 2], ['rgba(255,255,255,.95)', 2.5, 0]]) {
+          c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (const p of lines) { c.moveTo(o, o); p.forEach(q => c.lineTo(q[0] + o, q[1] + o)); }
+          for (const s of [2, 3]) lines.forEach((p, i) => { const q = lines[(i + 1) % lines.length]; if ((i + s) % 3) { c.moveTo(p[s - 1][0] + o, p[s - 1][1] + o); c.lineTo(q[s - 1][0] + o, q[s - 1][1] + o); } }); c.stroke();
+        }
+        c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.arc(0, 0, m * 0.07, 0, 7); c.fill(); c.translate(-g.x, -g.y);
+      }
+      c.globalAlpha = out; c.translate(g.x, g.y + slide); c.rotate(g.t < 0.22 ? g.t * 26 : 0.5 + fall * 0.35); const s = m / 420 * (0.6 + 3 * k); c.scale(s * (g.done ? 1.12 : 1), s * (g.done ? 0.9 : 1));
+      drawDuck(c, 0, 0, 1, 1, 0, { prank: true, air: true, pose: 'broken', t: g.t });
+    } else {
+      c.globalAlpha = out; c.translate(g.x, g.y + slide);
+      const s = m / 330 * (0.25 + 1.0 * k), sq = g.t > 0.22 ? 1 + 0.16 * Math.exp(-(g.t - 0.22) * 5) * Math.cos((g.t - 0.22) * 22) : 1;
+      if (g.t > 0.22) { c.fillStyle = 'rgba(214,244,255,.8)'; c.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI * 2, r = m * (i % 2 ? 0.27 : 0.33 + rng() * 0.07); c.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.95); } c.fill(); }
+      c.rotate(-0.12); c.save(); c.scale(s * sq * 1.12, s / sq * 0.95); c.translate(0, 18);
+      if (g.kind === 'squawk') drawGull(c, 0, 10, 2.6, g.t, { hat: true, patch: true, flap: true, talk: true }); else drawCreature(c, g.kind || 'hippo', g.t > 0.8 ? 'dizzy' : 'surprised', 0.6, g.t, false, null);
+      if (g.kind !== 'squawk') { c.fillStyle = '#e9faff'; for (let i = -4; i <= 4; i++) { c.beginPath(); c.arc(i * 15, 40 - Math.abs(i) * 1.5, 11 + (i & 1) * 4, 0, 7); c.fill(); } }   // hide the flat edge in splash
+      c.restore();
+      if (g.t > 0.22 && g.t < 1.3) { c.font = `${Math.round(m * 0.13)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = m * 0.022; c.strokeStyle = '#c0392b'; c.strokeText(g.word || 'SPLAT!', 0, -m * 0.3); c.fillStyle = '#ffe14d'; c.fillText(g.word || 'SPLAT!', 0, -m * 0.3); }
+    }
+    c.restore();
+  }
+}
+const _hitBoatV110 = hitBoat;
+hitBoat = function () { const l0 = G.lost; _hitBoatV110(); if (G.lost > l0 && !G.over) gag('wet'); };
+
+/* ---------- seeing the whole harbor when the view is close up ---------- */
+function drawShoreEdges(c, vx, vy, vw) {
+  const T = THEME[WORLD.id], g = c.createLinearGradient(0, 0, 0, SHORE + 10); g.addColorStop(0, T.sand[0]); g.addColorStop(1, T.sand[1]);
+  if (vy < 0) { c.fillStyle = g; c.fillRect(vx - 20, vy - 20, vw + 40, -vy + 21); }
+  const side = (x0, x1) => {   // the same layers as the board's own beach, so there is no seam
+    const path = o => { c.beginPath(); c.moveTo(x0, -1); c.lineTo(x1, -1); for (let x = x1; x > x0; x -= 20) c.lineTo(x, SHORE + o + Math.sin(x * 0.018) * 7); c.lineTo(x0, SHORE + o + Math.sin(x0 * 0.018) * 7); c.closePath(); };
+    c.fillStyle = 'rgba(8,60,90,.18)'; path(12); c.fill(); c.fillStyle = T.wet; path(4); c.fill(); c.fillStyle = g; path(-2); c.fill();
+    c.strokeStyle = T.line; c.lineWidth = 3; c.beginPath(); for (let x = x0; x < x1; x += 20) c.lineTo(x, SHORE + 4 + Math.sin(x * 0.018) * 7); c.lineTo(x1, SHORE + 4 + Math.sin(x1 * 0.018) * 7); c.stroke();
+  };
+  if (vx < 0) side(vx - 20, 1); if (vx + vw > W) side(W - 1, vx + vw + 20);
+}
+let HUD_BOX = { t: -9, l: 60, r: 60 };
+function hudBottom(which) {
+  const now = performance.now(); if (now - HUD_BOX.t > 400) { const s = document.querySelectorAll('#hud .hud-side'); HUD_BOX = { t: now, l: s[0] ? s[0].getBoundingClientRect().bottom : 60, r: s[1] ? s[1].getBoundingClientRect().bottom : 60 }; }
+  return which === 'l' ? HUD_BOX.l : Math.max(HUD_BOX.l, HUD_BOX.r);
+}
+/* every duck off the screen gets a marker, from the first knock on the door */
+drawEdgeArrows = function (c, t) {
+  const R = clearRect(), m = 30, list = [];
+  for (const d of G.ducks) {
+    if (d.prank || d.state === 'fly' || d.state === 'gone') continue;
+    const at = d.state === 'swim' ? d : ISLANDS[d.isl].L, hot = ['teeter', 'hop', 'swim'].includes(d.state), soon = d.state === 'walk' && nearDock(d);
+    list.push({ x: at.x, y: at.y, col: hot ? '#ff5a4e' : soon ? '#ffc531' : '#ffffff', s: hot ? 1 : soon ? 0.9 : 0.66, draw: () => drawDuck(c, 0, 6, 0.75, 1, t * 8, d.state === 'swim' ? { swim: true, gold: d.gold, t } : { air: true, gold: d.gold, t }) });
+  }
+  for (const h of G.lurkers) if (h.state === 'carry') list.push({ x: h.x, y: h.y, col: '#ff5a4e', s: 1.15, draw: () => { drawPeek(c, h.kind, 0, 15, t, 'smug', { x: 0, y: 0 }, 0.3, 14); } });
+  const B = G.boss; if (B && B.state !== 'asleep') list.push({ x: B.x, y: B.y, col: B.state === 'idle' || B.state === 'yawn' || B.state === 'intro' ? '#a66bff' : '#ff5a4e', s: 1.25, draw: () => { drawPeek(c, B.kind, 0, 15, t, 'mad', { x: 0, y: 0 }, 0.3, 14); } });
+  if (G.pirates && !G.pirates.sinking) list.push({ x: G.pirates.x, y: G.pirates.y, col: '#2b3a55', s: 1.25, draw: () => { c.save(); c.translate(0, 9); c.scale(0.085, 0.085); drawShip(c, { ...G.pirates, x: 0, y: 0, sinking: false, hitT: 0 }, t, true); c.restore(); } });
+  for (const e of list) {
+    const p = toScreen(e.x, e.y); if (p.x > R.x + m && p.x < R.x + R.w - m && p.y > R.y + m && p.y < R.y + R.h - m) continue;
+    if (p.x > 0 && p.x < VIEW.cw && p.y > 60 && p.y < VIEW.ch && !(p.x > R.x + R.w)) continue;   // in plain sight, just not in the middle
+    const cx = R.x + R.w / 2, cy = R.y + R.h / 2, dx = p.x - cx, dy = p.y - cy, k = Math.min((R.w / 2 - m) / Math.abs(dx || 1e-6), (R.h / 2 - m) / Math.abs(dy || 1e-6));
+    c.save(); c.translate(cx + dx * k, cy + dy * k); c.scale(e.s, e.s); c.fillStyle = e.col; c.save(); c.rotate(Math.atan2(dy, dx)); c.beginPath(); c.moveTo(34, 0); c.lineTo(16, -13); c.lineTo(16, 13); c.closePath(); c.fill(); c.restore();
+    c.beginPath(); c.arc(0, 0, 24 + Math.sin(t * 8) * 1.5, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); if (e.col === '#ffffff') { c.strokeStyle = 'rgba(20,59,82,.35)'; c.lineWidth = 2; c.stroke(); }
+    e.draw(); c.restore();
+  }
+};
+/* a little map of the whole harbor */
+function drawMiniMap(c, t) {
+  if (!G || G.won || G.over || CUR) return;
+  const port = VIEW.ch > VIEW.cw, w = port ? 118 : 104, k = w / W, h = H * k, x = 10 + (port ? 0 : safeL()), y = hudBottom('l') + 10;
+  c.save(); c.translate(x, y); c.globalAlpha = 0.9; c.fillStyle = 'rgba(255,255,255,.95)'; rr(c, -4, -4, w + 8, h + 8, 12); c.fill(); rr(c, 0, 0, w, h, 9); c.clip();
+  c.fillStyle = WORLD.water[1]; c.fillRect(0, 0, w, h); c.fillStyle = THEME[WORLD.id].sand[1]; c.fillRect(0, 0, w, SHORE * k); c.scale(k, k);
+  ISLANDS.forEach(I => { c.fillStyle = THEME[WORLD.id].ground[1]; rr(c, I.l, I.t, I.r - I.l, I.b - I.t, 40); c.fill(); });
+  const dot = (px, py, r, col, ring0) => { c.fillStyle = col; c.beginPath(); c.arc(px, py, r, 0, 7); c.fill(); if (ring0) { c.strokeStyle = '#fff'; c.lineWidth = 14; c.stroke(); } };
+  if (G.pirates) { const S = G.pirates; c.fillStyle = '#2b3a55'; rr(c, S.x - 130, S.y - 50, 260, 100, 40); c.fill(); dot(S.cannon.x, S.cannon.y, 60, '#3f8cff', true); }
+  for (const h of G.lurkers) if (['stalk', 'warn', 'hunt', 'carry'].includes(h.state)) dot(h.x, h.y, 42, '#a040c0');
+  if (G.boss) dot(G.boss.x, G.boss.y, 66, '#a040c0', true);
+  for (const d of G.ducks) if (!d.prank && d.state !== 'gone') dot(d.x, d.y, ['teeter', 'hop', 'swim'].includes(d.state) && Math.sin(t * 9) > 0 ? 52 : 36, '#ffd23f');
+  const o = mpOtherBoat(); if (o) dot(o.x, o.y, 48, '#3f8cff', true); dot(G.boat.x, G.boat.y, 52, '#ff4d3d', true);
+  const a = toWorld(0, 0); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 12; c.strokeRect(a.x, a.y, VIEW.cw / VIEW.s, VIEW.ch / VIEW.s); c.restore();
+}
+const safeL = () => { try { return safeInsets().l; } catch (e) { return 0; } };
+
+/* ---------- words at the top of the screen: warnings and the pirate goal ---------- */
+function pillText(c, a, b, y, bg, fg) {
+  const max = VIEW.cw - 24, f = s => `${s}px ${FONT}`; let s = clamp(VIEW.cw * 0.045, 19, 32); c.textAlign = 'left'; c.textBaseline = 'middle';
+  const wid = () => { c.font = f(s); const w1 = c.measureText(a).width; c.font = f(s * 0.72); return [w1, b ? c.measureText(b).width + 12 : 0]; }; let [w1, w2] = wid(); while (w1 + w2 + 34 > max && s > 11) { s -= 1; [w1, w2] = wid(); }
+  const w = w1 + w2 + 34, h = s * 1.65, x = (VIEW.cw - w) / 2; c.fillStyle = bg; rr(c, x, y, w, h, h / 2); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
+  c.font = f(s); c.fillStyle = fg; c.fillText(a, x + 17, y + h / 2 + 1); if (b) { c.font = f(s * 0.72); c.fillText(b, x + 29 + w1, y + h / 2 + 2); } return h;
+}
+function drawHudExtras(c, t) {
+  if (!G || CUR || G.won) return;
+  let y = hudBottom() + 8; const S = G.pirates, port = VIEW.ch > VIEW.cw;
+  if (port && VIEW.follow) y = Math.max(y, hudBottom('l') + 10 + 118 * H / W + 14);
+  if (S) {
+    if (S.sinking) drawCrewLight(c, S, t);
+    else {
+      const have = Math.min(S.per, S.charge), aboard = G.boat.seats.length, need = S.per - have, C = S.cannon;
+      const msg = S.duckShot ? 'FIRE!' : C.state === 'aim' ? 'Duck Cannon ready…' : aboard ? 'Take them to the beach!' : `Catch ${need} more duck${need > 1 ? 's' : ''}`;
+      const n = S.maxHp, hot = !!S.duckShot || C.state === 'aim', bw = Math.min(VIEW.cw - 24, 420), x = (VIEW.cw - bw) / 2, h = 40;
+      c.fillStyle = hot ? '#ffc531' : 'rgba(20,45,70,.86)'; rr(c, x, y, bw, h, 20); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
+      for (let i = 0; i < n; i++) { c.fillStyle = i < S.hp ? '#ff4d6d' : 'rgba(255,255,255,.3)'; drawHeartShape(c, x + 24 + i * 21, y + 19, 8.5); }
+      for (let i = 0; i < S.per; i++) { const px = x + bw - 22 - (S.per - 1 - i) * 24; if (i < have) drawDuck(c, px, y + 26, 0.55, 1, 0, { mood: 'happy', t }); else { c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.setLineDash([3, 3]); c.beginPath(); c.arc(px, y + 20, 8, 0, 7); c.stroke(); c.setLineDash([]); } }
+      const l = x + 24 + n * 21 - 6, r0 = x + bw - 22 - S.per * 24 + 8; let s = 20; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${s}px ${FONT}`; while (c.measureText(msg).width > r0 - l && s > 10) { s--; c.font = `${s}px ${FONT}`; }
+      c.fillStyle = hot ? '#143b52' : '#fff'; c.fillText(msg, (l + r0) / 2, y + 21); y += h + 8;
+    }
+  }
+  const A = G.alert; if (A && optOn('words')) { const p = Math.min(1, A.t / 0.12); c.save(); c.globalAlpha = Math.min(1, (A.life - A.t) * 4); c.translate(VIEW.cw / 2, y); c.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p); c.translate(-VIEW.cw / 2, -y); pillText(c, A.a, A.b, y, '#d92f26', '#fff'); c.restore(); }
+}
+
+/* =====================================================================
+   THE PIRATE FINALE, louder and clearer
+   ===================================================================== */
+const CANNON_AIM = 1.7, CAMEOS = ['hippo', 'gator', 'walrus'];
+function cannonReady(S) {
+  S.cine = CANNON_AIM + 1.7; G.barrage = []; G.boat.invT = Math.max(G.boat.invT, S.cine);
+  G.banner = { text: 'DUCK CANNON!', t: 0, col: '#ffe14d' }; SFX.fanfare(); say(S.cannon.x + 70, S.cannon.y - 100, 'Aim…', '#ffe14d', 36, 1.4);
+}
+const _updatePiratesV110 = updatePirates;
+updatePirates = function (dt) {
+  const S = G.pirates, shot0 = S.duckShot; S.cine = Math.max(0, (S.cine || 0) - dt);
+  _updatePiratesV110(dt);
+  if (S.cannon.state === 'aim') { const n = Math.floor(S.cannon.t / CANNON_AIM * 4); if (n > (S.beat || 0)) { S.beat = n; SFX.count(n); } } else S.beat = 0;
+  if (!shot0 && S.duckShot) { G.slowT = 0.35; S.duckShot.dur = 1.4; S.cine = Math.max(S.cine, 1.8); G.banner = { text: 'FIRE!', t: 0, col: '#fff' }; }
+  if (S.friend) { S.friendT -= dt; if (S.friendT <= 0 && !G.boss && !S.sinking && !(S.cine > 0)) { const k = S.friend; S.friend = null; cameoArrives(k); } }
+  const B = G.boss; if (B && B.cameo && B.leaveT != null) { B.leaveT -= dt; if (B.leaveT <= 0) { burst(B.x, B.y, 26, { col: ['#fff', '#bdf3ff'], min: 60, max: 220 }); ring(B.x, B.y, 'rgba(255,255,255,.9)', 0.8, 120); SFX.splash(); G.boss = null; } }
+};
+const _shipStruckV110 = shipStruck;
+shipStruck = function (S) {
+  const hp0 = S.hp; _shipStruckV110(S); G.banner = { text: S.hp > 0 ? 'DIRECT HIT!' : 'SHIP SUNK!', t: 0, col: '#ffe14d' }; S.cine = Math.max(S.cine || 0, 1);
+  ring(S.x, S.y - 40, 'rgba(255,225,77,.95)', 0.8, 260); gag('splat', { kind: 'squawk', word: S.hp > 0 ? 'SQUAWK!' : 'MY SHIP!' });
+  if (S.hp > 0) { S.friend = CAMEOS[(S.maxHp - hp0) % CAMEOS.length]; S.friendT = 2.6; }
+  if (S.hp === 1) { G.weather = 'rain'; say(S.x, S.y + 150, 'A storm is coming!', '#dff4ff', 32, 2); }   // last stand
+  if (S.sinking && G.boss) cameoLeaves(G.boss);
+};
+/* the old bosses are friends of the captain, and drop by to cause trouble */
+function cameoArrives(kind) {
+  const w = WORLDS.find(x => x.bossKind === kind), p = waterPoint(90, G.boat, 420), B = G.boss = makeBoss(kind); Object.assign(B, { x: p.x, y: p.y, tx: p.x, ty: p.y, cameo: true, left: G.mode === 'little' ? 1 : G.mode === 'grown' ? 3 : 2, dizzyT: 0, cd: 1.6 });
+  G.banner = { text: `${w ? w.boss : 'A boss'} is back!`, t: 0, col: '#d9c6ff' }; pirateSay(G.pirates, 'Get them, old friend!'); burst(p.x, p.y, 24, { col: ['#fff', '#bdf3ff'], min: 80, max: 260 });
+  tipOnce('cameo', 'An old friend shows up!', 'The bosses came to help the pirates. Dodge a few tricks and they get tired. Bringing ducks home makes them sleepy sooner!', 'boss');
+}
+function cameoLeaves(B) { if (B.leaveT != null) return; B.state = 'asleep'; B.t = 0; B.snoreT = 0.4; B.aim = null; B.lane = null; B.spots = []; B.leaveT = 2.4; say(B.x, B.y - 120, pick(['Too tired…', 'Nap time…', 'Bye bye!']), '#fff', 34, 1.8); }
+const _bossSleepyV110 = bossSleepy;
+bossSleepy = function (n) { if (G.boss && G.boss.cameo) { if (G.boss.leaveT == null) cameoLeaves(G.boss); return; } return _bossSleepyV110(n); };
+const _pirateAttackV110 = pirateAttack;
+pirateAttack = function (S) { _pirateAttackV110(S); if (G.boss) S.cd *= 1.7; tipOnce('pirate', 'How to beat the pirates', `Bring ducks to the beach. ${S.per} ducks fill the big Duck Cannon at the bottom left, and it fires all by itself! Until then, dodge the cannonballs.`, 'pirates'); };
+const _drawDuckCannonV110 = drawDuckCannon;
+drawDuckCannon = function (c, S, t) {
+  const C = S.cannon, aim = C.state === 'aim';
+  if (aim || S.charge > 0) { const g = c.createRadialGradient(C.x, C.y, 20, C.x, C.y, 190), a = (aim ? 0.75 : 0.28) + 0.12 * Math.sin(t * 9); g.addColorStop(0, `rgba(255,225,77,${a})`); g.addColorStop(1, 'rgba(255,225,77,0)'); c.fillStyle = g; c.beginPath(); c.arc(C.x, C.y, 190, 0, 7); c.fill(); }
+  _drawDuckCannonV110(c, S, t);
+};
+/* where the shot will go, and what it will hit */
+const _drawPrankFxV110 = drawPrankFx;
+drawPrankFx = function (c, t) {
+  _drawPrankFxV110(c, t); const S = G && G.pirates; if (!S || S.sinking || !(S.cannon.state === 'aim' || S.duckShot)) return;
+  const D = { sx: S.cannon.x + 62, sy: S.cannon.y - 46, dur: 1 }, now = S.duckShot ? S.duckShot.t / S.duckShot.dur : 0;
+  for (let i = 1; i < 26; i++) { const k = i / 26; if (k < now) continue; D.t = k; const p = duckShotPos(S, D), on = (i - Math.floor(t * 14)) % 4 === 0; c.fillStyle = on ? '#fff' : 'rgba(255,225,77,.85)'; c.beginPath(); c.arc(p.x, p.y, on ? 9 : 6, 0, 7); c.fill(); }
+  const tx = S.x - 20, ty = S.y - 40, r = 62 + Math.sin(t * 10) * 8; c.save(); c.translate(tx, ty); c.rotate(t * 1.5); c.strokeStyle = '#fff'; c.lineWidth = 13; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.strokeStyle = '#ff3b30'; c.lineWidth = 7; c.stroke();
+  for (let i = 0; i < 4; i++) { c.rotate(Math.PI / 2); c.beginPath(); c.moveTo(r - 20, 0); c.lineTo(r + 24, 0); c.stroke(); } c.restore();
+};
+/* the crew's great escape: off the wrong way, then back again, with a duck in charge */
+function crewPos(S) { const k = S.sinkT, a = S.x - 30, turn = 3.4; return { x: k < 0.6 ? a : k < turn ? a - (k - 0.6) * 95 : a - 266 + Math.pow(k - turn, 1.25) * 158, y: S.y + 128, back: k < turn }; }
+function drawCrewEscape(c, S, t) {
+  const p = crewPos(S), k = S.sinkT, f = p.back ? -1 : 1, bob = Math.sin(t * 7) * 4, hop = k < 0.6 ? (1 - k / 0.6) * -120 : 0, s = 1.45, line = CREW_LINES.filter(l => k > l[0] && k < l[0] + 1.35).pop(), flip = k > 3.3 && k < 3.7;
+  c.save(); c.translate(p.x, p.y + bob + hop); c.rotate((flip ? Math.sin(k * 40) * 0.14 : Math.sin(t * 7) * 0.05)); c.scale(s, s);
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; for (let i = 0; i < 3; i++) { const q = (t * 2.4 + i / 3) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.arc(-f * (56 + q * 60), 6, 6 + q * 9, 0, 7); c.stroke(); } c.globalAlpha = 1;
+  drawGull(c, -24, -14, 0.72, t + 2, { bandana: true, flap: true }); drawGull(c, 20, -20 - Math.abs(Math.sin(t * 9)) * 4, 0.95, t, { hat: true, patch: true, talk: true, flap: true });
+  drawDuck(c, 20, -76 - Math.abs(Math.sin(t * 9)) * 5, 0.8, f, t * 9, { air: true, mood: 'happy', t });   // the cannon duck has taken over
+  c.fillStyle = '#a9713c'; c.strokeStyle = '#5e3519'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-58, -8); c.quadraticCurveTo(0, 34, 58, -8); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#ffc531'; c.lineWidth = 3; c.beginPath(); c.moveTo(-56, -7); c.lineTo(56, -7); c.stroke();
+  c.strokeStyle = '#6b3f1f'; c.lineWidth = 5; c.lineCap = 'round'; [-20, 18].forEach((x, i) => { const a = Math.sin(t * 15 + i * 2) * 16; c.beginPath(); c.moveTo(x, -4); c.lineTo(x - f * 22 + a, 24); c.stroke(); c.fillStyle = '#c98a4b'; c.beginPath(); c.ellipse(x - f * 24 + a, 27, 9, 5, 0.6 * f, 0, 7); c.fill(); });
+  c.strokeStyle = 'rgba(190,236,255,.95)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 6); c.quadraticCurveTo(4, -26 - Math.sin(t * 8) * 6, 14, -4); c.stroke();   // it leaks, too
+  c.restore();
+  if (line) {
+    c.font = `34px ${FONT}`; const tw = c.measureText(line[1]).width + 44, bx = clamp(p.x, tw / 2 + 12, W - tw / 2 - 12), by = p.y - 232; c.fillStyle = '#fff'; c.strokeStyle = '#143b52'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(clamp(p.x, bx - tw / 2 + 24, bx + tw / 2 - 24) - 12, by + 25); c.lineTo(p.x + 14, by + 62); c.lineTo(clamp(p.x, bx - tw / 2 + 24, bx + tw / 2 - 24) + 14, by + 25); c.closePath(); c.fill(); c.stroke(); rr(c, bx - tw / 2, by - 30, tw, 60, 28); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(clamp(p.x, bx - tw / 2 + 24, bx + tw / 2 - 24) - 9, by + 20, 20, 9);
+    c.fillStyle = '#143b52'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(line[1], bx, by + 2);
+  }
+}
+function drawCrewLight(c, S, t) {   // spotlight on the rowing boat
+  const p = crewPos(S), q = toScreen(clamp(p.x, 0, W), p.y - 60), k = clamp((S.sinkT - 0.5) / 0.8, 0, 1) * clamp((SINK_TIME - S.sinkT) / 0.5, 0, 1), R = lerp(Math.max(VIEW.cw, VIEW.ch), 235 * VIEW.s + 30, k); if (k <= 0) return;
+  c.fillStyle = `rgba(6,20,44,${0.62 * k})`; c.beginPath(); c.rect(0, 0, VIEW.cw, VIEW.ch); c.arc(q.x, q.y, R, 0, Math.PI * 2, true); c.fill('evenodd');
+  c.strokeStyle = `rgba(255,240,180,${0.8 * k})`; c.lineWidth = 5; c.beginPath(); c.arc(q.x, q.y, R, 0, 7); c.stroke();
+}
+/* close-up view: look at the cannon, follow the duck, then watch the crew flee */
+const _updateCameraV110 = updateCamera;
+updateCamera = function (dt, snap) {
+  const S = G && G.pirates; let at = null;
+  if (S && VIEW.follow && !snap && !G.won) at = S.sinking ? (S.sinkT > 0.3 ? crewPos(S) : S) : S.duckShot ? duckShotPos(S, S.duckShot) : S.cannon.state === 'aim' ? S.cannon : S.cine > 0 && S.hitT > 0 ? S : null;
+  if (!at) return _updateCameraV110(dt, snap);
+  const q = camTarget(clamp(at.x, 0, W), at.y), k = 1 - Math.exp(-dt * 6); VIEW.camX += (q.x - VIEW.camX) * k; VIEW.camY += (q.y - VIEW.camY) * k;
+};
+
+/* ---------- once a frame ---------- */
+const _updateGameV110 = updateGame;
+updateGame = function (dt) {
+  const r = _updateGameV110(dt); if (!G) return r;
+  updateGags(dt); if (G.mpGuest) return r;
+  if (!INTRO) {
+    bossBeats(dt);
+    if (G.super >= 1 && !G.won) tipOnce('super', 'Your SUPER is ready!', `Tap the glowing SUPER button. You have ${SUPERS[PROFILE.superSel || 'rainbow'].name}: ${SUPERS[PROFILE.superSel || 'rainbow'].desc}`, { ic: SUPERS[PROFILE.superSel || 'rainbow'].ic, col: '#f5a300' });
+    if (G.pickups.some(p => p.kind === 'power')) tipOnce('power', 'A power bubble!', 'Sail into the shiny bubble. You get one free power right away, even one you do not own yet!', { ic: 'bubble', col: '#3fb8ff' });
+    if (G.boss && !G.boss.cameo && G.boss.state === 'idle') tipOnce('boss', 'How to beat a boss', 'You cannot hurt a boss, but you can make it sleepy. Every duck you bring home makes it yawn. Listen: each trick has its own warning sound!', 'boss');
+  }
+  return r;
+};
+
+/* =====================================================================
+   HOW TO PLAY, SETTINGS and the home screen tour
+   ===================================================================== */
+SCREENS.push('scr-help', 'scr-opts');
+let HELP_TAB = 'basics', FROM = 'home';
+const helpBack = () => { SFX.click(); if (FROM === 'pause' && G) show('scr-pause'); else renderHome(); };
+const HELP = {
+  basics: { name: 'Basics', rows: () => [
+    ['boat', 'Sail', PROFILE.steer === 'stick' ? 'Drag anywhere on the water to steer.' : 'Tap the water and your boat goes there. Hold to keep going.'],
+    ['duck', 'Catch', 'Ducks waddle to their dock. Wait there with your boat and they hop in. The little dots up top are your seats.'],
+    [{ ic: 'boat', col: '#3fc46a' }, 'Bring them home', 'Sail to the sandy beach at the top. Fill the duck bar to win!'],
+    [{ ic: 'jump', col: '#3fc46a' }, 'Jump', 'The green button hops over creatures, waves, logs and ice.'],
+    [{ ic: 'ring', col: '#ff6a55' }, 'Spare ducks', PROFILE.mode === 'little' ? 'Little Captains never run out of ducks. Have fun!' : 'The number next to the ring. Each duck that gets away costs one. Run out and the level starts over.'],
+    [{ ic: 'heart', col: '#ff8fa3' }, 'Hearts', PROFILE.mode === 'little' ? 'You have none to lose. Bumps just go boing!' : 'A big bump costs a heart. No hearts left means try again.'],
+    [{ ic: 'star', col: '#3f8cff' }, 'Stars', 'No bumps gives three stars, one bump gives two.'],
+  ] },
+  sea: { name: 'Creatures', rows: () => [
+    ['creature', 'Red circle', 'A creature is about to pop up there. Sail out or JUMP!'],
+    ['grab', 'Duck thief', 'It carries a duck and the clock is ticking. Bump it! BONK! The duck is free.'],
+    [{ ic: 'bolt', col: '#ff6a55' }, 'Fight back', 'Turbo, Twirl, bubbles, Giant Boat and tossed Prank Ducks all make creatures dizzy for a while.'],
+    ['prank', 'Prank Ducks', 'Red toys with a wind-up key. Leave them alone, or use them: catch one, then JUMP to toss it at a creature or a boss.'],
+    ['boss', 'Bosses', 'Bring ducks home to make them sleepy. Every trick has its own sound and warning.'],
+    ['pirates', 'Pirates', 'Ducks on the beach load the Duck Cannon. It fires by itself when it is full. Sink the ship!'],
+  ] },
+  powers: { name: 'Powers', rows: () => Object.entries(ABILITIES).map(([id, A]) => [{ ic: A.ic, col: A.col }, A.name + (PROFILE.abilities.includes(id) ? '' : ' (not yet yours)'), A.desc]) },
+  supers: { name: 'Supers', rows: () => Object.values(SUPERS).map(S => [{ ic: S.ic, col: S.col }, S.name, S.desc]) },
+  home: { name: 'Home', rows: () => [
+    [{ ic: 'star', col: '#f5a300' }, 'Star Jar', jarText()],
+    [{ ic: 'wrench', col: '#ff6a55' }, 'Upgrades', 'Spend coins and gems on a faster boat, new powers, Supers and lucky charms.'],
+    [{ ic: 'palette', col: '#3f8cff' }, 'Dock', 'Dress up your boat and your captain.'],
+    [{ ic: 'shell', col: '#a66bff' }, 'Missions', 'Three small jobs every day. Each one gives a seashell for the Seashell Trail.'],
+    [{ ic: 'wheel', col: '#ff5fa2' }, 'Prize Wheel', 'One free spin every day.'],
+    [{ ic: 'egg', col: '#3fc46a' }, 'Hatchery', 'Hatch eggs to find duck pals. A pal sails along with you.'],
+    [{ ic: 'duck', col: '#ffb000' }, 'Duck Pals', 'Pick who comes with you, and visit them all in the Pal Pond.'],
+    [{ ic: 'book', col: '#3f8cff' }, 'Stickers', 'Prizes for special things you have done, plus your photo album.'],
+    [{ ic: 'boat', col: '#1fb0d3' }, 'Play together', 'Two devices, one harbor. Team up or race!'],
+  ] },
+};
+const jarText = () => `Every star you win drops into the jar. Ten stars fill it, and you get ${ECON.jarCoins} coins and ${ECON.jarGems} gems. Then it starts again!`;
+function renderHelp(tab, from) {
+  if (from) FROM = from; HELP_TAB = tab || HELP_TAB; const tb = $('help-tabs'), bd = $('help-body'); tb.innerHTML = bd.innerHTML = ''; $('help-tour').hidden = FROM === 'pause';
+  Object.entries(HELP).forEach(([id, h]) => { const b = document.createElement('button'); b.className = 'chip-btn' + (id === HELP_TAB ? ' on' : ''); b.textContent = h.name; b.addEventListener('click', () => { SFX.click(); renderHelp(id); }); tb.append(b); });
+  HELP[HELP_TAB].rows().forEach(([p, name, text]) => {
+    const d = document.createElement('div'); d.className = 'help-row';
+    if (typeof p === 'string') { const cv2 = document.createElement('canvas'); cv2.width = cv2.height = 144; drawTipPic(cv2, p, 0.4); d.append(cv2); } else d.insertAdjacentHTML('beforeend', `<span class="dot" style="background:${p.col}">${icon(p.ic)}</span>`);
+    const x = document.createElement('div'); x.innerHTML = '<b></b><p></p>'; x.firstChild.textContent = name; x.lastChild.textContent = text; d.append(x); bd.append(d);
+    d.addEventListener('click', () => { if (optOn('read')) speak(name + '. ' + text); });
+  });
+  show('scr-help'); if (!tab || from) $('scr-help').scrollTop = 0;
+}
+const OPTS = [
+  ['read', 'Read tips to me', 'A voice reads the tips and level cards out loud.'], ['words', 'Warning words', 'Shows words like BELLY FLOP! before a boss attack.'], ['loud', 'Louder warnings', 'Danger sounds are twice as loud.'],
+  ['bold', 'Bold danger zones', 'Thick yellow and black circles that are easier to see.'], ['slow', 'Slower game', 'Everything moves a bit slower. Not used when playing together.'], ['calm', 'Calm screen', 'No shaking, soft flashes, and nothing hits the screen.'],
+  ['gags', 'Silly screen splats', 'Creatures and toys bump into your screen.'], ['buzz', 'Buzz', 'The phone buzzes on a bump.'],
+];
+function renderOpts(from) {
+  if (from) FROM = from; const bd = $('opts-body'); bd.innerHTML = '';
+  OPTS.forEach(([id, name, text]) => {
+    if (id === 'read' && !canSpeak()) return;
+    const b = document.createElement('button'); b.className = 'opt'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', optOn(id)); b.innerHTML = `<span><b>${name}</b><small>${text}</small></span><i></i>`;
+    b.addEventListener('click', () => { SAVE.opts = { ...(SAVE.opts || {}), [id]: !optOn(id) }; persist(); b.setAttribute('aria-checked', optOn(id)); SFX.click(); if (id === 'read') { if (optOn('read')) speak('I will read the tips to you.'); else hush(); } if (id === 'loud') SFX.teleHippo(); if (id === 'buzz') buzz(80); });
+    bd.append(b);
+  });
+  bd.insertAdjacentHTML('beforeend', `<div class="help-row" style="grid-template-columns:1fr"><div><b>For grown-ups</b><p>Quack Harbor has no ads, nothing to buy with real money, and no sign-up. Coins and gems are only earned by playing. Names, photos and progress are saved on this device. Play together links two devices over the internet while you use it.</p></div></div>`);
+  show('scr-opts');
+}
+$('btn-help').addEventListener('click', () => { SFX.click(); renderHelp('basics', 'home'); }); $('btn-help2').addEventListener('click', () => { SFX.click(); renderHelp('basics', 'pause'); });
+$('btn-opts').addEventListener('click', () => { SFX.click(); renderOpts('home'); }); $('btn-opts2').addEventListener('click', () => { SFX.click(); renderOpts('pause'); });
+$('help-back').addEventListener('click', helpBack); $('opts-back').addEventListener('click', helpBack);
+$('btn-jar').addEventListener('click', () => { SFX.click(); brainyTip({ title: 'The Star Jar', text: jarText(), pic: { ic: 'star', col: '#f5a300' } }); });
+
+let TOUR = null;
+const TOUR_STEPS = [
+  ['btn-play', 'Welcome home!', 'I am Brainy. This big green button starts your next level.'], ['home-worlds', 'Your levels', 'Every level you have reached. Swipe sideways for the other harbors, and replay any level for more stars.'],
+  ['btn-jar', 'The Star Jar', null], ['btn-shop', 'Upgrades', 'Turn coins into a faster boat, and unlock new powers. Every level deals you a surprise mix of the powers you own.'],
+  ['btn-yard', 'The Dock', 'New boats, hats, flags and more for your captain.'], ['btn-log', 'Missions', 'Three little jobs a day. They earn seashells for special prizes.'],
+  ['btn-wheel', 'Prize Wheel', 'One free spin every day!'], ['btn-eggs', 'Hatchery', 'Hatch eggs to find duck pals that sail along with you.'], ['btn-help', 'Need me again?', 'Tap How to play any time. Happy sailing!'],
+];
+function startTour() { if (CUR !== 'scr-home') renderHome(); if (PROFILE) seenOnce('tour'); TOUR = { i: -1, t0: performance.now() }; $('tour').hidden = false; stepTour(1); const me = TOUR, loop = now => { if (TOUR !== me) return; drawBrainy($('tour-cv'), (now - me.t0) / 1000, 'wave'); placeTour(); requestAnimationFrame(loop); }; loop(me.t0); }
+function stepTour(n) {
+  if (!TOUR) return; TOUR.i += n; const s = TOUR_STEPS[TOUR.i]; SFX.click();
+  if (!s) { TOUR = null; $('tour').hidden = true; hush(); return; }
+  $('tour-title').textContent = s[1]; $('tour-text').textContent = s[2] || jarText(); $('tour-next').textContent = TOUR.i === TOUR_STEPS.length - 1 ? 'Done' : 'Next'; $('tour-say').hidden = !canSpeak();
+  $(s[0]).scrollIntoView({ block: 'center' }); placeTour(); if (optOn('read')) speak(s[1] + '. ' + $('tour-text').textContent);
+}
+function placeTour() {
+  const s = TOUR && TOUR_STEPS[TOUR.i]; if (!s) return; if (CUR !== 'scr-home') { TOUR = null; $('tour').hidden = true; return; }
+  const r = $(s[0]).getBoundingClientRect(), h = $('tour-hole').style, card = $('tour-card'); h.left = r.left - 6 + 'px'; h.top = r.top - 6 + 'px'; h.width = r.width + 12 + 'px'; h.height = r.height + 12 + 'px';
+  const ch = card.offsetHeight, below = innerHeight - r.bottom, y = below > ch + 24 ? r.bottom + 16 : r.top > ch + 24 ? r.top - ch - 16 : below > r.top ? innerHeight - ch - 8 : 8; card.style.top = Math.round(y) + 'px';
+}
+$('tour-next').addEventListener('click', () => stepTour(1)); $('tour-skip').addEventListener('click', () => stepTour(99)); $('tour-say').addEventListener('click', () => speak($('tour-title').textContent + '. ' + $('tour-text').textContent));
+$('help-tour').addEventListener('click', () => { SFX.click(); startTour(); });
+const _renderHomeV110 = renderHome;
+renderHome = function () {
+  _renderHomeV110(); const p = PROFILE;
+  if (p && p.level >= 2 && !(p.seen && p.seen.tour)) setTimeout(() => { if (PROFILE === p && CUR === 'scr-home' && !TOUR && !TIP && !(p.seen && p.seen.tour)) startTour(); }, 700);
+};
+
+/* =====================================================================
+   SHOP — every card has the same row of buttons
+   ===================================================================== */
+const buyRow = (card, ...els) => { const r = document.createElement('div'), list = els.filter(Boolean); r.className = 'buy-row' + (list.length < 2 ? ' one' : ''); r.append(...list); card.append(r); };
+function useBtn(on, onTap) { if (on) return tagEl('In use'); const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Use'; b.addEventListener('click', () => { onTap(); persist(); SFX.click(); renderShop(SHOP_TAB); }); return b; }
+
+/* =====================================================================
+   THE PHONE'S BACK BUTTON — steps back one screen instead of leaving
+   ===================================================================== */
+const press = id => { const b = $(id); if (!b || b.hidden) return false; b.click(); return true; };
+let leaveAt = -1e9;
+function goBack() {   // true: dealt with. false: the player really wants to leave
+  if (TIP) { TIP.at = -1e9; closeTip(); return true; }
+  if (TOUR) { stepTour(99); return true; }
+  if (INTRO && !INTRO.coop) { closeIntro(true); if (G) { G.paused = false; pauseGame(); } return true; }
+  if (BONUS && !CUR) { if (BONUS.phase === 'play') endBonus(BONUS); return true; }
+  if (CUR === 'scr-players') {
+    if (performance.now() - leaveAt < 3000) return false;
+    leaveAt = performance.now(); toast('Leaving?', 'Press Back again to close the game.', 'boat', '#3f8cff'); return true;
+  }
+  if (G && !CUR) { pauseGame(); return true; }
+  const go = { 'scr-pause': 'btn-resume', 'scr-win': 'btn-win-home', 'scr-lose': 'btn-lose-home', 'scr-bonus': 'btn-bonus-next', 'scr-vs': 'btn-vs-home', 'scr-daily': 'btn-daily', 'scr-setup': 'setup-back', 'scr-home': 'btn-switch' }[CUR];
+  if (go) { press(go); return true; }
+  const b = CUR && $(CUR).querySelector('.back'); if (b) b.click(); else if (PROFILE) renderHome();
+  return true;
+}
+/* browsers only count steps made after a real tap, so the spare steps are laid down as you play */
+const BACK_STEPS = 3;
+const backDepth = () => (history.state && history.state.quack) || 0;
+function layBackSteps() { try { for (let n = backDepth() + 1; n <= BACK_STEPS; n++) history.pushState({ quack: n }, ''); } catch (e) { /* not allowed here */ } }
+addEventListener('pointerup', layBackSteps, true); addEventListener('keyup', layBackSteps, true);
+addEventListener('popstate', () => { if (!goBack()) { const n = backDepth() + 1; try { history.go(-n); } catch (e) { /* stay */ } } });
+
+/* =====================================================================
+   THE FIRST SCREEN — a picture of the harbor instead of a pile of buttons
+   ===================================================================== */
+function titleWord(c, text, x, y, size, col, rot) {
+  c.save(); c.translate(x, y); c.rotate(rot); c.font = `${size}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+  c.lineWidth = size * 0.2; c.strokeStyle = '#0f3b50'; c.strokeText(text, 0, 0); c.fillStyle = col; c.fillText(text, 0, 0); c.restore();
+}
+function drawTitle(c, w, h, t, o = {}) {
+  const wide = w > h * 1.15, u = Math.min(w / 390, h / 640) * (wide ? 1.25 : 1), side = wide && h < 520 && !o.hz, hz = h * (o.hz || (side ? 0.55 : wide ? 0.44 : 0.29)), cx = side ? w * 0.29 : w / 2;
+  const sky = c.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#8fd6e8'); sky.addColorStop(1, '#fdeec9'); c.fillStyle = sky; c.fillRect(0, 0, w, hz + 2);
+  c.fillStyle = 'rgba(255,250,225,.9)'; c.beginPath(); c.arc(w * 0.83, hz * 0.42, 26 * u, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.75)'; [[0.12, 0.3, 1], [0.6, 0.16, 0.7], [0.95, 0.62, 0.9]].forEach(([x, y, k], i) => { const q = ((x * w + t * 4 * k + i) % (w + 160 * u)) - 40 * u; [[0, 0, 17], [18, -7, 21], [40, 0, 16]].forEach(([a, b, r]) => { c.beginPath(); c.arc(q + a * k * u, y * hz + b * k * u, r * k * u, 0, 7); c.fill(); }); });
+  // the far shore
+  const hill = (col, a, b, k) => { c.fillStyle = col; c.beginPath(); c.moveTo(-5, hz + 2); for (let x = -5; x <= w + 10; x += 12) c.lineTo(x, hz - (a + Math.sin(x / (70 * u) + k) * b) * u); c.lineTo(w + 10, hz + 2); c.fill(); }; hill('#a9d8b0', 26, 9, 1); hill('#8cc79a', 13, 6, 3.4);
+  // sea
+  const sea = c.createLinearGradient(0, hz, 0, h); sea.addColorStop(0, '#7fd3dd'); sea.addColorStop(0.45, '#4fb9cf'); sea.addColorStop(1, '#2f9ab8'); c.fillStyle = sea; c.fillRect(0, hz, w, h - hz);
+  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineCap = 'round'; const rng = mulberry(7); for (let i = 0; i < 46; i++) { const y = hz + Math.pow(rng(), 1.5) * (h - hz) + 6 * u, k = (y - hz) / (h - hz), x = (rng() * (w + 80) + t * (5 + 12 * k)) % (w + 80) - 40, l = (9 + 26 * k) * u; c.lineWidth = (1.4 + 1.8 * k) * u; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y - 4 * u * (0.5 + k), x + l, y); c.stroke(); }
+  // the harbor island
+  const ix = side ? w * 0.1 : wide ? w * 0.2 : w * 0.24, iy = hz + 14 * u, k = u * 0.62;
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(ix, iy + 9 * u, 100 * u, 17 * u, 0, 0, 7); c.fill(); c.fillStyle = '#f6dfa4'; c.beginPath(); c.ellipse(ix, iy + 4 * u, 92 * u, 15 * u, 0, 0, 7); c.fill(); c.fillStyle = '#8fcf6d'; c.beginPath(); c.ellipse(ix, iy - 3 * u, 76 * u, 11 * u, 0, 0, 7); c.fill();
+  pic(c, 'harbor', 'palm', ix + 66 * u, iy - 36 * u, 70 * k); pic(c, 'harbor', 'house1', ix - 30 * u, iy - 26 * u, 92 * k); pic(c, 'harbor', 'house3', ix + 24 * u, iy - 24 * u, 86 * k); pic(c, 'harbor', 'bush', ix - 66 * u, iy - 8 * u, 40 * k);
+  // somebody is watching
+  const pk = 0.5 + 0.5 * Math.sin(t * 0.7), hx = side ? w * 0.5 : wide ? w * 0.84 : w * 0.85, hy = hz + (wide ? 58 : 62) * u; c.save(); c.translate(hx, hy); c.scale(u, u); drawPeek(c, 'hippo', 0, 0, t, 'smug', { x: -1, y: 0 }, 0.62, 2 + 7 * pk); c.restore();
+  // our boat, and everyone who wants to come along
+  const by = hz + (wide ? 92 : 100) * u, bx = cx - (wide ? 0 : 8) * u, bob = Math.sin(t * 1.6) * 3 * u, tilt = Math.sin(t * 1.6 + 0.8) * 0.03;
+  c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3 * u; for (let i = 0; i < 3; i++) { const q = (t * 0.45 + i / 3) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.ellipse(bx, by + 24 * u, (62 + q * 34) * u, (9 + q * 7) * u, 0, 0, 7); c.stroke(); } c.globalAlpha = 1;
+  c.save(); c.translate(bx, by + bob); c.rotate(tilt); c.scale(u, u); const two = (x, y, s, f, x0) => drawDuck(c, x, y, s, f, t * 5, { swim: false, mood: 'happy', air: true, pose: artEntry('duck', 'happy') ? 'happy' : null, t: t + x, ...x0 });
+  two(-34, -14, 1.35, 1); two(34, -13, 1.3, -1); drawDuck(c, 0, -20, 1.75, 1, t * 5, { mood: 'happy', pose: artEntry('duck', 'wave') ? 'wave' : null, acc: 'pirate', t }); c.restore();
+  c.save(); c.translate(bx, by + bob); c.rotate(tilt); c.scale(u, u); c.fillStyle = '#e2574a'; c.strokeStyle = '#0f3b50'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-78, -12); c.quadraticCurveTo(0, 2, 78, -12); c.quadraticCurveTo(66, 26, 42, 30); c.lineTo(-42, 30); c.quadraticCurveTo(-66, 26, -78, -12); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#fff3d6'; c.lineWidth = 6; c.beginPath(); c.moveTo(-66, 5); c.quadraticCurveTo(0, 18, 66, 5); c.stroke(); c.restore();
+  c.fillStyle = 'rgba(120,205,222,.75)'; c.beginPath(); c.ellipse(bx, by + 31 * u, 56 * u, 6 * u, 0, 0, 7); c.fill();
+  [[-118, 20, 0.95], [-156, 4, 0.75]].forEach(([x, y, s], i) => { const X = bx + x * u, Y = by + (y + Math.sin(t * 1.9 + i * 2) * 3) * u; c.save(); c.translate(X, Y); c.scale(u, u); drawDuck(c, 0, 0, s, 1, t * 5, { swim: true, mood: 'happy', t: t + i }); c.restore(); });
+  // the name
+  const size = o.size || Math.min(w * 0.215, hz * (side ? 0.38 : wide ? 0.42 : 0.4), 150), ty = side ? hz * 0.4 : wide ? hz * 0.62 : hz * 0.44 + (o.top || 0);
+  if (wide && !side) { const g = size * 0.93; titleWord(c, 'Quack', cx - g * 1.62, ty, size, '#ffcf4a', -0.045); titleWord(c, 'Harbor', cx + g * 1.5, ty + size * 0.04, size, '#fffaf0', 0.03); }
+  else { titleWord(c, 'Quack', cx - size * 0.28, ty, size, '#ffcf4a', -0.05); titleWord(c, 'Harbor', cx + size * 0.12, ty + size * 0.92, size, '#fffaf0', -0.02); }
+  return side ? 0 : by + 44 * u;
+}
+function paintTitle(t) {
+  const cv2 = $('title-cv'), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight, W2 = Math.round(w * dpr), H2 = Math.round(h * dpr);
+  if (cv2.width !== W2 || cv2.height !== H2) { cv2.width = W2; cv2.height = H2; }
+  const c = cv2.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); const y = Math.round(drawTitle(c, w, h, t) + 8) + 'px', el = $('scr-players').querySelector('.title-wrap'); if (el.style.getPropertyValue('--title-top') !== y) el.style.setProperty('--title-top', y);
+}
+/* menus draw at half speed, and hidden boards not at all: a menu should never warm up a phone */
+let menuAt = 0;
+const _frameV110 = frame, _renderV110 = render;
+frame = function (now) {
+  if ((CUR || (INTRO && !INTRO.coop) || TIP) && !HALTED && now - menuAt < 30) { requestAnimationFrame(frame); return; }
+  menuAt = now; return _frameV110(now);
+};
+render = function (t) { if (CUR === 'scr-players' && !G) { paintTitle(optOn('calm') ? 1 : t); return; } return _renderV110(t); };
+$('btn-gift').addEventListener('click', () => { SFX.click(); showDaily(); });
+const _homeGiftV110 = renderHome;
+renderHome = function () { _homeGiftV110(); $('btn-gift').hidden = !dailyReady(); };
+
 hydrateIcons();
 </script>
 <script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
