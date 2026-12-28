@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1fb0d3">
-<meta name="app-version" content="1.10.0">
+<meta name="app-version" content="1.10.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -737,7 +737,7 @@ body.gutters #pad #btn-jump .ic{width:32px;height:32px;}
     <div class="players" id="players-list"></div>
     <div class="players-tools"><button class="link" id="btn-manage">Remove a player</button></div>
     <p class="promise">No ads. No purchases. No sign-up.</p>
-    <p class="ver">Quack Harbor v1.10.0</p>
+    <p class="ver">Quack Harbor v1.10.1</p>
   </div>
 </section>
 
@@ -2033,6 +2033,7 @@ function burst(x, y, n, o = {}) {
   }
 }
 function ring(x, y, col = 'rgba(255,255,255,.9)', max = 0.6, size = 60) { G.parts.push({ x, y, vx: 0, vy: 0, life: 0, max, size, col, type: 'ring' }); }
+const bossTop = B => artWater(B.kind) ? (B.kind === 'octo' ? 240 : 205) : 125;   // words go above the crown, not across the face
 function say(x, y, text, col = '#fff', size = 34, life = 1.2) { G.texts.push({ x, y, text, col, size, t: 0, life }); }
 function fly(x, y, kind, value, delay = 0) {
   if (kind === 'coin') G.pendingCoins += value; else G.pendingGems += value;
@@ -2078,7 +2079,7 @@ function deliver() {
   G.delivered += n; PROFILE.ducks = (PROFILE.ducks || 0) + n; b.seats = keep; G.firstDeliver = true; addXP(10 * n);
   addCoins(b.x, b.y - 30, coins);
   if (gems) addGems(b.x, b.y - 30, gems);
-  say(b.x, b.y - 70, n > 1 ? `${n} ducks! +${coins}` : `+${coins}`, '#ffc531', 40, 1.4);
+  say(b.x, b.y + 105, n > 1 ? `${n} ducks! +${coins}` : `+${coins}`, '#ffc531', 40, 1.4);
   SFX.deliver(n); burst(b.x, SHORE, 24, { type: 'confetti', col: ['#ff6a55', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff'], up: -120, g: 260 });
   if (G.boss) bossSleepy(n);
   if (G.delivered >= G.P.goal) winLevel();
@@ -2157,7 +2158,7 @@ function updateBoss(dt) {
         B.spots.forEach(s => { burst(s.x, s.y, 14, { col: ['#fff', '#ffd6ea'], min: 80, max: 220 }); ring(s.x, s.y, 'rgba(255,255,255,.9)', 0.5, 70); });
         if (b.jumpT <= 0 && b.invT <= 0 && B.spots.some(s => dist(b.x, b.y, s.x, s.y) < 62)) hitBoat();
         else if (B.spots.some(s => dist(b.x, b.y, s.x, s.y) < 130)) { say(b.x, b.y - 70, 'Dodged!', '#fff', 30); addCoins(b.x, b.y, ECON.dodge); }
-      } else { B.state = 'sneeze'; B.ring = B.r; SFX.sneeze(); say(B.x, B.y - 110, 'ACHOO!', '#fff', 46, 1.2); burst(B.x, B.y, 24, { col: ['#fff', '#dff4ff'], min: 100, max: 300 }); }
+      } else { B.state = 'sneeze'; B.ring = B.r; SFX.sneeze(); say(B.x, B.y - bossTop(B), 'ACHOO!', '#fff', 46, 1.2); burst(B.x, B.y, 24, { col: ['#fff', '#dff4ff'], min: 100, max: 300 }); }
     }
   } else if (B.state === 'leap') {
     const k = Math.min(1, B.t / 0.55);
@@ -2189,7 +2190,7 @@ function updateBoss(dt) {
 }
 function bossSleepy(n) {
   const B = G.boss; B.zz += n;
-  if (G.delivered < G.P.goal) { B.state = 'yawn'; B.t = 0; B.aim = null; B.lane = null; B.spots = []; SFX.yawn(); say(B.x, B.y - 100, 'Yaaawn…', '#fff', 36, 1.6); }
+  if (G.delivered < G.P.goal) { B.state = 'yawn'; B.t = 0; B.aim = null; B.lane = null; B.spots = []; SFX.yawn(); say(B.x, B.y - bossTop(B), 'Yaaawn…', '#fff', 36, 1.6); }
 }
 
 function hitBoat() {
@@ -2311,7 +2312,7 @@ function winLevel() {
   if (typeof Music !== 'undefined') Music.stop();
   G.songLen = SFX.song();
   G.lurkers.forEach(h => { h.state = 'roam'; h.cd = 99; });
-  if (G.boss) { G.boss.state = 'asleep'; G.boss.t = 0; G.boss.snoreT = 1.2; G.boss.aim = null; G.boss.lane = null; G.boss.spots = []; say(G.boss.x, G.boss.y - 110, 'Zzz…', '#fff', 46, 2); }
+  if (G.boss) { G.boss.state = 'asleep'; G.boss.t = 0; G.boss.snoreT = 1.2; G.boss.aim = null; G.boss.lane = null; G.boss.spots = []; say(G.boss.x, G.boss.y - bossTop(G.boss), 'Zzz…', '#fff', 46, 2); }
   G.ducks.forEach(d => { if (d.state !== 'fly') d.state = 'gone'; });
 }
 function updateGame(dt) {
@@ -2368,7 +2369,7 @@ function stunLurker(h, kind, time, from) {
 function bossDizzy(time) {
   const B = G.boss; if (!B || B.state === 'asleep' || B.state === 'intro') return;
   B.dizzyT = Math.max(B.dizzyT || 0, time);
-  say(B.x, B.y - 120, pick(['Whoa!', 'Wobbly!', 'Huh?']), '#fff', 32);
+  say(B.x, B.y - bossTop(B), pick(['Whoa!', 'Wobbly!', 'Huh?']), '#fff', 32);
 }
 const lurkerSpot = h => (h.state === 'warn' || h.state === 'pop') ? { x: h.px, y: h.py } : { x: h.x, y: h.y };
 function useAbility(id, free) {
@@ -3382,7 +3383,7 @@ function startBarrage(B) {
   const ph = bossPhase();
   B.state = 'barrage'; B.t = 0; B.thrown = 0; B.aim = null; B.lane = null; B.spots = [];
   B.toThrow = G.mode === 'little' ? 2 : G.mode === 'grown' ? 5 + ph : 3 + ph;
-  SFX.rage(); say(B.x, B.y - 130, BARRAGE[B.kind].shout, '#ffe14d', 40, 1.4); G.shake = Math.max(G.shake || 0, 6);
+  SFX.rage(); say(B.x, B.y - bossTop(B), BARRAGE[B.kind].shout, '#ffe14d', 40, 1.4); G.shake = Math.max(G.shake || 0, 6);
 }
 function bossSolid(B) {
   const b = G.boat; if (b.jumpT > 0 || b.giantT > 0) return;
@@ -3444,8 +3445,8 @@ updateBoss = function (dt) {
     const ph = bossPhase();
     if (ph > (B.phase || 1)) {
       B.phase = ph; SFX.rage(); G.shake = Math.max(G.shake || 0, 10); G.flash = 0.25;
-      say(B.x, B.y - 140, ph === 3 ? 'SUPER CRANKY!' : 'Cranky!', '#ff8a7a', ph === 3 ? 50 : 42, 1.6);
-    } else if (G.mode !== 'little') say(B.x, B.y - 120, pick(['Grr!', 'Not sleepy!', 'Hmph!', 'No nap!']), '#ffd0c8', 32);
+      say(B.x, B.y - bossTop(B), ph === 3 ? 'SUPER CRANKY!' : 'Cranky!', '#ff8a7a', ph === 3 ? 50 : 42, 1.6);
+    } else if (G.mode !== 'little') say(B.x, B.y - bossTop(B), pick(['Grr!', 'Not sleepy!', 'Hmph!', 'No nap!']), '#ffd0c8', 32);
   } else if (ATTACK_STATES.has(before) && B.state === 'idle') {
     if (B.chainLeft > 0) { B.chainLeft--; B.follow = true; B.cd = 0.25 + rand(0, 0.2); }
     else B.cd = bossCdNow() + rand(0, 0.6);
@@ -4705,6 +4706,9 @@ function drawCreature(c, kind, mood = 'calm', open = 0, t = 0, crown = false, lo
 const PEEK_CUT = { hippo: -8, gator: -14, jelly: 6, seal: -2, walrus: -2, octo: 2 };
 function drawPeek(c, kind, x, y, t, mood, look, scale = 0.66, rise = 0) {
   const PA = artFor(kind, 'peek'), cut = (PA && PA.cut !== undefined ? PA.cut : PEEK_CUT[kind] ?? -6) + rise;
+  if (PA && PA.water) {
+    c.save(); c.translate(x, y - cut * scale); c.scale(scale, scale); wade({ cut, pool: 'sea', t }, () => drawCreature(c, kind, mood, 0, t, false, look)); c.restore(); return;
+  }
   c.save(); c.beginPath(); c.rect(x - 90, y - 120, 180, 120); c.clip();
   c.translate(x, y - cut * scale); c.scale(scale, scale);
   drawCreature(c, kind, mood, 0, t, false, look);
@@ -4734,6 +4738,15 @@ function drawLurker(c, h, t) {
     else if (k < 0.3) { const e = (k - 0.14) / 0.16; lift = 46; sx = 1 + 0.22 * Math.sin(e * Math.PI); sy = 1 - 0.16 * Math.sin(e * Math.PI); open = 1; }
     else if (k < 0.6) { lift = 46 - (k - 0.3) * 30; open = Math.abs(Math.sin((k - 0.3) * 26)); }
     else { const e = (k - 0.6) / 0.4; lift = 37 - e * 75; sx = 0.86; sy = 1.18; open = 0.1; }
+    const deep = artWater(h.kind);
+    if (deep) {   // the water stays around the body, and rises with it when it jumps right out
+      const ky = 0.95 * sy, sea = (24 + lift) / ky, cut = Math.min(deep - 6, sea), low = h.py + 24, waist = h.py - lift + cut * ky;
+      c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(h.px, low, 66, 17, 0, 0, 7); c.fill(); c.fillStyle = WORLD.water[0]; c.globalAlpha = 0.45; c.beginPath(); c.ellipse(h.px, low + 1, 55, 12, 0, 0, 7); c.fill(); c.globalAlpha = 1;
+      if (low - waist > 3) { const g = c.createLinearGradient(0, waist, 0, low + 12); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(190,236,255,.55)'); c.fillStyle = g; c.beginPath(); c.moveTo(h.px - 48 * sx, waist); c.quadraticCurveTo(h.px - 40, low - 4, h.px - 56, low); c.quadraticCurveTo(h.px, low + 24, h.px + 56, low); c.quadraticCurveTo(h.px + 40, low - 4, h.px + 48 * sx, waist); c.closePath(); c.fill(); }
+      c.save(); c.translate(h.px, h.py - lift); c.scale(0.95 * sx, ky);
+      ART_BODY = true; wade({ cut, pool: 'foam', t }, () => drawCreature(c, h.kind, k < 0.6 ? 'mad' : 'smug', open, t, false, lookAt(h.px, h.py))); ART_BODY = false;
+      c.restore(); return;
+    }
     c.save(); c.beginPath(); c.rect(h.px - 140, h.py - 260, 280, 284); c.clip();
     c.translate(h.px, h.py - lift); c.scale(0.95 * sx, 0.95 * sy);
     ART_BODY = true; drawCreature(c, h.kind, k < 0.6 ? 'mad' : 'smug', open, t, false, lookAt(h.px, h.py)); ART_BODY = false;
@@ -4755,12 +4768,13 @@ const SNOT = { hippo: [14, 8], gator: [8, -2], jelly: [0, 10], seal: [5, 4], wal
 function drawNapper(c, h, t) {
   const bob = Math.sin(t * 2 + h.ph) * 3, dizzy = h.dizzyT > 0 && !(h.sleepT > 0), bubbled = h.bubT > 0;
   c.save(); c.translate(h.x, h.y + bob - (bubbled ? 10 + Math.sin(t * 2) * 6 : 0));
-  if (!bubbled) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 24, 44, 12, 0, 0, 7); c.stroke(); }
+  const deep = artWater(h.kind);
+  if (!bubbled && !deep) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 24, 44, 12, 0, 0, 7); c.stroke(); }
   c.save(); c.scale(0.6, 0.6 * (1 + Math.sin(t * 2.4) * 0.03));
-  if (dizzy) c.rotate(Math.sin(t * 6) * 0.18);
-  const deep = artWater(h.kind); if (deep) c.translate(0, 46 - deep);   // sit in the ripple
+  if (dizzy && !deep) c.rotate(Math.sin(t * 6) * 0.18);
+  if (deep) c.translate(0, 46 - deep);   // sit in the ripple
   const mood = h.sleepT > 0 ? 'asleep' : dizzy ? 'dizzy' : 'surprised';
-  drawCreature(c, h.kind, mood, h.sleepT > 0 ? 0.15 : bubbled ? 0.35 : 0, t, false, null);
+  wade({ rot: dizzy ? Math.sin(t * 6) * 0.14 : 0, pool: bubbled ? 'puddle' : 'sea', t }, () => drawCreature(c, h.kind, mood, h.sleepT > 0 ? 0.15 : bubbled ? 0.35 : 0, t, false, null));
   if (h.sleepT > 0) { const s = snotAt(h.kind); snotBubble(c, s[0], s[1], t + h.ph, 4); }
   c.restore();
   if (bubbled) {
@@ -4792,12 +4806,13 @@ function drawBoss(c, B, t) {
   else if (Math.sin(t * 0.9) > 0.85) mood = 'smug';
   if (lift > 0) { c.fillStyle = 'rgba(6,50,80,.25)'; c.beginPath(); c.ellipse(B.x, B.y + 30, 80, 26, 0, 0, 7); c.fill(); }
   c.save(); c.translate(B.x + (shake ? (Math.random() - 0.5) * shake * 2 : 0), B.y - lift);
-  if (lift === 0) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 46, 88 + Math.sin(t * 4) * 6, 24, 0, 0, 7); c.stroke(); }
+  const deep = artWater(B.kind);
+  if (lift === 0 && !deep) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 46, 88 + Math.sin(t * 4) * 6, 24, 0, 0, 7); c.stroke(); }
   c.translate(0, B.state === 'asleep' ? Math.sin(t * 2) * 3 : Math.sin(t * 3) * 4);
   c.scale(sc * sx, sc * sy);
-  if (B.dizzyT > 0) c.rotate(Math.sin(t * 6) * 0.12);
-  const deep = artWater(B.kind); if (deep) c.translate(0, 38 - deep);
-  drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look);
+  const roll = B.dizzyT > 0 ? Math.sin(t * 6) * 0.12 : 0; if (roll && !deep) c.rotate(roll);
+  if (deep) c.translate(0, 38 - deep);
+  wade({ rot: roll, pool: lift > 0 ? 'none' : 'sea', t }, () => drawCreature(c, B.kind, mood, open, t, true, mood === 'dizzy' ? null : look));
   if (B.state === 'asleep') { const s = snotAt(B.kind); snotBubble(c, s[0], s[1], t, 4); }
   c.restore();
   if (lift > 0) leapSpray(c, B, lift, deep ? 38 * sc * sy : 30 * sc * sy, sc * sx, t);
@@ -4847,23 +4862,27 @@ function drawBoat(c, b, t) {
   if (b.sootT > 0) { c.fillStyle = `rgba(28,26,28,${0.62 * Math.min(1, b.sootT)})`; hullPath(c); c.fill(); }
   c.restore();
   drawFlag(c, PROFILE.flag, rot, t);
-  const seatsLocal = [[-26, -12], [-26, 12], [30, -10], [30, 10], [-6, -18], [-6, 18]];
+  const seatsLocal = [[-33, -14], [-33, 14], [37, -13], [30, 14], [0, -23], [0, 23]];   // around the captain, so nobody's face is hidden
   const urgency = b.prankT > 0 ? 1 - b.prankT / (b.prankMax || 3) : 0;
-  b.seats.forEach((s, i) => {
+  const rider = (s, i) => {
     const [lx, ly] = seatsLocal[i % seatsLocal.length], wx = Math.cos(rot) * lx - Math.sin(rot) * ly, wy = Math.sin(rot) * lx + Math.cos(rot) * ly;
-    const face = Math.cos(rot) >= 0 ? 1 : -1, hop = Math.abs(Math.sin(t * 7 + i * 1.7)) * 2.5;
+    const face = Math.abs(wx) > 8 ? Math.sign(wx) : Math.cos(rot) >= 0 ? 1 : -1, hop = Math.abs(Math.sin(t * 7 + i * 1.7)) * 2.5;   // everyone looks outward
     if (s.prank) {
       const jx = (Math.random() - 0.5) * urgency * 6;
       drawDuck(c, wx + jx, wy + 4 - hop, 0.62, face, t * 6, { prank: true, air: true, pose: urgency < 0.35 ? 'giggle' : urgency < 0.7 ? 'swell' : 'burst', sq: 1 + Math.sin(t * (10 + urgency * 25)) * 0.05 * urgency, t });
       if (!artFor('prank', 'walk')) { c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx + jx - 8 * face, wy - 6); c.quadraticCurveTo(wx + jx - 14 * face, wy - 18, wx + jx - 10 * face, wy - 24); c.stroke(); }
       c.fillStyle = Math.floor(t * 20) % 2 ? '#ffe27a' : '#ff9f1c'; drawStar4(c, wx + jx - 10 * face, wy - 25, 5 + Math.random() * 3, t * 10);
     } else drawDuck(c, wx, wy + 4 - hop, 0.62, face, t * 6 + i, { gold: s.gold, acc: seatAcc(s), air: true, mood: b.sootT > 0 ? 'dizzy' : 'happy', fi: flapBeat(t + i * 0.9), t });
-  });
+  };
+  // far side first, then the captain, then the near side
+  const crew = b.seats.map((s, i) => { const [lx, ly] = seatsLocal[i % seatsLocal.length]; return [s, i, Math.sin(rot) * lx + Math.cos(rot) * ly]; }).sort((p, q) => p[2] - q[2]);
+  crew.forEach(q => { if (q[2] < 4) rider(q[0], q[1]); });
   const ax = Math.cos(rot) * 4, ay = Math.sin(rot) * 4 - 4, pop = b.capT > 0 ? 1 + Math.sin((1 - b.capT / 0.3) * Math.PI) * 0.22 : 1;
   c.save(); c.translate(ax, ay); c.scale(pop, pop);
-  drawAvatar(c, 0, 0, 19, b.hatT > 0 ? { ...PROFILE, hat: 'none' } : PROFILE, t);
-  if (b.sootT > 0) drawSootFace(c, 0, 0, 19, t, Math.min(1, b.sootT));
+  drawAvatar(c, 0, 0, 16, b.hatT > 0 ? { ...PROFILE, hat: 'none' } : PROFILE, t);
+  if (b.sootT > 0) drawSootFace(c, 0, 0, 16, t, Math.min(1, b.sootT));
   c.restore();
+  crew.forEach(q => { if (q[2] >= 4) rider(q[0], q[1]); });
   if (b.hatT > 0) {
     const k = 1 - b.hatT / 1.4, hl = Math.sin(k * Math.PI) * 80;
     c.save(); c.translate(ax + k * 22, ay - 21 - hl); c.rotate(k * Math.PI * 4); drawHat(c, PROFILE.hat || 'captain', 0, 21, 19, t); c.restore();
@@ -5512,7 +5531,7 @@ drawGlasses = function (c, id, x, y, r, t) {
 };
 function drawSprite(c, A, x, y, s, face, o, t, anchorY) {
   const img = A.img, fw = (img.naturalWidth || img.width) / A.frames, fh = img.naturalHeight || img.height;
-  const fi = A.frames > 1 ? (o.fi ?? Math.floor((t * A.fps) % A.frames)) % A.frames : 0, w = A.w * A.scale, h = w * fh / fw;
+  const fi = A.frames > 1 ? (((o.fi ?? Math.floor(t * A.fps)) % A.frames) + A.frames) % A.frames : 0, w = A.w * A.scale, h = w * fh / fw;
   c.save(); c.translate(x, y); c.scale(s * face, s);
   if (o.rot) { c.translate(0, -h * 0.35); c.rotate(o.rot); c.translate(0, h * 0.35); }
   const sq = o.sq || 1; if (sq !== 1) { c.translate(0, anchorY); c.scale(sq, 1 / sq); c.translate(0, -anchorY); }
@@ -5577,6 +5596,25 @@ drawDuck = function (c, x, y, s, face, ph, o = {}) {
 /* creatures: custom art per mood; bosses keep their crown */
 // art with shoulders: 'water' is how deep it sits, 'cut' is the waterline when peeking, 'crown' is the gap from ear tips to head top
 let ART_BODY = false;   // true while a creature is out of the water, so all of it shows
+/* the waterline: a ripple behind the body, the body cut in a curve, and the edge of the water around the front.
+   cut: how much of the body shows (default: nearly all). pool: sea, foam, puddle or none. The water never crosses a face */
+let WADE = null;
+function wade(o, fn) { const had = WADE; WADE = o; try { return fn(); } finally { WADE = had; } }
+const GIRTH = new WeakMap();
+function girth(A, row) {   // half the width of the drawing at this height, over all its frames
+  const H = 96, W = 96; let m = GIRTH.get(A.img);
+  if (!m) {
+    m = new Array(H).fill(46 / (A.w * A.scale));
+    try {
+      const cv2 = document.createElement('canvas'), n = A.frames || 1; cv2.width = W * n; cv2.height = H; const c = cv2.getContext('2d', { willReadFrequently: true }); c.drawImage(A.img, 0, 0, W * n, H);
+      const d = c.getImageData(0, 0, W * n, H).data, mid = A.ax * W;
+      m = m.map((_, y) => { let far = 0; for (let x = 0; x < W * n; x++) if (d[(y * W * n + x) * 4 + 3] > 120) far = Math.max(far, Math.abs(x % W + 0.5 - mid)); return far / W; });
+    } catch (e) { /* a picture we may not read: use the usual width */ }
+    GIRTH.set(A.img, m);
+  }
+  const w = A.w * A.scale, h = w * (A.img.naturalHeight || A.img.height) / ((A.img.naturalWidth || A.img.width) / A.frames), y = clamp(Math.round((A.ay + row / h) * H), 0, H - 1);
+  return Math.max(12, m[y] * w);
+}
 const artWater = kind => { const A = artFor(kind, 'peek'); return A && A.water ? A.water : 0; };
 const _drawCreatureBuiltIn = drawCreature;
 // which frame of a creature strip to show. peek: ahead, blink, left, right. sneak: sly, glancing right. pop: half open, wide open
@@ -5594,13 +5632,25 @@ drawCreature = function (c, kind, mood = 'calm', open = 0, t = 0, crown = false,
     : mood === 'happy' && has('chew') ? 'chew' : mood === 'surprised' && has('wow') ? 'wow' : open > 0.45 ? 'pop' : mood === 'smug' && ART_BODY && has('chew') ? 'chew'
     : mood === 'mad' && has('mad') ? 'mad' : (mood === 'smug' || mood === 'mad') && has('sneak') ? 'sneak' : 'peek';
   const A = artFor(kind, st); if (!A) return _drawCreatureBuiltIn(c, kind, mood === 'sneeze' ? 'sleepy' : mood, open, t, crown, look);
-  const wet = A.water && !ART_BODY;
-  if (wet) { c.save(); c.beginPath(); c.moveTo(-90, -160); c.lineTo(90, -160); c.lineTo(90, A.water - 14); c.ellipse(0, A.water - 14, 90, 14, 0, 0, Math.PI); c.closePath(); c.clip(); }
+  const O = WADE || {}, wet = !!A.water, pool = O.pool || 'none', cut = O.cut ?? A.water - (pool === 'foam' ? 6 : 13), rot = O.rot || 0;
+  let rx = 0, ry = 0;
+  if (wet) {
+    rx = girth(A, cut) + 1.5; ry = Math.max(3, Math.min(rx * 0.24, A.water - 1.5 - cut));
+    if (pool === 'sea') { const w2 = rx + 10 + ((t * 14) % 12); c.strokeStyle = `rgba(255,255,255,${0.4 * (1 - ((t * 14) % 12) / 14)})`; c.lineWidth = 2.5; c.beginPath(); c.ellipse(0, cut + 1, w2, w2 * 0.24, 0, 0, 7); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, cut, rx + 3, ry + 2, 0, Math.PI, 0); c.stroke(); }
+    else if (pool === 'puddle') { c.fillStyle = 'rgba(96,196,224,.75)'; c.beginPath(); c.ellipse(0, cut + 1, rx + 11, ry + 5, 0, 0, 7); c.fill(); }
+    c.save(); c.beginPath(); c.moveTo(-140, -190); c.lineTo(140, -190); c.lineTo(140, cut); c.lineTo(rx, cut); c.ellipse(0, cut, rx, ry, 0, 0, Math.PI); c.lineTo(-140, cut); c.closePath(); c.clip();
+    if (rot) { c.translate(0, cut); c.rotate(rot); c.translate(0, -cut); }
+  }
   const sz = drawSprite(c, A, 0, 0, 1, 1, { fi: creatureFrame(A, st, mood, open, t, look) }, t, 0);
-  if (wet) c.restore();
   c.restore();
+  if (wet) {
+    c.restore();
+    if (pool === 'sea') { c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.ellipse(0, cut, rx + 2, ry + 1.5, 0, 0, Math.PI); c.stroke(); }
+    else if (pool === 'puddle') { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, cut, rx + 1, ry + 1, 0, 0, Math.PI); c.stroke(); }
+    else if (pool === 'foam') { c.fillStyle = '#fff'; const n = Math.max(5, Math.round(rx / 8)); for (let i = -n; i <= n; i++) { const k = i / n; c.beginPath(); c.arc(k * (rx + 3), cut + ry * Math.sqrt(1 - k * k) + 2 + Math.sin(t * 16 + i * 1.9) * 1.5, 6.5 + (i & 1) * 2.5, 0, 7); c.fill(); } }
+  }
   if (crown) {
-    c.save(); c.translate(0, -sz.h * A.ay + 50 + A.crown);
+    c.save(); if (rot) { c.translate(0, cut); c.rotate(rot); c.translate(0, -cut); } c.translate(0, -sz.h * A.ay + 50 + A.crown);
     c.fillStyle = '#ffc531'; c.strokeStyle = '#c98500'; c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(-26, -50); c.lineTo(-30, -80); c.lineTo(-14, -62); c.lineTo(0, -86); c.lineTo(14, -62); c.lineTo(30, -80); c.lineTo(26, -50); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#ff5a4e'; c.beginPath(); c.arc(0, -60, 4.5, 0, 7); c.fill(); c.restore();
@@ -6082,7 +6132,7 @@ function toggleMusic() {
 function backdrop(world) { buildWorld(world); POOLS = (world.pools || []).map(([x, y]) => ({ x, y, r: 46, pull: 165, sayT: 0 })); buildStatic(); }
 function creatureCanvas(cv2, kind, mood, scale) {
   const c = cv2.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv2.width, cv2.height);
-  c.translate(cv2.width / 2, cv2.height * 0.6); c.scale(scale, scale); drawCreature(c, kind, mood, mood === 'mad' ? 0.6 : 0, 0, true);
+  c.translate(cv2.width / 2, cv2.height * 0.6); c.scale(scale, scale); wade({ pool: 'puddle' }, () => drawCreature(c, kind, mood, mood === 'mad' ? 0.6 : 0, 0, true));
 }
 
 function renderPlayers() {
@@ -6313,10 +6363,10 @@ function drawFrame(world) {
   c.fillStyle = T.sand[1]; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); for (let x = w; x >= 0; x -= 20) c.lineTo(x, 90 + Math.sin(x * 0.03) * 8); c.fill();
   const rng = mulberry(9);
   for (let i = 0; i < 60; i++) { c.fillStyle = ['#ff6a55', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff', '#fff'][i % 6]; c.save(); c.translate(rng() * w, rng() * h); c.rotate(rng() * 6); c.fillRect(-6, -3, 12, 6); c.restore(); }
-  c.save(); c.translate(440, 300); c.scale(1.5, 1.5); drawCreature(c, world.bossKind, 'asleep', 0, 0, true); c.restore();
+  c.save(); c.translate(440, 300); c.scale(1.5, 1.5); wade({ pool: 'sea' }, () => drawCreature(c, world.bossKind, 'asleep', 0, 0, true)); c.restore();
   c.font = `40px ${FONT}`; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('z', 530, 150); c.font = `30px ${FONT}`; c.fillText('z', 560, 115);
   drawAvatar(c, 170, 280, 92, PROFILE, 0);
-  [[60, 60], [120, 70], [320, 64], [600, 66]].forEach(([x, y], i) => drawDuck(c, x, y, 1.6, i % 2 ? -1 : 1, i, { walk: true }));
+  [[52, 62], [150, 70], [320, 64], [572, 66]].forEach(([x, y], i) => drawDuck(c, x, y, 1.6, i % 2 ? -1 : 1, i, { walk: true }));
 }
 function showWin() {
   const L = G.L, w = G.world, little = G.mode === 'little';
@@ -7776,7 +7826,7 @@ function drawCardFace(c, f, x, y, s, t) {
   else if (f === 'heart') { c.fillStyle = '#ff4d6d'; drawHeartShape(c, x, y + 4 * s, 52 * s); }
   else if (f === 'star' && pic(c, 'items', 'star', x, y, 108 * s)) { /* picture */ }
   else if (f === 'star') { c.fillStyle = '#ffc531'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 22 : 52) * s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); c.strokeStyle = '#d99500'; c.lineWidth = 4 * s; c.stroke(); }
-  else { c.save(); c.translate(x, y + 10 * s); c.scale(0.62 * s, 0.62 * s); drawCreature(c, f, 'calm', 0, t, false, null); c.restore(); }
+  else { c.save(); c.translate(x, y + 10 * s); c.scale(0.9 * s, 0.9 * s); wade({ pool: 'puddle' }, () => drawCreature(c, f, 'calm', 0, t, false, null)); c.restore(); }
 }
 function drawFlake(c, x, y, r) { c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.stroke(); } }
 BONUS_GAMES.match = {
@@ -7896,7 +7946,7 @@ function drawPirateFrame(first) {
   c.fillStyle = 'rgba(10,95,134,.55)'; c.fillRect(0, 330, w, h - 330);
   drawAvatar(c, 170, 300, 92, first ? { ...PROFILE, hat: 'admiral' } : PROFILE, 0);
   const rng = mulberry(17); for (let i = 0; i < 50; i++) { c.fillStyle = ['#ff6a55', '#ffc531', '#3fc46a', '#3f8cff', '#a66bff', '#fff'][i % 6]; c.save(); c.translate(rng() * w, rng() * h * 0.6); c.rotate(rng() * 6); c.fillRect(-6, -3, 12, 6); c.restore(); }
-  [[40, 440], [90, 452], [300, 446]].forEach(([x, y], i) => drawDuck(c, x, y, 1.6, i % 2 ? -1 : 1, i, { swim: true, mood: 'happy' }));
+  [[48, 440], [142, 452], [300, 446]].forEach(([x, y], i) => drawDuck(c, x, y, 1.6, i % 2 ? -1 : 1, i, { swim: true, mood: 'happy' }));
 }
 
 /* ---------- home: bonus replays, the pirate card, prize labels ---------- */
@@ -7946,7 +7996,7 @@ renderYard = function (tab) {
    ===================================================================== */
 let FRAME_ERRS = 0, HALTED = false, SAVE_T = 0, SAVE_SIG = '';
 function noteError(err) {
-  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.10.0', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
+  try { localStorage.setItem('quackHarbor.lastError', JSON.stringify({ t: Date.now(), ver: '1.10.1', level: G && G.L, msg: String((err && err.message) || err), stack: String((err && err.stack) || '').slice(0, 1500) })); } catch (e) {}
 }
 function failSafe() {
   if (HALTED) return; HALTED = true;
@@ -8112,7 +8162,7 @@ renderEggs = function () {
 };
 
 /* ---------- play log: every level, fight and bonus stage on this device ---------- */
-const LOG_MAX = 500, APP_VER = '1.10.0';
+const LOG_MAX = 500, APP_VER = '1.10.1';
 const logSince = k => G.st0 ? ((PROFILE.stats[k] || 0) - (G.st0[k] || 0)) : 0;
 function logPlay(e) { if (!PROFILE) return; if ((e.result === 'quit' || e.result === 'restart') && e.sec < 5) return; e.ver = APP_VER; PROFILE.log = PROFILE.log || []; PROFILE.log.push(e); if (PROFILE.log.length > LOG_MAX) PROFILE.log.splice(0, PROFILE.log.length - LOG_MAX); }
 const logStars = () => G.mode === 'little' ? (G.lost <= 1 ? 3 : G.lost <= 3 ? 2 : 1) : (G.lost === 0 ? 3 : G.lost === 1 ? 2 : 1);
@@ -9234,7 +9284,11 @@ function openPond() {
   pondSize();
   cancelAnimationFrame(pondAnim); pondAnim = requestAnimationFrame(pondLoop);
 }
-function pondSpot() { return { x: rand(50, POND.w - 50), y: rand(80, POND.h - 34) }; }
+function pondSpot() {   // the emptiest of a few places
+  let best = null, bd = -1;
+  for (let i = 0; i < 8; i++) { const q = { x: rand(50, POND.w - 50), y: rand(80, POND.h - 34) }, d = (POND.pals || []).reduce((m, p) => Math.min(m, dist(q.x, q.y, p.tx ?? p.x, p.ty ?? p.y)), 999); if (d > bd) { bd = d; best = q; } }
+  return best;
+}
 function pondSize() {
   const cv2 = $('pond-cv'), dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(200, cv2.clientWidth), h = Math.max(180, cv2.clientHeight);
   if (POND.w === w && POND.h === h) return;
@@ -9261,8 +9315,9 @@ function updatePond(dt) {
     p.wait -= dt;
     if (!food && d <= 3 && p.wait <= 0) { const q = pondSpot(); p.tx = q.x; p.ty = q.y; p.wait = rand(1, 5); }
   }
+  const m = Math.min(66 * s, Math.sqrt(POND.w * POND.h / Math.max(1, POND.pals.length)) * 0.86);   // room for every face
   for (let i = 0; i < POND.pals.length; i++) for (let j = i + 1; j < POND.pals.length; j++) {   // give each other a little room
-    const a = POND.pals[i], b = POND.pals[j], dx = b.x - a.x, dy = (b.y - a.y) * 1.5, d = Math.hypot(dx, dy) || 1, m = 40 * s;
+    const a = POND.pals[i], b = POND.pals[j], dx = b.x - a.x, dy = (b.y - a.y) * 1.15, d = Math.hypot(dx, dy) || 1;
     if (d < m) { const k = (m - d) * Math.min(1, dt * 3) / 2; a.x -= dx / d * k; b.x += dx / d * k; a.y -= dy / d * k; b.y += dy / d * k; }
   }
   for (const p of POND.pals) { p.x = clamp(p.x, 34, POND.w - 34); p.y = clamp(p.y, 74, POND.h - 24); }
@@ -9380,7 +9435,7 @@ const TIP_PIC = {
   grab(c, t) { drawPeek(c, 'hippo', 0, 70, t, 'smug', { x: 0, y: 0 }, 1.05, 10); drawDuck(c, 0, -42 + Math.sin(t * 9) * 3, 1.9, Math.sin(t * 5) > 0 ? 1 : -1, t * 9, { air: true, mood: 'panic', t }); },
   creature(c, t) { drawPeek(c, 'gator', 0, 60, t, 'smug', { x: Math.sin(t), y: 0 }, 1.3, 10); },
   prank(c, t) { drawDuck(c, 0, 20, 3.4, 1, t * 7, { walk: true, prank: true, t }); },
-  boss(c, t) { c.save(); c.translate(0, 20); c.scale(1.1, 1.1); drawCreature(c, 'hippo', 'mad', 0.6, t, true); c.restore(); },
+  boss(c, t) { c.save(); c.translate(0, 20); c.scale(1.1, 1.1); wade({ pool: 'puddle', t }, () => drawCreature(c, 'hippo', 'mad', 0.6, t, true)); c.restore(); },
   pirates(c, t) { c.save(); c.translate(10, 60); c.scale(0.52, 0.52); drawShip(c, { x: 0, y: 0, hp: 3, hitT: 0, sinkT: 0, sinking: false, flashT: 0, talkT: 1 }, t, true); c.restore(); },
 };
 function drawTipPic(cv2, pic0, t) {
@@ -9750,10 +9805,9 @@ function drawGags(c) {
       const s = m / 330 * (0.25 + 1.0 * k), sq = g.t > 0.22 ? 1 + 0.16 * Math.exp(-(g.t - 0.22) * 5) * Math.cos((g.t - 0.22) * 22) : 1;
       if (g.t > 0.22) { c.fillStyle = 'rgba(214,244,255,.8)'; c.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI * 2, r = m * (i % 2 ? 0.27 : 0.33 + rng() * 0.07); c.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.95); } c.fill(); }
       c.rotate(-0.12); c.save(); c.scale(s * sq * 1.12, s / sq * 0.95); c.translate(0, 18);
-      if (g.kind === 'squawk') drawGull(c, 0, 10, 2.6, g.t, { hat: true, patch: true, flap: true, talk: true }); else drawCreature(c, g.kind || 'hippo', g.t > 0.8 ? 'dizzy' : 'surprised', 0.6, g.t, false, null);
-      if (g.kind !== 'squawk') { c.fillStyle = '#e9faff'; for (let i = -4; i <= 4; i++) { c.beginPath(); c.arc(i * 15, 40 - Math.abs(i) * 1.5, 11 + (i & 1) * 4, 0, 7); c.fill(); } }   // hide the flat edge in splash
+      const gull = g.kind === 'squawk'; if (gull) drawGull(c, 0, 14, 1.7, g.t, { hat: true, patch: true, flap: true, talk: true }); else wade({ pool: 'foam', t: g.t }, () => drawCreature(c, g.kind || 'hippo', g.t > 0.8 ? 'dizzy' : 'surprised', 0.6, g.t, false, null));
       c.restore();
-      if (g.t > 0.22 && g.t < 1.3) { c.font = `${Math.round(m * 0.13)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = m * 0.022; c.strokeStyle = '#c0392b'; c.strokeText(g.word || 'SPLAT!', 0, -m * 0.3); c.fillStyle = '#ffe14d'; c.fillText(g.word || 'SPLAT!', 0, -m * 0.3); }
+      if (g.t > 0.22 && g.t < 1.3) { c.font = `${Math.round(m * 0.13)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = m * 0.022; c.strokeStyle = '#c0392b'; const wy = m * 0.36; c.strokeText(g.word || 'SPLAT!', 0, wy); c.fillStyle = '#ffe14d'; c.fillText(g.word || 'SPLAT!', 0, wy); }
     }
     c.restore();
   }
@@ -9821,6 +9875,7 @@ function pillText(c, a, b, y, bg, fg) {
   const w = w1 + w2 + 34, h = s * 1.65, x = (VIEW.cw - w) / 2; c.fillStyle = bg; rr(c, x, y, w, h, h / 2); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
   c.font = f(s); c.fillStyle = fg; c.fillText(a, x + 17, y + h / 2 + 1); if (b) { c.font = f(s * 0.72); c.fillText(b, x + 29 + w1, y + h / 2 + 2); } return h;
 }
+let stripA = 1;
 function drawHudExtras(c, t) {
   if (!G || CUR || G.won) return;
   let y = hudBottom() + 8; const S = G.pirates, port = VIEW.ch > VIEW.cw;
@@ -9830,12 +9885,13 @@ function drawHudExtras(c, t) {
     else {
       const have = Math.min(S.per, S.charge), aboard = G.boat.seats.length, need = S.per - have, C = S.cannon;
       const msg = S.duckShot ? 'FIRE!' : C.state === 'aim' ? 'Duck Cannon ready…' : aboard ? 'Take them to the beach!' : `Catch ${need} more duck${need > 1 ? 's' : ''}`;
-      const n = S.maxHp, hot = !!S.duckShot || C.state === 'aim', bw = Math.min(VIEW.cw - 24, 420), x = (VIEW.cw - bw) / 2, h = 40;
+      const n = S.maxHp, hot = !!S.duckShot || C.state === 'aim', bw = Math.min(VIEW.cw - 24, 420), x = (VIEW.cw - bw) / 2, h = 40, at = toScreen(G.boat.x, G.boat.y), under = at.x > x - 20 && at.x < x + bw + 20 && at.y > y - 34 && at.y < y + h + 34;
+      stripA += ((under ? 0.25 : 1) - stripA) * 0.15; c.save(); c.globalAlpha = stripA;   // see-through while the boat is behind it
       c.fillStyle = hot ? '#ffc531' : 'rgba(20,45,70,.86)'; rr(c, x, y, bw, h, 20); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
       for (let i = 0; i < n; i++) { c.fillStyle = i < S.hp ? '#ff4d6d' : 'rgba(255,255,255,.3)'; drawHeartShape(c, x + 24 + i * 21, y + 19, 8.5); }
       for (let i = 0; i < S.per; i++) { const px = x + bw - 22 - (S.per - 1 - i) * 24; if (i < have) drawDuck(c, px, y + 26, 0.55, 1, 0, { mood: 'happy', t }); else { c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.setLineDash([3, 3]); c.beginPath(); c.arc(px, y + 20, 8, 0, 7); c.stroke(); c.setLineDash([]); } }
       const l = x + 24 + n * 21 - 6, r0 = x + bw - 22 - S.per * 24 + 8; let s = 20; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${s}px ${FONT}`; while (c.measureText(msg).width > r0 - l && s > 10) { s--; c.font = `${s}px ${FONT}`; }
-      c.fillStyle = hot ? '#143b52' : '#fff'; c.fillText(msg, (l + r0) / 2, y + 21); y += h + 8;
+      c.fillStyle = hot ? '#143b52' : '#fff'; c.fillText(msg, (l + r0) / 2, y + 21); c.restore(); y += h + 8;
     }
   }
   const A = G.alert; if (A && optOn('words')) { const p = Math.min(1, A.t / 0.12); c.save(); c.globalAlpha = Math.min(1, (A.life - A.t) * 4); c.translate(VIEW.cw / 2, y); c.scale(0.7 + 0.3 * p, 0.7 + 0.3 * p); c.translate(-VIEW.cw / 2, -y); pillText(c, A.a, A.b, y, '#d92f26', '#fff'); c.restore(); }
@@ -9872,7 +9928,7 @@ function cameoArrives(kind) {
   G.banner = { text: `${w ? w.boss : 'A boss'} is back!`, t: 0, col: '#d9c6ff' }; pirateSay(G.pirates, 'Get them, old friend!'); burst(p.x, p.y, 24, { col: ['#fff', '#bdf3ff'], min: 80, max: 260 });
   tipOnce('cameo', 'An old friend shows up!', 'The bosses came to help the pirates. Dodge a few tricks and they get tired. Bringing ducks home makes them sleepy sooner!', 'boss');
 }
-function cameoLeaves(B) { if (B.leaveT != null) return; B.state = 'asleep'; B.t = 0; B.snoreT = 0.4; B.aim = null; B.lane = null; B.spots = []; B.leaveT = 2.4; say(B.x, B.y - 120, pick(['Too tired…', 'Nap time…', 'Bye bye!']), '#fff', 34, 1.8); }
+function cameoLeaves(B) { if (B.leaveT != null) return; B.state = 'asleep'; B.t = 0; B.snoreT = 0.4; B.aim = null; B.lane = null; B.spots = []; B.leaveT = 2.4; say(B.x, B.y - bossTop(B), pick(['Too tired…', 'Nap time…', 'Bye bye!']), '#fff', 34, 1.8); }
 const _bossSleepyV110 = bossSleepy;
 bossSleepy = function (n) { if (G.boss && G.boss.cameo) { if (G.boss.leaveT == null) cameoLeaves(G.boss); return; } return _bossSleepyV110(n); };
 const _pirateAttackV110 = pirateAttack;
@@ -9898,8 +9954,9 @@ function drawCrewEscape(c, S, t) {
   const p = crewPos(S), k = S.sinkT, f = p.back ? -1 : 1, bob = Math.sin(t * 7) * 4, hop = k < 0.6 ? (1 - k / 0.6) * -120 : 0, s = 1.45, line = CREW_LINES.filter(l => k > l[0] && k < l[0] + 1.35).pop(), flip = k > 3.3 && k < 3.7;
   c.save(); c.translate(p.x, p.y + bob + hop); c.rotate((flip ? Math.sin(k * 40) * 0.14 : Math.sin(t * 7) * 0.05)); c.scale(s, s);
   c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; for (let i = 0; i < 3; i++) { const q = (t * 2.4 + i / 3) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.arc(-f * (56 + q * 60), 6, 6 + q * 9, 0, 7); c.stroke(); } c.globalAlpha = 1;
-  drawGull(c, -24, -14, 0.72, t + 2, { bandana: true, flap: true }); drawGull(c, 20, -20 - Math.abs(Math.sin(t * 9)) * 4, 0.95, t, { hat: true, patch: true, talk: true, flap: true });
-  drawDuck(c, 20, -76 - Math.abs(Math.sin(t * 9)) * 5, 0.8, f, t * 9, { air: true, mood: 'happy', t });   // the cannon duck has taken over
+  c.save(); if (!p.back) c.scale(-1, 1);   // they look where they are rowing
+  drawGull(c, -37, -13, 0.6, t + 2, { bandana: true, flap: true }); drawGull(c, 27, -20 - Math.abs(Math.sin(t * 9)) * 4, 0.88, t, { hat: true, patch: true, talk: true, flap: true }); c.restore();
+  drawDuck(c, p.back ? 27 : -27, -71 - Math.abs(Math.sin(t * 9)) * 5, 0.8, f, t * 9, { air: true, mood: 'happy', t });   // the cannon duck has taken over
   c.fillStyle = '#a9713c'; c.strokeStyle = '#5e3519'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-58, -8); c.quadraticCurveTo(0, 34, 58, -8); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#ffc531'; c.lineWidth = 3; c.beginPath(); c.moveTo(-56, -7); c.lineTo(56, -7); c.stroke();
   c.strokeStyle = '#6b3f1f'; c.lineWidth = 5; c.lineCap = 'round'; [-20, 18].forEach((x, i) => { const a = Math.sin(t * 15 + i * 2) * 16; c.beginPath(); c.moveTo(x, -4); c.lineTo(x - f * 22 + a, 24); c.stroke(); c.fillStyle = '#c98a4b'; c.beginPath(); c.ellipse(x - f * 24 + a, 27, 9, 5, 0.6 * f, 0, 7); c.fill(); });
   c.strokeStyle = 'rgba(190,236,255,.95)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 6); c.quadraticCurveTo(4, -26 - Math.sin(t * 8) * 6, 14, -4); c.stroke();   // it leaks, too
@@ -10095,8 +10152,8 @@ function drawTitle(c, w, h, t, o = {}) {
   // our boat, and everyone who wants to come along
   const by = hz + (wide ? 92 : 100) * u, bx = cx - (wide ? 0 : 8) * u, bob = Math.sin(t * 1.6) * 3 * u, tilt = Math.sin(t * 1.6 + 0.8) * 0.03;
   c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3 * u; for (let i = 0; i < 3; i++) { const q = (t * 0.45 + i / 3) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.ellipse(bx, by + 24 * u, (62 + q * 34) * u, (9 + q * 7) * u, 0, 0, 7); c.stroke(); } c.globalAlpha = 1;
-  c.save(); c.translate(bx, by + bob); c.rotate(tilt); c.scale(u, u); const two = (x, y, s, f, x0) => drawDuck(c, x, y, s, f, t * 5, { swim: false, mood: 'happy', air: true, pose: artEntry('duck', 'happy') ? 'happy' : null, t: t + x, ...x0 });
-  two(-34, -14, 1.35, 1); two(34, -13, 1.3, -1); drawDuck(c, 0, -20, 1.75, 1, t * 5, { mood: 'happy', pose: artEntry('duck', 'wave') ? 'wave' : null, acc: 'pirate', t }); c.restore();
+  c.save(); c.translate(bx, by + bob); c.rotate(tilt); c.scale(u, u); const two = (x, y, s, f, x0) => drawDuck(c, x, y, s, f, t * 5, { swim: false, mood: 'happy', air: true, pose: artEntry('duck', 'happy') ? 'happy' : null, t: t + Math.abs(x), ...x0 });
+  two(-49, -13, 1.2, -1); two(50, -13, 1.15, 1); drawDuck(c, -2, -20, 1.6, 1, t * 5, { mood: 'happy', pose: artEntry('duck', 'wave') ? 'wave' : null, acc: 'pirate', t }); c.restore();
   c.save(); c.translate(bx, by + bob); c.rotate(tilt); c.scale(u, u); c.fillStyle = '#e2574a'; c.strokeStyle = '#0f3b50'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-78, -12); c.quadraticCurveTo(0, 2, 78, -12); c.quadraticCurveTo(66, 26, 42, 30); c.lineTo(-42, 30); c.quadraticCurveTo(-66, 26, -78, -12); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#fff3d6'; c.lineWidth = 6; c.beginPath(); c.moveTo(-66, 5); c.quadraticCurveTo(0, 18, 66, 5); c.stroke(); c.restore();
   c.fillStyle = 'rgba(120,205,222,.75)'; c.beginPath(); c.ellipse(bx, by + 31 * u, 56 * u, 6 * u, 0, 0, 7); c.fill();
   [[-118, 20, 0.95], [-156, 4, 0.75]].forEach(([x, y, s], i) => { const X = bx + x * u, Y = by + (y + Math.sin(t * 1.9 + i * 2) * 3) * u; c.save(); c.translate(X, Y); c.scale(u, u); drawDuck(c, 0, 0, s, 1, t * 5, { swim: true, mood: 'happy', t: t + i }); c.restore(); });

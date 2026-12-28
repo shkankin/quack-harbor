@@ -1361,7 +1361,9 @@ Create one sprite sheet of funny "squashed against the window" pictures for a ch
 
 Each character has just bumped into a pane of glass between them and the viewer, and is pressed flat against it: seen from the front, face and belly flattened and spread wide, cheeks squished, both arms or flippers spread out flat, eyes looking in two different directions, tongue out. It is silly and harmless, like a cartoon. Nobody is hurt.
 
-LAYOUT: wide 16:9 image with exactly 8 separate pictures, evenly spaced in 2 rows of 4, each centered in its own invisible cell and filling about 85% of its height. Every picture is complete, with a thick dark outline. Leave a wide empty gap around every picture, so nothing touches a neighbor or the image edge.
+LAYOUT: wide 16:9 image with exactly 8 separate pictures, evenly spaced in 2 rows of 4, each centered in its own invisible cell and filling about 85% of its height. THE WHOLE BODY SHOWS in pictures 1 to 6: head, round belly, arms or flippers, and both feet or the tail at the bottom, with a closed rounded outline all the way around. Never crop a character or end it in a straight line.
+
+Every picture is complete, with a thick dark outline. Leave a wide empty gap around every picture, so nothing touches a neighbor or the image edge.
 
 ROW 1, left to right:
 1. The purple hippo
@@ -1408,4 +1410,29 @@ Create a tall 9:16 title picture for a children's boat game. The attached image 
 SCENE, top to bottom: a wide, open, pale morning sky with two soft clouds (top 30%, kept empty for the title). Low green hills far away. At 35% from the top, the horizon, with one small harbor island on the LEFT: a sandy edge, a blue-roofed house, a green-roofed house, a palm tree and a short wooden dock. Below it, calm turquoise water that slowly gets deeper in color, with a few thin white wave lines. The bottom 55% is only quiet water, because the game puts its buttons there.
 
 No boats, animals, people, text, letters, logo, border or frame.
+```
+
+### `leaps-sheet` (whole bodies for jumping; attach `hippo-sheet`)
+
+All the creature pictures so far stop at the shoulders, because they were drawn sitting in water. The game now hides that edge in curved water and foam. These pictures would let us show the whole body when somebody jumps right out.
+
+```text
+Create one sprite sheet for a children's boat game. The attached image is a character sheet from the same game: match its drawing style exactly (thick even dark outline, smooth cel shading, one soft shadow, glossy highlight from the upper left, rounded toy-like shapes, bright colors), and use this exact hippo for the first column.
+
+LAYOUT: wide 16:9 image with exactly 12 separate pictures, evenly spaced in 2 rows of 6, each centered in its own invisible cell and filling about 80% of its height. Each COLUMN is one character. All face the viewer, have the same head size, and wear no hat or crown. Every picture is complete, with a thick dark outline. Leave a wide empty gap around every picture, so nothing touches a neighbor or the image edge.
+
+THE WHOLE BODY SHOWS in every picture: head, round belly, arms or flippers, and both feet or the tail at the bottom, with a closed rounded outline all the way around. Never crop a character or end it in a straight line.
+
+COLUMNS, left to right:
+1. The purple hippo, chubby, short legs with round toes
+2. A green alligator with a cream belly, short legs and a thick tail
+3. A round pink-red jellyfish with short wavy tentacles that all end in rounded tips
+4. A grey seal with a pale belly, two front flippers and a tail fin
+5. A brown walrus with two white tusks, a big belly, flippers and a tail fin
+6. A pink octopus with exactly eight short curly arms
+
+ROW 1: leaping straight up, arms spread wide, mouth open in a silly roar, belly forward, feet dangling.
+ROW 2: belly flop, falling toward the viewer, arms and legs spread out like a star, cheeks puffed, eyes squeezed shut.
+
+BACKGROUND: one perfectly flat solid pure blue #0000FF, edge to edge. Never use pure blue on any character. No water, splashes, ground shadows, glow, text, labels, numbers, grid lines or boxes. Only the 12 pictures.
 ```

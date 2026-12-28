@@ -18,6 +18,8 @@
 - [x] Clearer pirate finale: goal strip, aiming line, returning bosses, storm, the crew's escape
 - [x] Level card waits for a tap; Brainy the clever duck gives the tips
 - [x] Looks less like a phone ad: painted title screen, one bright button per screen, no pop-up on arrival, link preview, promise to grown-ups
+- [x] Overlaps (v1.10.1): water no longer crosses faces, curved bottoms everywhere, ducks in the boat and on the title look outward, boss words sit above the crown
+- [ ] Whole-body jumping creatures: `leaps-sheet` in ART-PROMPTS.md
 - [ ] Recorded sound effects: see SOUNDS.md
 - [ ] Ducks drawn with their costumes on, Brainy's own pictures, screen splats, the escape: see "Next up" in ART-PROMPTS.md
 
